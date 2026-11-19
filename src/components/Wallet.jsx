@@ -98,6 +98,12 @@ function MovementDay({ group }) {
 function WalletPanel({ close }) {
   const balance = useStore(s => s.balance)
   const userEmail = useStore(s => s.user?.email) || ''
+  const userRut = useStore(s => s.user?.rut) || ''
+  // The receipt (and the gateway) need the buyer's RUT. It comes from the
+  // profile when it is there; otherwise the wallet asks for it before paying.
+  const [rutInput, setRutInput] = useState('')
+  const buyerRut = (userRut || rutInput || '').replace(/[^0-9Kk-]/g, '').toUpperCase()
+  const rutMissing = !buyerRut
   const [movs, setMovs] = useState(null)          // { items, hasMore } — null = loading
   const [page, setPage] = useState(1)
   const [movErr, setMovErr] = useState(false)
@@ -288,7 +294,15 @@ function WalletPanel({ close }) {
       if (!builder) { setMpState('unavailable'); return }
       try {
         const initialization = { amount: mpAmount }
-        if (userEmail) initialization.payer = { email: userEmail, identification: { type: 'RUT' } }
+        // Mercado Pago refuses to initialize the Brick with an identification
+        // that has no number ("Bricks component initialization failed"), and the
+        // card form then never renders. We only pass what we actually have.
+        if (userEmail) {
+          initialization.payer = { email: userEmail }
+          // Only a RUT we already have is passed: an identification without a
+          // number makes the Brick refuse to initialize.
+          if (userRut) initialization.payer.identification = { type: 'RUT', number: userRut }
+        }
         const controller = await builder.create('cardPayment', 'mp-card-' + mpUid, {
           initialization,
           callbacks: {
@@ -319,7 +333,7 @@ function WalletPanel({ close }) {
       mpBrick.current = null
       try { if (controller && typeof controller.unmount === 'function') controller.unmount() } catch { /* already gone */ }
     }
-  }, [mpWanted, mpInfo?.publicKey, mpAmount, userEmail, mpUid])
+  }, [mpWanted, mpInfo?.publicKey, mpAmount, userEmail, userRut, mpUid])
 
   const chooseCurrency = option => {
     if (!option || !option.available) return
@@ -466,6 +480,13 @@ function WalletPanel({ close }) {
       setMpErr(t("The card form isn't available right now — you can use another payment method."))
       return
     }
+    // The receipt (and the gateway) need the buyer's RUT. If it is still
+    // missing we say so before touching the card, instead of failing the
+    // payment afterwards.
+    if (!buyerRut) {
+      setMpErr(t('We need your RUT to issue the receipt — add it below to continue.'))
+      return
+    }
     mpBusyRef.current = true
     setMpBusy(true); setMpErr(null)
     try {
@@ -479,7 +500,14 @@ function WalletPanel({ close }) {
         issuerId: cardData.issuerId,
         paymentMethodId: cardData.paymentMethodId,
         installments: cardData.installments,
-        payer: cardData.payer,
+        payer: {
+          email: cardData.payer.email,
+          // The Brick's own RUT wins when it collected one; otherwise we use
+          // the one from the profile or the one the wallet just asked for.
+          identification: cardData.payer.identification?.number
+            ? cardData.payer.identification
+            : { type: 'RUT', number: buyerRut },
+        },
         legalConsent: { terms: true, privacy: true },
       })
       if (!order || (!order.orderId && !order.providerOrderId)) {
@@ -590,6 +618,20 @@ function WalletPanel({ close }) {
         {mpState === 'unavailable' && <div className="dim small" style={{ margin: '0 2px 8px' }}>
           {t("The card form isn't available right now — you can use another payment method.")}
         </div>}
+        {rutMissing ? <div style={{ margin: '0 2px 10px' }}>
+          <label className="dim small" htmlFor="mp-rut">{t('RUT (for the receipt)')}</label>
+          <input
+            id="mp-rut"
+            className="field"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="12.345.678-9"
+            value={rutInput}
+            onChange={e => { setRutInput(e.target.value); setMpErr(null) }}
+            style={{ width: '100%', marginTop: 6 }}
+          />
+          <div className="dim small" style={{ marginTop: 4 }}>{t('We only need it to issue the receipt.')}</div>
+        </div> : null}
         <Button
           variant="primary"
           disabled={!legalAccepted || mpBusy || !mpVariant || mpState !== 'ready'}

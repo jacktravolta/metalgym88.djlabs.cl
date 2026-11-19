@@ -7,13 +7,14 @@
 <meta name="description" content="Política de Privacidad de metalgym88: qué datos junta la app, para qué los usa, dónde quedan, con quién se comparten y cómo pedir que los borren.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../css/analytics-consent.css">
 <style>
 /* metalgym88 legal pages — the app's own surfaces (black + green), no second palette.
-   Standalone document: the CSS lives here, the page loads no script and no external
-   resource, so it renders under the site's Content-Security-Policy as it is.
-   The theme follows the operating system's light/dark preference: a static page
-   cannot read the app's stored preference without an inline script, and the CSP
-   deliberately allows none. */
+   Standalone document: its layout styles live here. The page also loads the local
+   analytics-consent script and stylesheet; third-party analytics is requested only
+   after the visitor explicitly authorizes it. The theme follows the operating
+   system's light/dark preference: a static page cannot read the app's stored
+   preference without an inline script, and the CSP deliberately allows none. */
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
@@ -166,7 +167,7 @@ strong { font-weight: 650; }
 }
 </style>
 </head>
-<body>
+<body data-privacy-url="privacidad.html">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="head">
@@ -188,7 +189,7 @@ strong { font-weight: 650; }
     <article class="article">
       <p class="eyebrow"><i></i>Documento legal</p>
       <h1>Política de Privacidad</h1>
-      <p class="meta">Versión 1.0 · 12 de noviembre de 2026 · metalgym88, un producto djlabs</p>
+      <p class="meta">Versión 1.1 · 19 de noviembre de 2026 · metalgym88, un producto djlabs</p>
 
       <p class="lead">
         Este documento explica qué datos junta metalgym88, para qué los usa, dónde quedan, con quién se
@@ -210,6 +211,22 @@ strong { font-weight: 650; }
           <li><a href="#contacto">Contacto</a></li>
         </ol>
       </nav>
+
+      <section aria-labelledby="analitica-del-sitio">
+        <h2 id="analitica-del-sitio">Analítica del sitio</h2>
+        <p>
+          Google Analytics, mediante Google Tag Manager, se carga únicamente después de que
+          autorizas su uso. Si no lo autorizas, el sitio no solicita esos scripts ni envía señales
+          de analítica, y puedes seguir usando metalgym88 con normalidad.
+        </p>
+        <p>
+          Tu decisión se guarda en este dispositivo. Puedes cambiar cuando quieras; al pulsar el
+          botón se volverá a mostrar la pregunta para que elijas de nuevo.
+        </p>
+        <button type="button" id="btn-analytics-preferences" class="analytics-preferences-button">
+          Cambiar preferencias de analítica
+        </button>
+      </section>
 
       <h2 id="quienes-somos">1. Quiénes somos</h2>
       <p>
@@ -254,6 +271,12 @@ strong { font-weight: 650; }
           coach.
         </li>
         <li>
+          <strong>Analítica del sitio, solo con tu autorización:</strong> Google Analytics mediante Google
+          Tag Manager puede usar las cookies <code>_ga</code> y <code>_gid</code> para entender cómo se usa
+          el sitio. No se identifica tu cuenta ni tu registro de entrenamiento, no usamos Google Publicidad
+          ni Google Ads y no vendemos datos.
+        </li>
+        <li>
           <strong>Datos de pago:</strong> no los vemos. El pago ocurre dentro de Flow, PayPal o Mercado Pago y
           nosotros solo recibimos el resultado de la operación. En los pagos con tarjeta, el número, la fecha de
           vencimiento y el código de seguridad permanecen dentro del proveedor y solo se nos envía un token
@@ -296,7 +319,8 @@ strong { font-weight: 650; }
         <li><strong>No vendemos tus datos.</strong> No los usamos para publicidad ni para perfiles de terceros.</li>
         <li>
           Solo se comparten, y solo lo necesario: con Flow, PayPal o Mercado Pago para cobrar, con el servicio de
-          IA para responder tu pregunta, y con las autoridades cuando la ley nos obligue.
+          IA para responder tu pregunta, con Google únicamente cuando autorizas la analítica del sitio y con las
+          autoridades cuando la ley nos obligue.
         </li>
         <li>
           Cada producto de la plataforma guarda sus datos por separado: metalgym88 no ve los datos de los
@@ -354,7 +378,8 @@ strong { font-weight: 650; }
         <li>
           La política de seguridad de contenido limita los recursos de terceros a los servicios permitidos por la
           aplicación. En particular, el formulario de pago solo puede cargar los SDK y marcos de seguridad de los
-          proveedores indicados; estos documentos legales no cargan scripts ni recursos externos.
+          proveedores indicados. Este documento carga únicamente su script local de consentimiento; Google Tag
+          Manager se carga desde Google únicamente cuando autorizas la analítica.
         </li>
         <li>
           La sesión se apoya en un token de acceso de corta duración que vive en memoria y en una cookie
@@ -394,5 +419,6 @@ strong { font-weight: 650; }
     </span>
   </div>
 </footer>
+<script defer src="../js/analytics-consent.js"></script>
 </body>
 </html>
