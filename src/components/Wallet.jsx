@@ -73,18 +73,9 @@ function TopUpStatusSheet({ result, close }) {
 
 const signedNum = n => (n < 0 ? '−' : '+') + fmtNum(Math.abs(n))
 
-function MovementRow({ m }) {
-  return <div className="row between" style={{ padding: '10px 2px', borderBottom: '1px solid var(--sep)' }}>
-    <span className="tt" style={{ fontSize: 15 }}>{t(m.label)}</span>
-    <span style={{ fontWeight: 600, color: m.dir < 0 ? 'var(--label)' : 'var(--acc)', fontVariantNumeric: 'tabular-nums' }}>
-      {signedNum(m.dir < 0 ? -(m.amount ?? 0) : (m.amount ?? 0))}
-    </span>
-  </div>
-}
-
-// One header per calendar day: the date, the day's net total and — when the day
-// mixes types — the signed total per type. The rows under it keep their own amount
-// and type label, so the list reads as days instead of one endless column.
+// One record per calendar day: the date, the day's net total and — when the day
+// mixes types — the signed total per type. Individual movements stay in the
+// loaded data for pagination, but the list reads as a daily register.
 function MovementDay({ group }) {
   const mixed = group.types.length > 1
   return <div>
@@ -101,7 +92,6 @@ function MovementDay({ group }) {
         {group.types.map(row => `${t(row.label)} ${signedNum(row.total)}`).join(' · ')}
       </div>}
     </div>
-    {group.items.map((m, i) => <MovementRow key={i} m={m} />)}
   </div>
 }
 
