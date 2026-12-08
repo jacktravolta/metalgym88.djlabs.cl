@@ -174,6 +174,9 @@ Out of scope:
 - [x] Tests — `ef4b2ab` (16 tests nuevos)
 - [x] README
 - [x] Work unit committed
+- [x] Ruta por URL en el middleware de Pages/Worker, respuesta JSON — `3f92358`
+- [x] Publicado: rama pusheada y Worker desplegado — `6140af9`
+- [x] Documentación de la implementación — `docs/exercise-catalogue-route.md`
 
 ## Verificación (resultados observados)
 
@@ -261,6 +264,15 @@ JS del buscador, no por CLI de Node. Entonces:
 | La web sigue viva | `/` → 200 `text/html`; `/biblioteca` (fallback SPA) → 200 `text/html` |
 | Suite completa | `npm test` → 42 archivos / 596 tests passed |
 | Build | `npm run build` → ✓ 139 módulos, built in 3.30s |
+
+## Documentación
+
+- `docs/exercise-catalogue-route.md` — cómo funciona la ruta por URL: el
+  recorrido de una petición, las piezas, la semántica de la búsqueda, el
+  contrato JSON, las decisiones y sus motivos, para qué sirve cada perilla,
+  cómo verificarlo, cómo publicarlo y las trampas conocidas.
+- `README.md` — la sección "Buscador de ejercicios (para prompts)" tiene la
+  forma corta de usarla (URL, CLI y desde código).
 
 ## Next step
 
