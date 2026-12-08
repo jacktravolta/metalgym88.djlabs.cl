@@ -193,16 +193,25 @@ Out of scope:
 RDD: `off` (decidido globalmente) → sin revisión nativa; la entrega sigue la
 política del repo.
 
-## Decisiones que el dueño debe tomar
+## Decisiones de entrega
 
-- **La entrega**: el cambio suma ~528 líneas (428 nuevas + 100 modificadas), por
-  encima del presupuesto blando de 400. Las unidades de trabajo ya están
-  separadas y en verde: `7bb635c` (núcleo + fachada + buscador), `ef4b2ab`
-  (módulo + CLI + tests), y el doc. Falta decidir si va en un PR con
-  `size:exception` o en PRs encadenados.
+- **La entrega**: el cambio suma ~528 líneas de código (470 inserciones + 58
+  eliminaciones), por encima del presupuesto blando de 400. Las unidades de
+  trabajo ya están separadas y en verde: `7bb635c` (núcleo + fachada +
+  buscador), `ef4b2ab` (módulo + CLI + tests), `34c8860` (README + doc).
+- **Por defecto: PRs encadenados**, que es lo que fija la política del repo
+  (400 líneas por PR) sin pedir excepción:
+  - PR1 · `7bb635c` — el núcleo del catálogo se puede cargar fuera de Vite
+    (129 líneas).
+  - PR2 · `ef4b2ab` — el módulo de prompt, la CLI y sus tests (364 líneas).
+  - PR3 · `34c8860` — README y este documento (35 líneas).
+- La alternativa (un solo PR con `size:exception`) queda a un comando del
+  dueño: es su decisión, no del agente.
+- Push y apertura de PR siguen siendo del dueño (política del repo); la rama
+  `feat/exercise-prompt-cli` queda lista y verificada.
 
 ## Next step
 
-Decidir la estrategia de entrega y abrir el PR (o los PRs) desde
-`feat/exercise-prompt-cli`.
+Cuando el dueño autorice el remoto: publicar `feat/exercise-prompt-cli` y abrir
+el PR (o la cadena de PRs) desde esa rama.
 
