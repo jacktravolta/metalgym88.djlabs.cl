@@ -235,9 +235,35 @@ JS del buscador, no por CLI de Node. Entonces:
   tres consultas (con palabra, al azar y sin coincidencia) responden 200 con el
   texto plano. Bundle del Worker: 1.686 KiB / **219 KiB gzip** (el catálogo y
   el pack de instrucciones entran como chunks separados).
+- **Tope de resultados**: sin `limit` salen 5 ejercicios; con `limit`, hasta 50
+  (`EXERCISE_PROMPT_MAX_LIMIT`). Sin `q` sale **1** ejercicio al azar y el
+  `limit` no cambia eso. El tope existe por tamaño: 50 ejercicios son ~100 KB
+  de JSON y el catálogo entero serían ~1,3 MB. El dueño lo dejó así (2026-12-08).
+
+## Publicación (2026-12-08)
+
+- Autorización del dueño: "publica".
+- Rama `feat/exercise-prompt-cli` pusheada a origin (base `origin/main@84f8cc3`,
+  5 commits: `7bb635c`, `ef4b2ab`, `34c8860`, `e29962e`, `3f92358`).
+- Deploy: `node_modules/.bin/wrangler deploy` → worker `metalgym88-djlabs-cl`,
+  versión `c1d95bc7-25f4-4a0d-9bf4-02802ce9921c`.
+- La rama es `origin/main` + estos commits: el deploy **no** pierde nada que
+  estuviera en `origin/main`.
+
+| Check | Resultado |
+| --- | --- |
+| `GET /exercises?q=sentadilla&limit=1` (vivo) | 200 · `application/json; charset=utf-8` · count 1 · id 0987 · GIF y 6 pasos |
+| `GET /exercises` (vivo) | 200 · `random: true` · count 1 |
+| `GET /exercises?q=zzzqqq` (vivo) | 200 · `found: false` · count 0 |
+| `GET /exercises?q=sentadilla` (vivo) | 200 · count 5 (default) |
+| `GET /exercises?q=press&limit=999` (vivo) | 200 · count 50 (tope) |
+| `POST /exercises` (vivo) | 405 |
+| La web sigue viva | `/` → 200 `text/html`; `/biblioteca` (fallback SPA) → 200 `text/html` |
+| Suite completa | `npm test` → 42 archivos / 596 tests passed |
+| Build | `npm run build` → ✓ 139 módulos, built in 3.30s |
 
 ## Next step
 
-Cuando el dueño autorice el remoto: publicar `feat/exercise-prompt-cli` y abrir
-el PR (o la cadena de PRs) desde esa rama.
+El PR (o la cadena de PRs) desde `feat/exercise-prompt-cli` sigue siendo del
+dueño: la rama está pusheada, verificada y ya desplegada.
 
