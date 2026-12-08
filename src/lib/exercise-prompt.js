@@ -95,6 +95,36 @@ export function findExercises(query, { state = {}, limit = 5 } = {}) {
 }
 
 /**
+ * La ficha de un ejercicio con los datos sueltos.
+ *
+ * Es la MISMA información que imprime el texto plano, pero en campos: el texto
+ * es para pegar en un prompt y los campos son para otro proceso que lee la
+ * respuesta en JSON. Los rótulos salen traducidos (EXERCISE_LABELS) y los
+ * pasos del pack en español cuando lo hay.
+ *
+ * @param {object} ex ejercicio del catálogo
+ * @param {{ instructions?: object }} options
+ * @returns {{ id: string, name: string, bodyPart: string, target: string,
+ *            secondaryMuscles: string[], equipment: string, image: string,
+ *            gif: string|null, steps: string[] }}
+ */
+export function exerciseDetails(ex, { instructions } = {}) {
+  const steps = (instructions && instructions[ex.id]) || ex.st || []
+  return {
+    id: ex.id,
+    name: ex.n,
+    bodyPart: label(ex.bp),
+    target: label(ex.tg),
+    secondaryMuscles: (ex.sm || []).map(label),
+    equipment: label(ex.eq),
+    image: imgSrc(ex),
+    // Sin animación no se inventa una URL: el campo queda vacío.
+    gif: ex.gif ? gifSrc(ex) : null,
+    steps,
+  }
+}
+
+/**
  * La ficha de un ejercicio en texto plano, una línea por dato.
  *
  * `instructions` es un mapa opcional { [id]: [pasos] } (el pack de
@@ -106,20 +136,20 @@ export function findExercises(query, { state = {}, limit = 5 } = {}) {
  * @returns {string}
  */
 export function exercisePromptBlock(ex, { instructions } = {}) {
-  const steps = (instructions && instructions[ex.id]) || ex.st || []
+  const details = exerciseDetails(ex, { instructions })
   const lines = [
-    `EJERCICIO: ${ex.n}`,
-    `ID: ${ex.id}`,
-    `GRUPO MUSCULAR: ${label(ex.bp)}`,
-    `MUSCULO PRINCIPAL: ${label(ex.tg)}`,
-    `MUSCULOS SECUNDARIOS: ${(ex.sm || []).map(label).join(', ')}`,
-    `EQUIPO: ${label(ex.eq)}`,
-    `IMAGEN: ${imgSrc(ex)}`,
+    `EJERCICIO: ${details.name}`,
+    `ID: ${details.id}`,
+    `GRUPO MUSCULAR: ${details.bodyPart}`,
+    `MUSCULO PRINCIPAL: ${details.target}`,
+    `MUSCULOS SECUNDARIOS: ${details.secondaryMuscles.join(', ')}`,
+    `EQUIPO: ${details.equipment}`,
+    `IMAGEN: ${details.image}`,
   ]
   // Sin animación no se inventa una URL: la línea se omite.
-  if (ex.gif) lines.push(`GIF ANIMADO: ${gifSrc(ex)}`)
+  if (details.gif) lines.push(`GIF ANIMADO: ${details.gif}`)
   lines.push('PASOS:')
-  steps.forEach((step, index) => lines.push(`${index + 1}. ${step}`))
+  details.steps.forEach((step, index) => lines.push(`${index + 1}. ${step}`))
   return lines.join('\n')
 }
 

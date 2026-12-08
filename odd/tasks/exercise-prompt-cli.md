@@ -210,6 +210,32 @@ política del repo.
 - Push y apertura de PR siguen siendo del dueño (política del repo); la rama
   `feat/exercise-prompt-cli` queda lista y verificada.
 
+## La ruta por URL (agregada después)
+
+El dueño aclaró que las consultas van por **URL + parámetros** sobre el mismo
+JS del buscador, no por CLI de Node. Entonces:
+
+- La ruta vive en `functions/_middleware.js` (`GET /exercises`), que es el
+  middleware que usan **los dos despliegues** (Pages y Worker): responde antes
+  del servidor de assets, para que el fallback de la SPA no conteste con HTML.
+- Mismos parámetros que la biblioteca: `?q=` (lo que ya usa `/#/library?q=`) y
+  `?limit=`.
+- Respuesta `application/json; charset=utf-8`, `Access-Control-Allow-Origin: *`
+  y `Cache-Control: no-store` (la respuesta al azar nunca se cachea).
+- El JSON trae `exercises` con los datos sueltos de cada ejercicio (id, nombre,
+  grupo, músculo principal y secundarios, equipo, URL de la imagen, URL del GIF
+  animado y los pasos) y además `prompt`, que es la misma respuesta en texto
+  plano, lista para pegarse en el prompt de otro proceso. La ficha de texto
+  plano y la de JSON salen de la misma función (`exerciseDetails`), así que no
+  pueden separarse.
+- El catálogo se importa **de forma perezosa**: una visita normal (la app, un
+  asset) no paga los 1.324 ejercicios.
+- URL final: `https://metalgym88.djlabs.cl/exercises?q=sentadilla&limit=1`.
+- Verificado en el runtime real de Cloudflare (`wrangler dev --local`): las
+  tres consultas (con palabra, al azar y sin coincidencia) responden 200 con el
+  texto plano. Bundle del Worker: 1.686 KiB / **219 KiB gzip** (el catálogo y
+  el pack de instrucciones entran como chunks separados).
+
 ## Next step
 
 Cuando el dueño autorice el remoto: publicar `feat/exercise-prompt-cli` y abrir

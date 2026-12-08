@@ -37,11 +37,56 @@ npm test         # vitest suites
 npm run build    # production bundle (dist/)
 ```
 
-## Buscador de ejercicios en texto plano (para prompts)
+## Buscador de ejercicios (para prompts)
 
-Devuelve la ficha de un ejercicio del catálogo (1.324) en texto plano, con la
-URL de la imagen y la del GIF animado. Es la salida para pegarla en el prompt
-de otro proceso: no hay API ni servidor, el catálogo ya está en el repo.
+Devuelve la ficha de un ejercicio del catálogo (1.324) con la URL de la imagen
+y la del GIF animado. Es la salida para pegarla en el prompt de otro proceso:
+no hay API ni servidor, el catálogo ya está en el repo.
+
+### Por URL
+
+El catálogo responde por URL, en JSON, con los mismos parámetros que usa la
+biblioteca (`?q=`):
+
+```bash
+curl https://metalgym88.djlabs.cl/exercises?q=sentadilla&limit=1
+curl https://metalgym88.djlabs.cl/exercises          # un ejercicio al azar
+```
+
+| Parámetro | Qué hace |
+|-----------|----------|
+| `q` | Palabra o palabras de búsqueda (la misma búsqueda de la biblioteca). Sin `q`: un ejercicio al azar. |
+| `limit` | Cuántos ejercicios salen como máximo (1 a 50; por defecto 5). |
+
+La respuesta es `application/json`:
+
+```json
+{
+  "query": "sentadilla",
+  "random": false,
+  "found": true,
+  "count": 1,
+  "exercises": [
+    {
+      "id": "0987",
+      "name": "Sentadilla split unilateral a una pierna con banda elástica",
+      "bodyPart": "piernas",
+      "target": "cuádriceps",
+      "secondaryMuscles": ["glúteos", "isquiotibiales"],
+      "equipment": "banda",
+      "image": "https://cdn.jsdelivr.net/.../images/0987-arsYEd3.jpg",
+      "gif": "https://cdn.jsdelivr.net/.../videos/0987-arsYEd3.gif",
+      "steps": ["Ponte de pie con los pies separados…"]
+    }
+  ],
+  "prompt": "EJERCICIOS ENCONTRADOS (1) PARA: \"sentadilla\"\n\nEJERCICIO: …"
+}
+```
+
+`exercises` trae los datos sueltos y `prompt` trae la misma respuesta en texto
+plano, lista para pegarse en otro prompt. La ruta vive en
+`functions/_middleware.js`, así que funciona igual en el despliegue de Pages y
+en el Worker.
 
 ### CLI
 

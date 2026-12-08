@@ -1,5 +1,72 @@
 export const CSP_NONCE_META_NAME = 'metalgym88-csp-nonce'
 
+// The exercise catalogue as JSON, so another process can ask for it with a
+// URL and nothing else:
+//
+//   GET /exercises?q=sentadilla         → the exercises that match
+//   GET /exercises                      → one exercise at random
+//   GET /exercises?q=sentadilla&limit=1 → at most one
+//
+// It is the SAME search the library uses (src/lib/exercise-search.js), reached
+// with the same parameters the library already takes (?q=). The answer is
+// JSON: the fields of every exercise (name, muscles, equipment, image and
+// animated GIF urls, steps) plus the plain-text prompt in the `prompt` field,
+// ready to be pasted into another process.
+//
+// The catalogue is imported lazily: a normal visit (the app, an asset) never
+// pays for the 1.324 exercises.
+export const EXERCISE_PROMPT_PATH = '/exercises'
+const EXERCISE_PROMPT_DEFAULT_LIMIT = 5
+const EXERCISE_PROMPT_MAX_LIMIT = 50
+
+async function exercisePromptResponse(request, { head = false } = {}) {
+  const url = new URL(request.url)
+  const query = (url.searchParams.get('q') || '').trim()
+  const asked = Number(url.searchParams.get('limit'))
+  const limit = Math.min(
+    Math.max(
+      Number.isFinite(asked) && asked > 0 ? Math.trunc(asked) : EXERCISE_PROMPT_DEFAULT_LIMIT,
+      1
+    ),
+    EXERCISE_PROMPT_MAX_LIMIT
+  )
+
+  const { buildExercisePrompt, exerciseDetails } = await import('../src/lib/exercise-prompt.js')
+  // The translated steps live in their own pack; if it is not there, the
+  // exercise is still served, with the catalogue's steps (in English).
+  let instructions = null
+  try {
+    const pack = await import('../src/instr/es.js')
+    instructions = pack.default || pack
+  } catch (error) {
+    instructions = null
+  }
+
+  const { text, matches, found } = buildExercisePrompt(query, { limit, instructions })
+  const body = {
+    query,
+    // true when no word was asked for and the answer is a random exercise.
+    random: !query,
+    found,
+    count: matches.length,
+    exercises: matches.map(ex => exerciseDetails(ex, { instructions })),
+    // The same answer as plain text, for pasting into another prompt.
+    prompt: text,
+  }
+
+  return new Response(head ? null : JSON.stringify(body, null, 2), {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      // A public, read-only catalogue: any process can read it.
+      'Access-Control-Allow-Origin': '*',
+      // The random answer must never be cached.
+      'Cache-Control': 'no-store',
+    },
+  })
+}
+
+
 // This is the canonical Pages policy. The tracked _headers copies and the HTML
 // meta fallback are regression-tested against it. Mercado Pago's SDK v2
 // bootstrap is authorized by a per-response nonce instead of unstable hashes
@@ -139,7 +206,24 @@ export function injectCspNonce(html, policy, nonce) {
 }
 
 export async function onRequest(context) {
-  const nextRequest = requestWithoutConditionalCacheHeaders(context.request)
+  const request = context.request
+
+  // The catalogue answers before anything else: it does not need the asset
+  // server, and the SPA fallback would otherwise answer with the app's HTML.
+  if (request && request.url) {
+    const url = new URL(request.url)
+    if (url.pathname === EXERCISE_PROMPT_PATH) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response('Only GET\n', {
+          status: 405,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET' },
+        })
+      }
+      return exercisePromptResponse(request, { head: request.method === 'HEAD' })
+    }
+  }
+
+  const nextRequest = requestWithoutConditionalCacheHeaders(request)
   const response = await context.next(nextRequest || undefined)
   if (!isHtmlResponse(response)) return response
 
