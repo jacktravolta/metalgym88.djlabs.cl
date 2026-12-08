@@ -1,4 +1,4 @@
-import { allExercises } from './exercises.js'
+import { allExercises } from './exercise-catalog.js'
 
 // Shared exercise lookup for the library and the AI coach.
 //
