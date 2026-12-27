@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Baño Cercano</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #111; color: #fff; }
+  header { padding: 14px 16px 10px; text-align: center; }
+  header h1 { font-size: 24px; }
+  header p { color: #aaa; font-size: 13px; margin-top: 2px; }
+  #btnBuscar { display: block; width: calc(100% - 32px); margin: 10px 16px; padding: 20px; font-size: 22px; font-weight: 800; background: #ffd700; color: #111; border: 0; border-radius: 16px; cursor: pointer; }
+  #btnBuscar:disabled { background: #555; color: #ccc; }
+  #estado { text-align: center; color: #ccc; font-size: 14px; padding: 4px 16px 10px; min-height: 22px; }
+  #mapa { height: 42vh; width: 100%; background: #222; }
+  #resultado { padding: 14px 16px; }
+  .principal { background: #1e3a1e; border: 2px solid #4caf50; border-radius: 16px; padding: 16px; }
+  .principal .etiqueta { color: #81c784; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+  .principal h2 { font-size: 24px; margin: 6px 0 4px; }
+  .principal .detalle { color: #ddd; font-size: 16px; }
+  .btnLlegar { display: block; text-align: center; margin-top: 14px; padding: 16px; background: #4caf50; color: #fff; font-size: 19px; font-weight: 800; border-radius: 12px; text-decoration: none; }
+  .alternativa { background: #1c1c1c; border: 1px solid #333; border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between; gap: 10px; }
+  .alternativa a { color: #ffd700; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .alternativa small { color: #999; display: block; margin-top: 2px; }
+  .nivel { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; vertical-align: middle; }
+  .n1 { background: #2e7d32; } .n2 { background: #ef6c00; } .n3 { background: #555; }
+  footer { text-align: center; color: #666; font-size: 12px; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚻 Baño Cercano</h1>
+  <p>El baño más seguro cerca de ti, ahora</p>
+</header>
+<button id="btnBuscar">BUSCAR BAÑO AHORA</button>
+<div id="estado">Aprieta el botón y acepta el permiso de ubicación.</div>
+<div id="mapa"></div>
+<div id="resultado"></div>
+<footer>Datos de OpenStreetMap · Si no das permiso de ubicación, toca el mapa donde estás</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// API independiente de baños cercanos (proxy a Overpass).
+// No depende del backend de api-independent: si ese servicio se cae,
+// este endpoint sigue respondiendo con datos de OpenStreetMap.
+const BANOS_API = 'https://api.djlabs.cl/banos/api.php';
+
+const MARCAS_SEGURAS = ["mcdonald's","mcdonalds","burger king","kfc","starbucks","doggis","juan maestro","dunkin","juan valdez","telepizza","papa john's","domino's","subway","pronto","upa","spacio1"];
+let miLat = -33.4372, miLon = -70.6506;
+const mapa = L.map("mapa").setView([miLat, miLon], 15);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap", maxZoom: 19 }).addTo(mapa);
+const capaLugares = L.layerGroup().addTo(mapa);
+let marcadorYo = null;
+
+mapa.on("click", function(e) {
+  miLat = e.latlng.lat; miLon = e.latlng.lng;
+  marcarYo("Punto manual, no es tu GPS");
+  buscar();
+});
+
+function marcarYo(texto) {
+  if (marcadorYo) mapa.removeLayer(marcadorYo);
+  marcadorYo = L.circleMarker([miLat, miLon], { radius: 10, color: "#fff", weight: 3, fillColor: "#2196f3", fillOpacity: 1 }).addTo(mapa).bindPopup(texto || "Estás aquí");
+  mapa.setView([miLat, miLon], 15);
+}
+
+function distanciaMetros(lat1, lon1, lat2, lon2) {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad) * Math.cos(lat2*rad) * Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function clasificar(t) {
+  const marca = (t.brand || t.name || "").toLowerCase();
+  if (t.amenity === "toilets") return { nivel: 1, confianza: 100, tipo: "Baño público" };
+  if (["mall","department_store","supermarket"].includes(t.shop)) return { nivel: 1, confianza: 95, tipo: t.shop === "mall" ? "Mall" : "Supermercado / tienda grande" };
+  if (t.railway === "station") return { nivel: 1, confianza: 90, tipo: "Estación" };
+  if (t.toilets === "yes") return { nivel: 1, confianza: 90, tipo: "Baño confirmado" };
+  if (MARCAS_SEGURAS.some(m => marca.includes(m))) return { nivel: 2, confianza: 85, tipo: "Cadena grande, pide código si es necesario" };
+  if (t.amenity === "fuel") return { nivel: 2, confianza: 80, tipo: "Bencinera" };
+  return { nivel: 3, confianza: 60, tipo: "Local de comida, puede pedir consumo" };
+}
+
+async function buscar() {
+  const btn = document.getElementById("btnBuscar");
+  const estado = document.getElementById("estado");
+  const resultado = document.getElementById("resultado");
+  btn.disabled = true; btn.textContent = "BUSCANDO...";
+  estado.textContent = "Consultando API de baños...";
+  resultado.innerHTML = "";
+  try {
+    const res = await fetch(BANOS_API + "?lat=" + miLat + "&lon=" + miLon);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    const lugares = data.elements.map(el => {
+      const lat = el.lat ?? el.center?.lat;
+      const lon = el.lon ?? el.center?.lon;
+      if (!lat || !lon) return null;
+      const t = el.tags || {};
+      if (t.toilets === "no" || t.access === "private") return null;
+      const dist = distanciaMetros(miLat, miLon, lat, lon);
+      const c = clasificar(t);
+      return { nombre: t.name || t.brand || c.tipo, tipo: c.tipo, nivel: c.nivel, lat, lon, dist,
+               minutos: Math.max(1, Math.round(dist / 80)), horario: t.opening_hours || "",
+               puntaje: c.confianza - dist / 20 };
+    }).filter(Boolean).sort((a,b) => b.puntaje - a.puntaje).slice(0, 8);
+
+    if (!lugares.length) { estado.textContent = "No encontré lugares cerca. Toca el mapa en otro punto."; return; }
+    estado.textContent = "API respondió: " + lugares.length + " lugares. La primera es tu mejor apuesta:";
+    capaLugares.clearLayers();
+    lugares.forEach((l, i) => {
+      L.marker([l.lat, l.lon]).addTo(capaLugares).bindPopup("<b>" + l.nombre + "</b><br>" + Math.round(l.dist) + " m");
+      if (i === 0) L.polyline([[miLat, miLon], [l.lat, l.lon]], { color: "#4caf50", weight: 4 }).addTo(capaLugares);
+    });
+    const p = lugares[0];
+    const urlLlegar = l => "https://www.google.com/maps/dir/?api=1&destination=" + l.lat + "," + l.lon + "&travelmode=walking";
+    resultado.innerHTML =
+      '<div class="principal"><div class="etiqueta">TU MEJOR OPCIÓN</div>' +
+      '<h2>' + p.nombre + ' <span class="nivel n' + p.nivel + '">Nivel ' + p.nivel + '</span></h2>' +
+      '<div class="detalle">' + p.tipo + '<br><b>' + Math.round(p.dist) + ' m · ' + p.minutos + ' min caminando</b>' +
+      (p.horario ? '<br><small>Horario: ' + p.horario + '</small>' : '') + '</div>' +
+      '<a class="btnLlegar" target="_blank" href="' + urlLlegar(p) + '">CÓMO LLEGAR →</a></div>' +
+      lugares.slice(1).map(l =>
+        '<div class="alternativa"><div><b>' + l.nombre + '</b> <span class="nivel n' + l.nivel + '">Nivel ' + l.nivel + '</span>' +
+        '<small>' + l.tipo + ' · ' + Math.round(l.dist) + ' m · ' + l.minutos + ' min</small></div>' +
+        '<a target="_blank" href="' + urlLlegar(l) + '">Ir →</a></div>').join("");
+  } catch (e) {
+    estado.textContent = "Error de API: " + e.message + ". Espera unos segundos y aprieta de nuevo.";
+  } finally {
+    btn.disabled = false; btn.textContent = "BUSCAR BAÑO AHORA";
+  }
+}
+
+// GPS: se pide SOLO al apretar el botón, directo en el click
+document.getElementById("btnBuscar").addEventListener("click", function() {
+  const estado = document.getElementById("estado");
+  if (!navigator.geolocation) { estado.textContent = "Este navegador no tiene GPS. Toca el mapa donde estás."; return; }
+  estado.textContent = "Pidiendo tu ubicación... acepta el permiso.";
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      miLat = pos.coords.latitude; miLon = pos.coords.longitude;
+      estado.textContent = "GPS listo: " + miLat.toFixed(6) + ", " + miLon.toFixed(6) + " · precisión ±" + Math.round(pos.coords.accuracy) + "m";
+      marcarYo("Estás aquí");
+      buscar();
+    },
+    err => {
+      const msgs = {1: "Permiso rechazado. Activa Ubicación en los ajustes del navegador y recarga.", 2: "Sin señal GPS. Toca el mapa donde estás.", 3: "El GPS se demoró demasiado. Aprieta de nuevo."};
+      estado.textContent = msgs[err.code] || "Error de GPS. Toca el mapa donde estás.";
+    },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+  );
+});
+</script>
+</body>
+</html>
