@@ -1,14 +1,20 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { existsSync, readFileSync } from 'node:fs'
 import es from '../../locales/es.js'
+import { clearAccessToken, setAccessToken } from './http.js'
 import {
   normalizeLimits, fetchLimits, clampAmount,
   normalizeQuote, fetchQuote, formatMoney,
   usdPriceLabel, usdPacks, showsCustomAmount, normalizePaypalInfo,
   normalizeMercadoPagoInfo, normalizeProviderKeys, normalizeIva, hasMercadoPagoRail, alternativeRailProvider,
+  cardFormUnavailableMessageKey,
+  buildMercadoPagoInitialization, buildMercadoPagoPayer,
   paymentProviderMethod, availableProvidersForCurrency, selectInitialCurrency,
+  selectWalletCurrency, walletPayButtonLabelKey, startWalletPayment,
   normalizeMovements, fetchMovements, movementDirection, movementLabel, groupMovements,
   normalizeTariffs, fetchTariffs, tariffLabel,
-  createOrder, createCardOrder, extractCardToken, normalizeMercadoPagoCardData,
+  createOrder, createMercadoPagoCheckoutOrder, normalizeMercadoPagoCheckoutOrder,
+  createCardOrder, extractCardToken, normalizeMercadoPagoCardData,
   loadPaypalSdk, mercadopagoSdkUrl, loadMercadoPagoSdk, goToPayment,
   saveTopupRecord, readTopupRecord, clearTopupRecord, TOPUP_RECORD_KEY, TOPUP_TTL_MS,
   orderStatus, statusKind, paymentOutcome, topUpReturnKind, checkReturnedTopUp,
@@ -38,6 +44,7 @@ function mockFetch(responses) {
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  clearAccessToken()
   clearTopupRecord()
 })
 
@@ -356,6 +363,32 @@ describe('payment quote', () => {
   })
 })
 
+describe('card form unavailable copy', () => {
+  it('never promises another payment method when no alternative rail exists', () => {
+    for (const alternative of [null, undefined, '', '   ']) {
+      const copy = cardFormUnavailableMessageKey(alternative)
+      expect(copy).not.toContain('another payment method')
+      expect(copy).toContain('try again')
+    }
+  })
+
+  it('names the alternative payment method when a real rail exists', () => {
+    expect(cardFormUnavailableMessageKey('flow')).toContain('another payment method')
+  })
+
+  it('offers only a retry when the card form fails to load and no alternative exists', () => {
+    const copy = cardFormUnavailableMessageKey(null, { includeCardRetry: true })
+    expect(copy).toContain('try another card')
+    expect(copy).not.toContain('another payment method')
+  })
+
+  it('offers both a retry and the alternative method when a rail exists', () => {
+    const copy = cardFormUnavailableMessageKey('flow', { includeCardRetry: true })
+    expect(copy).toContain('try another card')
+    expect(copy).toContain('another payment method')
+  })
+})
+
 describe('movements', () => {
   it('GETs /credits/movements?heart=…&page=2 and unwraps the { movements, has_more } shape', async () => {
     const m = mockFetch([res(200, {
@@ -592,6 +625,85 @@ describe('createOrder — provider-agnostic order creation', () => {
   })
 })
 
+describe('Mercado Pago hosted checkout order', () => {
+  it('POSTs the server-owned variant with auth, JSON and an Idempotency-Key', async () => {
+    setAccessToken('access-token')
+    const m = mockFetch([res(200, {
+      order_id: 'o-mp-hosted',
+      status: 'pending',
+      redirect_url: 'https://www.mercadopago.cl/checkout/v1/redirect',
+      amount_clp: 5000,
+      credits: 5000,
+    })])
+    vi.stubGlobal('fetch', m.impl)
+
+    const order = await createMercadoPagoCheckoutOrder({
+      variantId: 'mercadopago_5000',
+      legalConsent: { terms: true, privacy: true },
+      heart: 'metalgym88',
+    })
+
+    expect(order).toEqual({
+      orderId: 'o-mp-hosted',
+      status: 'PENDING',
+      redirectUrl: 'https://www.mercadopago.cl/checkout/v1/redirect',
+    })
+    const call = m.seen[0]
+    expect(call.url).toBe(BASE + '/payments/orders/checkout')
+    expect(call.opts.method).toBe('POST')
+    expect(call.opts.headers.Authorization).toBe('Bearer access-token')
+    expect(call.opts.headers['Content-Type']).toBe('application/json')
+    expect(typeof call.opts.headers['Idempotency-Key']).toBe('string')
+    expect(call.opts.headers['Idempotency-Key'].length).toBeGreaterThan(10)
+    expect(JSON.parse(call.opts.body)).toEqual({
+      variant_id: 'mercadopago_5000',
+      legal_consent: { terms: true, privacy: true },
+      heart: 'metalgym88',
+    })
+  })
+
+  it('refuses to create an order before both legal documents are accepted', async () => {
+    const m = mockFetch([])
+    vi.stubGlobal('fetch', m.impl)
+
+    const error = await createMercadoPagoCheckoutOrder({
+      variantId: 'mercadopago_5000',
+      legalConsent: { terms: false, privacy: true },
+      heart: 'metalgym88',
+    }).catch(e => e)
+
+    expect(error.code).toBe('LEGAL_CONSENT_REQUIRED')
+    expect(m.impl).not.toHaveBeenCalled()
+  })
+
+  it('reuses one Idempotency-Key and body across network retries', async () => {
+    const m = mockFetch(['network', res(200, {
+      order_id: 'o-mp-hosted',
+      status: 'PENDING',
+      redirect_url: 'https://pay.example/hosted',
+    })])
+    vi.stubGlobal('fetch', m.impl)
+
+    await createMercadoPagoCheckoutOrder({
+      variantId: 'mercadopago_5000',
+      legalConsent: { terms: true, privacy: true },
+      heart: 'metalgym88',
+    })
+
+    expect(m.impl).toHaveBeenCalledTimes(2)
+    expect(m.seen[0].opts.headers['Idempotency-Key']).toBe(m.seen[1].opts.headers['Idempotency-Key'])
+    expect(m.seen[1].opts.body).toBe(m.seen[0].opts.body)
+  })
+
+  it('normalizes a malformed hosted order without inventing a redirect', () => {
+    expect(normalizeMercadoPagoCheckoutOrder(null)).toEqual({
+      orderId: null,
+      status: '',
+      redirectUrl: null,
+    })
+  })
+})
+
 describe('goToPayment — always the same window', () => {
   it('navigates this window to the gateway and NEVER opens another tab', () => {
     const fakeWindow = {
@@ -687,8 +799,54 @@ describe('card checkout — token only, never raw card data', () => {
   })
 })
 
+describe('Mercado Pago checkout privacy', () => {
+  it('initializes the Brick with the amount and payer email only', () => {
+    expect(buildMercadoPagoInitialization(1000, 'buyer@example.com')).toEqual({
+      amount: 1000,
+      payer: { email: 'buyer@example.com' },
+    })
+    expect(buildMercadoPagoInitialization(1000, '')).toEqual({ amount: 1000 })
+  })
+
+  it('builds the order payer without any customer identification', () => {
+    expect(buildMercadoPagoPayer('buyer@example.com', null)).toEqual({
+      email: 'buyer@example.com',
+    })
+    expect(buildMercadoPagoPayer('buyer@example.com', {
+      email: 'brick@example.com',
+      identification: { type: 'fixture', number: 'discarded' },
+    })).toEqual({ email: 'brick@example.com' })
+  })
+
+  it('has no checkout RUT request copy or profile RUT field source', () => {
+    const walletSource = readFileSync(new URL('../../components/Wallet.jsx', import.meta.url), 'utf8')
+    const walletLibrarySource = readFileSync(new URL('./wallet.js', import.meta.url), 'utf8')
+    expect(walletSource).not.toMatch(/\bRUT\b|identification/i)
+    expect(walletLibrarySource).not.toMatch(/\bRUT\b|identification/i)
+    expect(walletSource).not.toContain('mp-rut')
+    expect(walletSource).not.toContain('s.user?.rut')
+
+    const obsoleteCopy = [
+      'RUT (for the receipt)',
+      'We only need it to issue the receipt.',
+      'We need your RUT to issue the receipt — add it below to continue.',
+      'Enter a valid RUT to issue the receipt.',
+    ]
+    for (const key of obsoleteCopy) expect(es[key]).toBeUndefined()
+  })
+
+  it('keeps this checkout change isolated from the unrelated analytics consent work', () => {
+    expect(existsSync(new URL('../../../public/js/analytics-consent.js', import.meta.url))).toBe(false)
+    expect(existsSync(new URL('../../../public/css/analytics-consent.css', import.meta.url))).toBe(false)
+    expect(readFileSync(new URL('../../../index.html', import.meta.url), 'utf8'))
+      .not.toContain('/js/analytics-consent.js')
+    expect(readFileSync(new URL('../../../public/legal/privacidad.html', import.meta.url), 'utf8'))
+      .not.toContain('analitica-del-sitio')
+  })
+})
+
 describe('Mercado Pago card checkout', () => {
-  it('reads only the Brick token and the card metadata the backend needs', () => {
+  it('reads only the Brick token and card metadata and discards identification', () => {
     const out = normalizeMercadoPagoCardData({
       token: 'mp-token',
       issuer_id: '310',
@@ -696,7 +854,7 @@ describe('Mercado Pago card checkout', () => {
       installments: 1,
       payer: {
         email: 'buyer@example.com',
-        identification: { type: 'RUT', number: '12.345.678-9' },
+        identification: { type: 'fixture', number: 'discarded' },
       },
       card: { number: '4111111111111111', cvv: '123' },
     })
@@ -706,16 +864,15 @@ describe('Mercado Pago card checkout', () => {
       issuerId: '310',
       paymentMethodId: 'master',
       installments: 1,
-      payer: {
-        email: 'buyer@example.com',
-        identification: { type: 'RUT', number: '12.345.678-9' },
-      },
+      payer: { email: 'buyer@example.com' },
     })
     expect(JSON.stringify(out)).not.toContain('4111111111111111')
     expect(JSON.stringify(out)).not.toContain('123')
+    expect(JSON.stringify(out)).not.toContain('identification')
+    expect(JSON.stringify(out)).not.toContain('discarded')
   })
 
-  it('allows a buyer without a RUT to pay by card', () => {
+  it('normalizes the payer email without adding identification', () => {
     const out = normalizeMercadoPagoCardData({
       token: 'mp-token',
       issuer_id: '310',
@@ -729,11 +886,11 @@ describe('Mercado Pago card checkout', () => {
       issuerId: '310',
       paymentMethodId: 'master',
       installments: 1,
-      payer: { email: 'buyer@example.com', identification: null },
+      payer: { email: 'buyer@example.com' },
     })
   })
 
-  it('POSTs the pinned Mercado Pago body with its Idempotency-Key', async () => {
+  it('POSTs the Mercado Pago body without identification and with its Idempotency-Key', async () => {
     const m = mockFetch([res(200, {
       order_id: 'o-mp',
       provider_order_id: 'mp-order-1',
@@ -752,7 +909,7 @@ describe('Mercado Pago card checkout', () => {
       installments: 1,
       payer: {
         email: 'buyer@example.com',
-        identification: { type: 'RUT', number: '12.345.678-9' },
+        identification: { type: 'fixture', number: 'discarded' },
       },
       legalConsent: { terms: true, privacy: true },
     })
@@ -771,11 +928,11 @@ describe('Mercado Pago card checkout', () => {
       installments: 1,
       payer: {
         email: 'buyer@example.com',
-        identification: { type: 'RUT', number: '12.345.678-9' },
       },
       legal_consent: { terms: true, privacy: true },
       heart: 'metalgym88',
     })
+    expect(JSON.parse(call.opts.body).payer.identification).toBeUndefined()
     expect(order).toEqual({
       orderId: 'o-mp',
       providerOrderId: 'mp-order-1',
@@ -798,7 +955,7 @@ describe('Mercado Pago card checkout', () => {
       installments: 1,
       payer: {
         email: 'buyer@example.com',
-        identification: { type: 'RUT', number: '12.345.678-9' },
+        identification: { type: 'fixture', number: 'discarded' },
       },
       legalConsent: { terms: true, privacy: true },
     })
@@ -814,6 +971,7 @@ describe('Mercado Pago JS SDK loader', () => {
     const document = {
       head: { appendChild: el => { appended.push(el) } },
       createElement: () => ({}),
+      querySelector: () => null,
     }
     const builder = { create: vi.fn() }
     const fakeWindow = {}
@@ -836,7 +994,32 @@ describe('Mercado Pago JS SDK loader', () => {
     })
     appended[0].onload()
     expect(await loaded).toBe(builder)
-    expect(fakeWindow.MercadoPago).toHaveBeenCalledWith('APP_USR-public-test')
+    expect(fakeWindow.MercadoPago.mock.calls[0]).toEqual(['APP_USR-public-test'])
+  })
+
+  it('passes the page CSP nonce to the SDK constructor when the middleware published one', async () => {
+    const builder = { create: vi.fn() }
+    const meta = { getAttribute: vi.fn(() => 'page-csp-nonce') }
+    const document = {
+      head: { appendChild: vi.fn() },
+      createElement: () => ({}),
+      querySelector: vi.fn(() => meta),
+    }
+    const fakeWindow = {
+      MercadoPago: vi.fn(function MercadoPago(key) {
+        this.publicKey = key
+        this.bricks = () => builder
+      }),
+    }
+    vi.stubGlobal('document', document)
+    vi.stubGlobal('window', fakeWindow)
+
+    expect(await loadMercadoPagoSdk({ publicKey: 'APP_USR-public-test' })).toBe(builder)
+    expect(document.querySelector).toHaveBeenCalledWith('meta[name="metalgym88-csp-nonce"]')
+    expect(fakeWindow.MercadoPago.mock.calls[0]).toEqual([
+      'APP_USR-public-test',
+      { deviceProfileCspNonce: 'page-csp-nonce' },
+    ])
   })
 
   it('does not load the SDK without a public key and reports a failed load honestly', async () => {

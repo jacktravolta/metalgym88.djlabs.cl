@@ -12,7 +12,7 @@
 // Payment provider is deliberately unnamed everywhere (client copy included): the
 // gateway is platform-side and provider-agnostic.
 import { phttp } from './http.js'
-import { withHeart, withHeartQuery } from './config.js'
+import { HEART, withHeart, withHeartQuery } from './config.js'
 import { fmtNum } from '../format.js'
 
 /* ============================ limits ============================ */
@@ -200,27 +200,61 @@ export function selectInitialCurrency(quote) {
   return available.find(currency => currency.currency === quote.defaultCurrency) || available[0] || null
 }
 
+// The owner-facing price band always starts in CLP. USD is the second choice;
+// a quote without an available CLP row may fall back to its first available
+// currency so the wallet never points at a disabled option.
+export function selectWalletCurrency(quote) {
+  if (!isObject(quote) || !Array.isArray(quote.currencies)) return null
+  const available = quote.currencies.filter(currency => currency && currency.available)
+  const clp = available.find(currency => currency.currency === 'CLP')
+  const usd = available.find(currency => currency.currency === 'USD')
+  return clp || usd || available[0] || null
+}
+
+// One primary action names the selected currency. The source string is English;
+// each locale translates it without changing the currency code.
+export function walletPayButtonLabelKey(currency) {
+  return currencyCode(currency) === 'USD'
+    ? 'Pay in USD with PayPal'
+    : 'Pay in CLP with Mercado Pago'
+}
+
 // Older quotes did not advertise providers per currency. Their previous wallet
 // behaviour remains: USD used PayPal when it was configured; every other
 // currency used the redirect rail.
 export function availableProvidersForCurrency(currencyRow, quote) {
   if (!isObject(currencyRow)) return []
   if (Array.isArray(currencyRow.providers)) return currencyRow.providers
+  if (quote && Array.isArray(quote.providers) && quote.providers.length) return quote.providers
   if (currencyRow.currency === 'USD' && quote && quote.paypal) return ['paypal']
   return ['flow']
 }
 
-// The rail to name when the person chooses NOT to pay by card. A currency the
-// heart bills through the in-app card form (Mercado Pago) has NO redirect
-// alternative: naming one would charge through a gateway the heart never chose
-// for that currency. null means "this currency has no other rail" — the wallet
-// hides the alternative instead of inventing one.
+// The secondary rail to name for a currency. Mercado Pago is the primary CLP
+// checkout, so it is never presented as an alternative to itself. null means
+// the platform advertised no secondary rail; the wallet must not invent one.
 export function alternativeRailProvider(currencyRow, quote) {
   const advertised = availableProvidersForCurrency(currencyRow, quote)
     .map(name => stringOrNull(name)?.toLowerCase())
     .filter(Boolean)
   if (advertised.includes('mercadopago')) return null
   return advertised.find(name => name !== 'fake') || null
+}
+
+// The card form's own failure copy depends on whether the buyer really has
+// another rail to fall back on. Promising "another payment method" when
+// alternativeRailProvider is null would send the person looking for a button
+// that does not exist, so the no-alternative wording only offers a retry.
+export function cardFormUnavailableMessageKey(alternativeProvider, { includeCardRetry = false } = {}) {
+  const hasAlternative = typeof alternativeProvider === 'string' && alternativeProvider.trim() !== ''
+  if (includeCardRetry) {
+    return hasAlternative
+      ? "The card form couldn't be loaded — try another card or use another payment method."
+      : "The card form couldn't be loaded — try another card or try again in a moment."
+  }
+  return hasAlternative
+    ? "The card form isn't available right now — you can use another payment method."
+    : "The card form isn't available right now — please try again in a moment."
 }
 
 // A missing quote endpoint is expected while the API is being deployed. Every
@@ -458,6 +492,63 @@ export async function createOrder(amountClp, { currency = 'CLP', variantId, docu
   throw lastErr
 }
 
+// The hosted Mercado Pago checkout answers with the platform order and the URL
+// where the buyer completes the payment. Keep the client contract small: the
+// server owns the amount and credits, while the browser only needs the order
+// identity, status and redirect target.
+export function normalizeMercadoPagoCheckoutOrder(data) {
+  const source = isObject(data) && isObject(data.data) ? data.data : data
+  if (!isObject(source)) return { orderId: null, status: '', redirectUrl: null }
+  return {
+    orderId: stringOrNull(source.order_id) || stringOrNull(source.orderId),
+    status: String(source.status || '').toUpperCase(),
+    redirectUrl: stringOrNull(source.redirect_url) || stringOrNull(source.redirectUrl),
+  }
+}
+
+// Creates a hosted Mercado Pago checkout order. The legal consent is enforced
+// here as well as in the wallet, so no caller can create an order before the
+// buyer accepted both documents. Network retries reuse one Idempotency-Key.
+export async function createMercadoPagoCheckoutOrder({ variantId, legalConsent, heart } = {}) {
+  const selectedVariant = stringOrNull(variantId)
+  if (!selectedVariant) {
+    const error = new Error('A recharge option is required')
+    error.code = 'RECHARGE_VARIANT_REQUIRED'
+    throw error
+  }
+  const consent = normalizeLegalConsent(legalConsent)
+  if (!consent || !consent.terms || !consent.privacy) {
+    const error = new Error('Legal consent required')
+    error.code = 'LEGAL_CONSENT_REQUIRED'
+    throw error
+  }
+
+  const key = newKey()
+  const body = {
+    variant_id: selectedVariant,
+    legal_consent: consent,
+    heart: stringOrNull(heart) || HEART,
+  }
+  const opts = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Idempotency-Key': key,
+    },
+    body: JSON.stringify(body),
+  }
+  let lastErr = null
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return normalizeMercadoPagoCheckoutOrder(await phttp('/payments/orders/checkout', opts))
+    } catch (e) {
+      if (e && typeof e.status === 'number') throw e
+      lastErr = e
+    }
+  }
+  throw lastErr
+}
+
 /* ============================ payment gateway ============================ */
 
 // A recharge ALWAYS continues in this same window. The gateway replaces the app
@@ -476,6 +567,67 @@ export function goToPayment(url) {
   }
   location.href = url
   return true
+}
+
+// Starts the selected hosted checkout. CLP creates a Mercado Pago checkout
+// order; USD keeps the existing PayPal order endpoint. Both leave through the
+// same window, and neither provider is contacted before legal consent.
+export async function startWalletPayment({
+  currency,
+  variantId,
+  legalAccepted,
+  createCheckoutOrder = createMercadoPagoCheckoutOrder,
+  createRedirectOrder = createOrder,
+  navigate = goToPayment,
+  onOrderCreated,
+} = {}) {
+  if (legalAccepted !== true) {
+    const error = new Error('Legal consent required')
+    error.code = 'LEGAL_CONSENT_REQUIRED'
+    throw error
+  }
+  const selectedVariant = stringOrNull(variantId)
+  if (!selectedVariant) {
+    const error = new Error('A recharge option is required')
+    error.code = 'RECHARGE_VARIANT_REQUIRED'
+    throw error
+  }
+
+  const selectedCurrency = currencyCode(currency) || 'CLP'
+  const consent = { terms: true, privacy: true }
+  let order = null
+  let redirectUrl = null
+
+  if (selectedCurrency === 'USD') {
+    const result = await createRedirectOrder(null, {
+      currency: 'USD',
+      variantId: selectedVariant,
+      legalConsent: consent,
+    })
+    order = result && result.order
+    redirectUrl = order && (order.redirect_url || order.redirectUrl)
+  } else if (selectedCurrency === 'CLP') {
+    order = await createCheckoutOrder({
+      variantId: selectedVariant,
+      legalConsent: consent,
+      heart: HEART,
+    })
+    redirectUrl = order && order.redirectUrl
+  } else {
+    const error = new Error('Unsupported recharge currency')
+    error.code = 'RECHARGE_CURRENCY_UNAVAILABLE'
+    throw error
+  }
+
+  if (!redirectUrl) {
+    const error = new Error('Payment URL missing')
+    error.code = 'PAYMENT_URL_MISSING'
+    throw error
+  }
+  const orderId = order && (order.orderId || order.order_id || order.id)
+  if (orderId && typeof onOrderCreated === 'function') onOrderCreated(orderId)
+  const navigated = navigate(redirectUrl)
+  return { order, redirectUrl, navigated }
 }
 
 /* ============================ card provider SDKs ============================ */
@@ -540,9 +692,30 @@ export function loadPaypalSdk(paypal) {
 
 /* ============================ Mercado Pago Brick ============================ */
 
+// Builds the Brick initialization with the amount and payer email only.
+export function buildMercadoPagoInitialization(amount, email) {
+  const initialization = { amount }
+  const payerEmail = stringOrNull(email)
+  if (!payerEmail) return initialization
+
+  initialization.payer = { email: payerEmail }
+  return initialization
+}
+
+// Builds the payer sent with the card order. The Brick payer email wins when
+// available; only the payer email is collected or forwarded.
+export function buildMercadoPagoPayer(email, brickPayer) {
+  const source = isObject(brickPayer) ? brickPayer : {}
+  const payerEmail = stringOrNull(source.email) || stringOrNull(email)
+  if (!payerEmail) return null
+
+  return { email: payerEmail }
+}
+
 // The official Checkout Bricks SDK v2. The public key comes from the quote;
 // the script itself is the same for test and production credentials.
 const MERCADOPAGO_SDK_URL = 'https://sdk.mercadopago.com/js/v2'
+const MERCADOPAGO_CSP_NONCE_META = 'metalgym88-csp-nonce'
 const mercadoPagoSdkLoads = new Map()
 
 export function mercadopagoSdkUrl(mercadopago) {
@@ -550,10 +723,24 @@ export function mercadopagoSdkUrl(mercadopago) {
   return stringOrNull(info.publicKey) ? MERCADOPAGO_SDK_URL : null
 }
 
+// The Pages middleware publishes the per-response CSP nonce in a dedicated
+// meta element. A host without that middleware simply omits the option.
+export function mercadoPagoCspNonce() {
+  if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return null
+  const meta = document.querySelector(`meta[name="${MERCADOPAGO_CSP_NONCE_META}"]`)
+  const nonce = meta && typeof meta.getAttribute === 'function' ? meta.getAttribute('content') : null
+  return stringOrNull(nonce)
+}
+
 function mercadoPagoBuilder(publicKey) {
   if (typeof window === 'undefined' || typeof window.MercadoPago !== 'function') return null
   try {
-    const sdk = new window.MercadoPago(publicKey)
+    // deviceProfileCspNonce is implemented by the official Mercado Pago SDK v2
+    // bundle, but it is absent from the vendor's public TypeScript definitions.
+    const nonce = mercadoPagoCspNonce()
+    const sdk = nonce
+      ? new window.MercadoPago(publicKey, { deviceProfileCspNonce: nonce })
+      : new window.MercadoPago(publicKey)
     return sdk && typeof sdk.bricks === 'function' ? sdk.bricks() : null
   } catch {
     return null
@@ -631,16 +818,13 @@ export function normalizeMercadoPagoCardData(data) {
   const installments = numberOrNull(data.installments)
   const payer = isObject(data.payer) ? data.payer : null
   const email = payer ? stringOrNull(payer.email) : null
-  const identification = payer && isObject(payer.identification) ? payer.identification : null
-  const type = identification ? stringOrNull(identification.type)?.toUpperCase() : null
-  const number = identification ? stringOrNull(identification.number) : null
   if (!token || !issuerId || !paymentMethodId || installments == null || installments < 1 || !email) return null
   return {
     token,
     issuerId,
     paymentMethodId,
     installments: Math.round(installments),
-    payer: { email, identification: type && number ? { type, number } : null },
+    payer: { email },
   }
 }
 
@@ -682,11 +866,8 @@ export async function createCardOrder(variantId, cardToken, {
     body.payment_method_id = stringOrNull(paymentMethodId)
     body.installments = numberOrNull(installments)
     if (isObject(payer)) {
-      body.payer = { email: stringOrNull(payer.email) }
-      const identification = isObject(payer.identification) ? payer.identification : null
-      const type = identification ? stringOrNull(identification.type)?.toUpperCase() : null
-      const number = identification ? stringOrNull(identification.number) : null
-      if (type && number) body.payer.identification = { type, number }
+      const payerEmail = stringOrNull(payer.email)
+      if (payerEmail) body.payer = { email: payerEmail }
     }
   } else if (selectedProvider) {
     body.provider = selectedProvider
