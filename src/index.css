@@ -1152,19 +1152,14 @@ body.resting #coach-fab{bottom:calc(200px + var(--sab))}
   background:#000;
 }
 
-/* Botón Mecago en la barra inferior: naranja tipo botón principal */
+/* Botón Mecago en la barra: solo el icono azul de baño */
 #tabbar button.mecago-tab{
   flex:0 0 auto;
-  padding:7px 10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:0;
+  width:42px;height:42px;padding:0;
   border-radius:var(--r-sm);
-  background:var(--orange);
-  color:#000;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:.005em;
+  background:transparent;
   transition:transform var(--fast),opacity var(--fast);
 }
-#tabbar button.mecago-tab:active{
-  transform:scale(.94);
-  opacity:.9;
-}
+#tabbar button.mecago-tab .mecago-tab-icon{width:28px;height:28px;display:block}
+#tabbar button.mecago-tab:active{transform:scale(.92);opacity:.9}

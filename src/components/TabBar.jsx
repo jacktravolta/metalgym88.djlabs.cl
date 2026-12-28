@@ -93,11 +93,24 @@ export default function TabBar({ onStart }) {
         </button>
       )}
       <button
+        type="button"
         className="mecago-tab"
         onClick={() => { setMecagoRutaOpen(false); setMecagoOpen(true) }}
         title={t('Baño cercano — MeCago')}
+        aria-label={t('Baño cercano — MeCago')}
       >
-        <span>{t('Mecago')}</span>
+        <svg className="mecago-tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="20" height="20" rx="4.6" fill="#1e88e5" />
+          <circle cx="8.2" cy="6.9" r="1.65" fill="#fff" />
+          <rect x="6.3" y="9" width="3.8" height="4.8" rx="1.2" fill="#fff" />
+          <rect x="6.5" y="13.1" width="1.4" height="4.5" rx=".7" fill="#fff" />
+          <rect x="8.5" y="13.1" width="1.4" height="4.5" rx=".7" fill="#fff" />
+          <circle cx="15.8" cy="6.9" r="1.65" fill="#fff" />
+          <path d="M15.8 9 12.9 15.1h5.8z" fill="#fff" />
+          <rect x="14.6" y="15.1" width="1.2" height="2.7" rx=".6" fill="#fff" />
+          <rect x="15.9" y="15.1" width="1.2" height="2.7" rx=".6" fill="#fff" />
+          <rect x="11.75" y="4" width="0.6" height="16" rx=".3" fill="rgba(255,255,255,.55)" />
+        </svg>
       </button>
       <Tab k="stats" icon="chart" to="/stats" label={t('Stats')} />
       <Tab k="library" icon="list" to="/library" label={t('Exercises')} />

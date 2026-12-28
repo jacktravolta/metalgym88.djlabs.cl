@@ -143,3 +143,11 @@ revista.
   ("Estás en: <lugar por Nominatim reverse> · lat, lon") y el mapa marca al
   usuario con un icono de persona (divIcon `.marcador-persona` con pulso),
   también usado como origen en el modal de ruta.
+
+## Botón de mecago dentro de la app (2026-12-28)
+
+- `TabBar.jsx`: el botón `.mecago-tab` ya no muestra el texto "Mecago";
+  ahora es solo el icono azul de baño (SVG cuadrado azul #1e88e5 con figuras
+  de hombre/mujer en blanco), con `aria-label`/`title` "Baño cercano — MeCago".
+- `src/index.css`: `.mecago-tab` pasa a botón de icono 42×42 sin fondo
+  (icono 28×28), en vez de píldora naranja con texto.
