@@ -54,3 +54,12 @@ alimentan el promedio. Los endpoints viven en `api-independent` bajo el corazón
   cantidad de lugares (`node scripts/e2e/banos-resenas-public.mjs 100`).
 - Apaga `banos_resenas.anti_spam` durante la corrida y lo restaura al final;
   limpia las reseñas de prueba (`e2e.banos.%@example.com`) salvo `E2E_KEEP_DATA=1`.
+
+## Documentación del script E2E
+
+- `scripts/e2e/banos-resenas-public.md` documenta el flujo completo, el
+  parámetro de cantidad de lugares, variables de entorno, generación de
+  identidades realistas (dominios gmail/hotmail/outlook/yahoo/icloud),
+  comentarios meta-api con tono aleatorio y voto ⭐/💩, apertura del mapa de
+  ruta, apagado/restauración de `banos_resenas.anti_spam` y el criterio PASS.
+- Por defecto las reseñas quedan en la base; `E2E_CLEANUP=1` las borra.

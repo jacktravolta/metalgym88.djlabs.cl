@@ -9,14 +9,14 @@
 //
 // Desactiva el anti-spam del endpoint durante la prueba (config
 // banos_resenas.anti_spam = false en api-independent) y lo restaura al final.
-// Al terminar borra las reseñas de prueba (salvo E2E_KEEP_DATA=1).
+// Por defecto las reseñas QUEDAN en la base con datos realistas; E2E_CLEANUP=1 las borra al final.
 //
 // Uso (manual, autónomo):
 //   node scripts/e2e/banos-resenas-public.mjs 3          # visita 3 lugares
 //   node scripts/e2e/banos-resenas-public.mjs 100        # corrida de 100
 //   node scripts/e2e/banos-resenas-public.mjs --lugares 2
 //   E2E_URL=https://metalgym88.djlabs.cl/mecago/
-//   E2E_KEEP_DATA=1
+//   E2E_CLEANUP=1   (borra las reseñas al terminar; por defecto quedan)
 //   META_API_URL=http://127.0.0.1:8055
 import { launchChrome, CDPConnection } from './cdp.js'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -30,7 +30,7 @@ const API_ROOT = process.env.API_ROOT || path.resolve(REPO_ROOT, '../api-indepen
 const API_CONFIG = process.env.API_CONFIG || path.join(API_ROOT, 'config/config.php')
 const URL = process.env.E2E_URL || 'https://metalgym88.djlabs.cl/mecago/'
 const META_API = process.env.META_API_URL || 'http://127.0.0.1:8055'
-const KEEP_DATA = process.env.E2E_KEEP_DATA === '1'
+const CLEANUP = process.env.E2E_CLEANUP === '1'
 const MAX_POR_DIRECCION = 8
 
 // Direcciones verificadas dentro de la vista de Santiago del buscador.
@@ -76,8 +76,50 @@ const ADDRESS_POOL = [
   'Plaza Pedro de Valdivia, Santiago',
 ]
 
-const TEST_EMAIL_DOMAIN = 'example.com'
+const NOMBRES = [
+  'Camila', 'Valentina', 'Sofía', 'Martina', 'Josefa', 'Antonia', 'Isidora', 'Fernanda',
+  'Magdalena', 'Constanza', 'Javiera', 'Francisca', 'Catalina', 'Daniela', 'Paulina', 'Emilia',
+  'Matías', 'Benjamín', 'Vicente', 'Sebastián', 'Joaquín', 'Cristóbal', 'Nicolás', 'Diego',
+  'Tomás', 'Felipe', 'Andrés', 'Rodrigo', 'Marcelo', 'Cristián', 'Patricio', 'Gonzalo',
+  'Álvaro', 'Ignacio', 'Raimundo', 'Trinidad', 'Renata', 'Amanda', 'Florencia', 'Pascale',
+]
+const APELLIDOS = [
+  'González', 'Muñoz', 'Rojas', 'Díaz', 'Pérez', 'Soto', 'Contreras', 'Silva', 'Martínez',
+  'Sepúlveda', 'Morales', 'Rodríguez', 'López', 'Fuentes', 'Hernández', 'Torres', 'Araya',
+  'Flores', 'Espinoza', 'Valenzuela', 'Castillo', 'Tapia', 'Reyes', 'Gutiérrez', 'Castro',
+  'Pizarro', 'Álvarez', 'Cáceres', 'Vargas', 'Carrasco', 'Sandoval', 'Zúñiga', 'Vergara',
+]
+const DOMINIOS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com']
 const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+function slug(texto) {
+  return String(texto).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+// Nombres y correos realistas, distintos en cada vuelta.
+function generarIdentidades(n) {
+  const nombres = shuffle(NOMBRES)
+  const apellidos = shuffle(APELLIDOS)
+  const vistos = new Set()
+  const out = []
+  let i = 0
+  while (out.length < n) {
+    const pila = i++
+    const nombre = nombres[pila % nombres.length]
+    const ap1 = apellidos[(pila * 7 + Math.floor(pila / nombres.length)) % apellidos.length]
+    const ap2 = apellidos[(pila * 13 + 3) % apellidos.length]
+    const display = ap2 !== ap1 ? `${nombre} ${ap1} ${ap2}` : `${nombre} ${ap1}`
+    const dominio = DOMINIOS[Math.floor(Math.random() * DOMINIOS.length)]
+    const numero = Math.floor(Math.random() * 90) + 10
+    const local = `${slug(nombre)}.${slug(ap1)}${numero}`
+    const email = `${local}@${dominio}`
+    if (vistos.has(email)) continue
+    vistos.add(email)
+    out.push({ nombre: display, email })
+  }
+  return out
+}
 
 function leerCantidadLugares() {
   const args = process.argv.slice(2)
@@ -116,17 +158,19 @@ function restoreAntiSpam() {
   }
 }
 
-function cleanupTestData() {
-  if (KEEP_DATA) {
-    console.log('E2E_KEEP_DATA=1: se conservan las reseñas de prueba')
+function cleanupTestData(emails) {
+  if (!CLEANUP) {
+    console.log(`reseñas conservadas en la base (${(emails || []).length} correos generados). Usa E2E_CLEANUP=1 para borrarlas.`)
     return
   }
+  const emailsB64 = Buffer.from(JSON.stringify(emails || []), 'utf8').toString('base64')
   const code = [
     `require ${JSON.stringify(path.join(API_ROOT, 'app/Core/autoload.php'))};`,
     `require ${JSON.stringify(path.join(API_ROOT, 'app/Core/Config.php'))};`,
     `App\\Core\\Config::load(${JSON.stringify(API_CONFIG)});`,
     `$pdo = App\\Core\\Database::connection();`,
-    `$pdo->exec("DELETE FROM banos_resenas WHERE email LIKE 'e2e.banos.%@${TEST_EMAIL_DOMAIN}'");`,
+    `$emails = json_decode(base64_decode(${JSON.stringify(emailsB64)}), true);`,
+    `if ($emails) { $in = implode(',', array_fill(0, count($emails), '?')); $st = $pdo->prepare("DELETE FROM banos_resenas WHERE email IN ($in)"); $st->execute($emails); }`,
     `$pdo->exec("DELETE FROM rate_limits WHERE bucket_key LIKE 'banos_resena:%'");`,
   ].join(' ')
   try {
@@ -229,6 +273,7 @@ const apiResponses = []
 const reqMethods = new Map()
 const lugares = []
 const fallos = []
+let correosPrueba = []
 
 try {
   disableAntiSpam()
@@ -391,6 +436,8 @@ try {
   }
 
   const planes = planificarValoraciones(LUGARES_A_VISITAR)
+  const identidades = generarIdentidades(LUGARES_A_VISITAR)
+  correosPrueba = identidades.map(x => x.email)
   const direcciones = shuffle(ADDRESS_POOL)
   const revisadas = new Set()
   let planIdx = 0
@@ -423,8 +470,9 @@ try {
       const plan = lotePlanes[j]
       const com = comentarios[j]
       const n = lugares.length + 1
-      const email = `e2e.banos.${n}@${TEST_EMAIL_DOMAIN}`
-      const nombre = `Prueba E2E ${n}`
+      const ident = identidades[n - 1]
+      const email = ident.email
+      const nombre = ident.nombre
       try {
         const result = await submitReview(c.key, { voto: plan.voto, nombre, email, mensaje: com.texto })
         const mapa = await openRouteMap(c.key)
@@ -481,7 +529,7 @@ try {
   console.error('consoleErrors:', JSON.stringify(consoleErrors.slice(0, 10)))
   process.exitCode = 1
 } finally {
-  try { cleanupTestData() } catch { /* ignore */ }
+  try { cleanupTestData(correosPrueba) } catch { /* ignore */ }
   restoreAntiSpam()
   try { cdp.close() } catch { /* ignore */ }
   await chrome.close().catch(() => {})
