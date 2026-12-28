@@ -191,14 +191,12 @@
 
     wirePreferencesButton();
 
+    // First-visit modal removed: analytics stays off unless a previous
+    // decision already authorized it. Preferences can still be changed
+    // from the privacy page's "Cambiar preferencias de analítica" button.
     if (decision === GRANTED) {
       loadGtm();
-      return;
     }
-
-    if (decision === DENIED) return;
-
-    showBanner();
   }
 
   // Small public API for the privacy page to request the choice again.

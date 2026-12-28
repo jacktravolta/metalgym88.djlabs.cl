@@ -42,7 +42,7 @@
   --purple:#bf5af2; --mint:#63e6e2; --brown:#ac8e68; --grey:#8e8e93;
 
   /* accent (per-account, synced) */
-  --acc:  var(--orange);
+  --acc:  var(--green);
   --acc-2:#248a3d;
   --on-acc:#000000;
   --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
@@ -1098,73 +1098,4 @@ body.resting #coach-fab{bottom:calc(200px + var(--sab))}
 
   .exmedia img{height:380px}
   .hm-wrap{display:flex;flex-direction:column;align-items:center}
-}
-
-/* ------------------------------------------------------------ mecago modal -- */
-.mecago-modal{
-  position:fixed;
-  inset:0;
-  z-index:200;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(0,0,0,.62);
-  backdrop-filter:blur(4px);
-}
-.backdrop-xyz{
-  position:absolute;
-  inset:0;
-}
-.mecago-panel{
-  position:relative;
-  width:min(94vw, 430px);
-  height:min(88vh, 760px);
-  background:var(--bg-el);
-  border-radius:var(--r-xl);
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  box-shadow:0 20px 60px -12px rgba(0,0,0,.5);
-}
-.mecago-close{
-  position:absolute;
-  top:10px;
-  right:10px;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:rgba(0,0,0,.55);
-  color:#fff;
-  font-size:18px;
-  font-weight:600;
-  line-height:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:10;
-  transition:background var(--fast);
-}
-.mecago-close:active{background:rgba(0,0,0,.72)}
-.mecago-panel iframe{
-  flex:1;
-  width:100%;
-  border:none;
-  background:#000;
-}
-
-/* Botón Mecago en la barra inferior: naranja tipo botón principal */
-#tabbar button.mecago-tab{
-  flex:0 0 auto;
-  padding:7px 10px;
-  border-radius:var(--r-sm);
-  background:var(--orange);
-  color:#000;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:.005em;
-  transition:transform var(--fast),opacity var(--fast);
-}
-#tabbar button.mecago-tab:active{
-  transform:scale(.94);
-  opacity:.9;
 }
