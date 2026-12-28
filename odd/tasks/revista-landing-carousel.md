@@ -122,3 +122,14 @@ revista.
   en Landing/App/Login/TabBar/legal y logo visible en header de mecago.
 - Header móvil: media queries ≤639.98px y ≤359.98px; MeCago y burger caben
   en 390/360/320 px sin desbordes.
+
+## Mecago: rutas reales y doble X (2026-12-28)
+
+- `obtenerRutaReal()`: FOSSGIS `routed-foot` (a pie) y fallback OSRM driving,
+  `overview=full&geometries=geojson`; si ambos fallan queda la línea recta
+  discontinua. Se usa en el mapa principal (mejor opción) y en el modal de ruta
+  (actualiza distancia/tiempo). Hosts en `connect-src` de `MECAGO_CSP` y
+  `_headers`.
+- La página de mecago avisa al padre por `postMessage` cuando abre/cierra el
+  modal de ruta; Landing y TabBar ocultan su X exterior mientras el modal
+  interno está abierto (una sola X visible).

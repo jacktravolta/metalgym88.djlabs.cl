@@ -34,6 +34,19 @@ export default function TabBar({ onStart }) {
   const isAuthed = user || isGuest
   const cur = loc.pathname.split('/')[1] || 'home'
   const [mecagoOpen, setMecagoOpen] = useState(false)
+  const [mecagoRutaOpen, setMecagoRutaOpen] = useState(false)
+  // Baño Cercano avisa cuando abre su modal de ruta: ocultamos la X exterior
+  // para no mostrar dos cierres a la vez.
+  useEffect(() => {
+    const onMessage = (ev) => {
+      if (ev.origin !== window.location.origin) return
+      const data = ev.data
+      if (!data || data.source !== 'mecago') return
+      setMecagoRutaOpen(!!data.modalRuta)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
   const on = k => {
     if (cur === k) return true
     // History and Settings have their own entries in the rail; on the phone they
@@ -81,7 +94,7 @@ export default function TabBar({ onStart }) {
       )}
       <button
         className="mecago-tab"
-        onClick={() => setMecagoOpen(true)}
+        onClick={() => { setMecagoRutaOpen(false); setMecagoOpen(true) }}
         title={t('Baño cercano — MeCago')}
       >
         <span>{t('Mecago')}</span>
@@ -96,7 +109,9 @@ export default function TabBar({ onStart }) {
       {mecagoOpen && (
         <div className="mecago-modal" role="dialog" aria-modal="true" aria-label="MeCago">
           <div className="mecago-panel">
-            <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            {!mecagoRutaOpen && (
+              <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            )}
             <iframe src="/mecago/" title="MeCago" allow="geolocation" />
           </div>
         </div>

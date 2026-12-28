@@ -419,6 +419,19 @@ export default function Landing() {
 
   // Mecago modal: abre en un modal con iframe a /mecago/index.html
   const [mecagoOpen, setMecagoOpen] = useState(false)
+  const [mecagoRutaOpen, setMecagoRutaOpen] = useState(false)
+  // Baño Cercano avisa cuando abre su modal de ruta: ocultamos la X exterior
+  // para no mostrar dos cierres a la vez.
+  useEffect(() => {
+    const onMessage = (ev) => {
+      if (ev.origin !== window.location.origin) return
+      const data = ev.data
+      if (!data || data.source !== 'mecago') return
+      setMecagoRutaOpen(!!data.modalRuta)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
 
   // The landing signs the person in here, but the PANEL is the hash-router
   // app: the landing is a page of its own, so going in after a successful
@@ -556,7 +569,7 @@ export default function Landing() {
               <span className="lg-cta-wide">Entrar al panel</span>
               <span className="lg-cta-narrow">Entrar</span>
             </a>
-            <button className="btn-naranja" onClick={() => setMecagoOpen(true)}>MeCago!</button>
+            <button className="btn-naranja" onClick={() => { setMecagoRutaOpen(false); setMecagoOpen(true) }}>MeCago!</button>
             {/* Phones only: three CSS bars, no icon dependency. */}
             <button
               type="button"
@@ -850,7 +863,9 @@ export default function Landing() {
         <div className="mecago-modal" role="dialog" aria-modal="true" aria-label="MeCago">
           <div className="mecago-overlay" />
           <div className="mecago-panel">
-            <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            {!mecagoRutaOpen && (
+              <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            )}
             <iframe src="/mecago/" title="MeCago" allow="geolocation" />
           </div>
         </div>

@@ -701,6 +701,8 @@
   /* ---------- mapa principal ---------- */
   let mapa = null;
   let capaLugares = null;
+  let lineaPrincipal = null;
+  let rutaPrincipalToken = 0;
   let marcadorYo = null;
 
   if (hayLeaflet) {
@@ -726,6 +728,37 @@
     const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
     const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad) * Math.cos(lat2*rad) * Math.sin(dLon/2)**2;
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  /* ---------- ruta real por calles (FOSSGIS/OSRM; si fallan, queda la recta) ---------- */
+  async function obtenerRutaReal(origen, destino) {
+    const coords = origen.lon + "," + origen.lat + ";" + destino.lon + "," + destino.lat;
+    const fuentes = [
+      "https://routing.openstreetmap.de/routed-foot/route/v1/foot/" + coords + "?overview=full&geometries=geojson",
+      "https://router.project-osrm.org/route/v1/driving/" + coords + "?overview=full&geometries=geojson"
+    ];
+    for (const url of fuentes) {
+      const ctrl = new AbortController();
+      const tope = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(tope);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const ruta = data.routes && data.routes[0];
+        const geom = ruta && ruta.geometry && ruta.geometry.coordinates;
+        if (Array.isArray(geom) && geom.length > 1) {
+          return {
+            coords: geom.map(c => [c[1], c[0]]),
+            distance: ruta.distance,
+            duration: ruta.duration
+          };
+        }
+      } catch (e) {
+        clearTimeout(tope);
+      }
+    }
+    return null;
   }
 
   function clasificar(t) {
@@ -850,11 +883,22 @@
       if (!lugares.length) { estado.textContent = "No encontré lugares cerca. Toca el mapa en otro punto."; return; }
       estado.textContent = "API respondió: " + lugares.length + " lugares. La primera es tu mejor apuesta:";
       capaLugares.clearLayers();
+      lineaPrincipal = null;
       lugares.forEach((l, i) => {
         L.marker([l.lat, l.lon]).addTo(capaLugares).bindPopup("<b>" + l.nombre + "</b><br>" + Math.round(l.dist) + " m");
-        if (i === 0) L.polyline([[miLat, miLon], [l.lat, l.lon]], { color: "#ff9f0a", weight: 4 }).addTo(capaLugares);
+        if (i === 0) {
+          lineaPrincipal = L.polyline([[miLat, miLon], [l.lat, l.lon]], { color: "#ff9f0a", weight: 4, opacity: 0.85, dashArray: '10, 8' }).addTo(capaLugares);
+        }
       });
       const p = lugares[0];
+      const tokenPrincipal = ++rutaPrincipalToken;
+      obtenerRutaReal({ lat: miLat, lon: miLon }, { lat: p.lat, lon: p.lon }).then(r => {
+        if (!r || tokenPrincipal !== rutaPrincipalToken || !lineaPrincipal) return;
+        lineaPrincipal.setLatLngs(r.coords);
+        lineaPrincipal.setStyle({ dashArray: null, opacity: 1 });
+        const detalle = document.querySelector('.principal .detalle b');
+        if (detalle) detalle.textContent = Math.round(r.distance) + " m · " + Math.max(1, Math.round(r.distance / 80)) + " min caminando";
+      });
       const urlLlegar = l => "https://www.google.com/maps/dir/?api=1&destination=" + l.lat + "," + l.lon + "&travelmode=walking";
       const pCerrado = p.horario ? !estaAbierto(p.horario) : false;
       const pClase = pCerrado ? "principal cerrado" : "principal";
@@ -1040,6 +1084,7 @@
   let marcadorOrigenRuta = null;
   let marcadorDestinoRuta = null;
   let lineaRutaModal = null;
+  let rutaModalToken = 0;
 
   function abrirModalRuta(lat, lon, nombre) {
     try {
@@ -1054,6 +1099,7 @@
       }
       modal.style.display = "flex";
       document.body.style.overflow = "hidden";
+      avisarModalRuta(true);
 
       const elTitulo = document.getElementById("ruta-destino");
       const elDist = document.getElementById("ruta-distancia");
@@ -1098,6 +1144,17 @@
       requestAnimationFrame(() => mapaRuta.invalidateSize());
 
       lineaRutaModal = L.polyline([[miLat, miLon], [lat, lon]], { color: "#ff9f0a", weight: 4, opacity: 0.85, dashArray: '10, 8' }).addTo(capaRuta);
+      const tokenRuta = ++rutaModalToken;
+      obtenerRutaReal({ lat: miLat, lon: miLon }, { lat, lon }).then(r => {
+        if (!r || tokenRuta !== rutaModalToken || !lineaRutaModal || !mapaRuta) return;
+        lineaRutaModal.setLatLngs(r.coords);
+        lineaRutaModal.setStyle({ dashArray: null, opacity: 1 });
+        const d = document.getElementById("ruta-distancia");
+        const t = document.getElementById("ruta-tiempo");
+        if (d) d.textContent = Math.round(r.distance) + " m";
+        if (t) t.textContent = Math.max(1, Math.round(r.distance / 80)) + " min caminando";
+        mapaRuta.fitBounds(lineaRutaModal.getBounds(), { padding: [50, 50] });
+      });
     } catch (e) {
       console.error("Error abriendo modal de ruta:", e);
       alert("Error al abrir el mapa de ruta: " + e.message);
@@ -1116,9 +1173,18 @@
     }
   }
 
+  function avisarModalRuta(abierto) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: "mecago", modalRuta: !!abierto }, window.location.origin);
+      }
+    } catch (e) { /* sin padre que escuche */ }
+  }
+
   function cerrarModalRuta() {
     document.getElementById("modal-ruta").style.display = "none";
     document.body.style.overflow = "";
+    avisarModalRuta(false);
   }
 
   function abrirGoogleMaps() {

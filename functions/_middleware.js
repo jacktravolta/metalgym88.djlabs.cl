@@ -38,7 +38,7 @@ export const MECAGO_CSP = [
   "style-src 'self' 'unsafe-inline' https://unpkg.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.djlabs.cl https://nominatim.openstreetmap.org https://cloudflareinsights.com",
+  "connect-src 'self' https://api.djlabs.cl https://nominatim.openstreetmap.org https://cloudflareinsights.com https://routing.openstreetmap.de https://router.project-osrm.org",
   "frame-src 'self'",
   "worker-src 'self' blob:",
   "media-src 'self' data: blob: https:",
