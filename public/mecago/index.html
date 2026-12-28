@@ -325,8 +325,14 @@
     padding: 12px 14px;
     margin-top: 10px;
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .alternativa-top {
+    display: flex;
     justify-content: space-between;
     gap: 10px;
+    align-items: flex-start;
   }
   .alternativa a {
     color: #ffd700;
@@ -638,6 +644,42 @@
     border:none;
     background:#000;
   }
+
+  /* ---------------- Reseñas y estrellas ---------------- */
+  .resenas { margin-top: 12px; border-top: var(--hair) solid var(--sep); padding-top: 10px; }
+  .resenas-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .resenas-resumen { display: flex; align-items: center; gap: 5px; color: var(--label-2); font-size: 13px; min-width: 0; }
+  .resenas-emoji { font-size: 18px; line-height: 1; }
+  .resenas-promedio { color: var(--label); font-weight: 700; font-size: 13px; }
+  .resenas-total { color: var(--label-3); font-size: 12px; }
+  .resenas-toggle { flex: none; padding: 7px 12px; border-radius: 999px; background: var(--surface-2); color: var(--label); font-size: 12px; font-weight: 600; }
+  .resenas-toggle:active { background: var(--surface-3); }
+  .resenas-body { margin-top: 10px; }
+  .resenas-lista { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .resena-item { background: var(--surface-2); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: var(--label-2); }
+  .resena-item .resena-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+  .resena-item .resena-nombre { color: var(--label); font-weight: 600; }
+  .resena-item .resena-voto { font-size: 15px; line-height: 1; }
+  .resena-item .resena-fecha { color: var(--label-3); font-size: 11px; margin-top: 3px; }
+  .resena-item .resena-texto { white-space: pre-wrap; word-break: break-word; line-height: 1.4; color: var(--label-2); }
+  .resenas-vacio { color: var(--label-3); font-size: 12px; }
+  .resenas-form { display: flex; flex-direction: column; gap: 8px; }
+  .resenas-voto { display: flex; gap: 8px; }
+  .resenas-voto .voto-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 10px; border: var(--hair) solid var(--sep); background: var(--surface); font-size: 24px; line-height: 1; }
+  .resenas-voto .voto-btn span { font-size: 12px; font-weight: 600; color: var(--label-2); }
+  .resenas-voto .voto-btn.is-on { border-color: var(--acc); background: var(--acc-soft); }
+  .resenas-form input[type="text"], .resenas-form input[type="email"], .resenas-form textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: var(--hair) solid var(--sep);
+    background: var(--surface); color: var(--label); font-size: 14px; resize: vertical;
+  }
+  .resenas-form textarea { min-height: 68px; }
+  .resenas-form input::placeholder, .resenas-form textarea::placeholder { color: var(--label-3); }
+  .resenas-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .resenas-enviar { padding: 11px 14px; border-radius: 10px; background: var(--acc); color: var(--on-acc); font-weight: 700; font-size: 14px; }
+  .resenas-enviar:disabled { opacity: .6; }
+  .resenas-msg { font-size: 12px; line-height: 1.35; color: var(--label-2); }
+  .resenas-msg.ok { color: #7ee787; }
+  .resenas-msg.err { color: #ff8a80; }
 </style>
 <body>
   <header>
@@ -935,6 +977,165 @@
     ).join('') + '</div>';
   }
 
+  const RESENAS_API = "https://api.djlabs.cl/banos/resenas.php";
+  const RESENAS_INICIO = Date.now();
+
+  function bloqueResenas(l) {
+    return '<div class="resenas" data-key="' + esc(l.key) + '" data-nombre="' + esc(l.nombre) + '" data-lat="' + l.lat + '" data-lon="' + l.lon + '">' +
+      '<div class="resenas-head">' +
+        '<div class="resenas-resumen" data-resumen="' + esc(l.key) + '">' +
+          '<span class="resenas-emoji" aria-hidden="true">⭐</span>' +
+          '<span class="resenas-promedio" hidden></span><span class="resenas-total">Sin votos</span>' +
+        '</div>' +
+        '<button type="button" class="resenas-toggle" data-accion="toggle" aria-expanded="false">Opinar</button>' +
+      '</div>' +
+      '<div class="resenas-body" hidden>' +
+        '<div class="resenas-lista"><div class="resenas-vacio">Cargando reseñas…</div></div>' +
+        '<form class="resenas-form" novalidate>' +
+          '<div class="resenas-voto" role="radiogroup" aria-label="Valoración">' +
+            '<button type="button" class="voto-btn" data-voto="estrella" aria-label="Estrella (bueno)">⭐<span>Bueno</span></button>' +
+            '<button type="button" class="voto-btn" data-voto="mojon" aria-label="Mojón (malo)">💩<span>Malo</span></button>' +
+          '</div>' +
+          '<input type="text" name="nombre" placeholder="Tu nombre" maxlength="80" required autocomplete="name">' +
+          '<input type="email" name="email" placeholder="Tu correo electrónico" maxlength="190" required autocomplete="email">' +
+          '<textarea name="mensaje" placeholder="Cuéntanos sobre este lugar" maxlength="1000" required></textarea>' +
+          '<input type="text" name="website" class="resenas-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<button type="submit" class="resenas-enviar">Enviar reseña</button>' +
+          '<div class="resenas-msg" role="status"></div>' +
+        '</form>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function pintarResumenResenas(key, resumen) {
+    document.querySelectorAll('.resenas-resumen[data-resumen="' + CSS.escape(key) + '"]').forEach(el => {
+      const prom = resumen && resumen.promedio != null ? Number(resumen.promedio) : null;
+      const estrellas = resumen && resumen.estrellas ? Number(resumen.estrellas) : 0;
+      const mojones = resumen && resumen.mojones ? Number(resumen.mojones) : 0;
+      const emojiEl = el.querySelector('.resenas-emoji');
+      const pEl = el.querySelector('.resenas-promedio');
+      const tEl = el.querySelector('.resenas-total');
+      if (prom != null && (estrellas + mojones) > 0) {
+        const ganaEstrella = estrellas >= mojones;
+        const pct = ganaEstrella ? prom : (100 - prom);
+        if (emojiEl) emojiEl.textContent = ganaEstrella ? '⭐' : '💩';
+        if (pEl) { pEl.hidden = false; pEl.textContent = pct + '%'; }
+        if (tEl) tEl.textContent = '(' + estrellas + '⭐ · ' + mojones + '💩)';
+      } else {
+        if (emojiEl) emojiEl.textContent = '⭐';
+        if (pEl) { pEl.hidden = true; pEl.textContent = ''; }
+        if (tEl) tEl.textContent = 'Sin votos';
+      }
+    });
+  }
+
+  function cargarResumenesResenas(lugares) {
+    const keys = lugares.map(l => l.key).filter(Boolean);
+    if (!keys.length) return;
+    fetch(RESENAS_API + "?lugares=" + encodeURIComponent(keys.join(",")))
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data || !data.resumen) return;
+        Object.keys(data.resumen).forEach(k => pintarResumenResenas(k, data.resumen[k]));
+      })
+      .catch(() => {});
+  }
+
+  function renderListaResenas(lista, resenas) {
+    if (!resenas || !resenas.length) {
+      lista.innerHTML = '<div class="resenas-vacio">Aún no hay reseñas de este lugar. ¡Sé la primera persona en opinar!</div>';
+      return;
+    }
+    lista.innerHTML = resenas.map(r => {
+      const voto = r.voto === 'mojon' ? '💩' : (r.voto === 'estrella' ? '⭐' : '');
+      const votoHtml = voto
+        ? '<span class="resena-voto" aria-label="' + (r.voto === 'mojon' ? 'Mojón (malo)' : 'Estrella (bueno)') + '">' + voto + '</span>'
+        : '';
+      const fecha = String(r.fecha || '').slice(0, 10);
+      return '<div class="resena-item"><div class="resena-top"><span class="resena-nombre">' + esc(r.nombre) + '</span>' + votoHtml + '</div>' +
+        '<div class="resena-texto">' + esc(r.mensaje) + '</div>' +
+        '<div class="resena-fecha">' + esc(fecha) + '</div></div>';
+    }).join('');
+  }
+
+  function cargarResenasLugar(key) {
+    const box = document.querySelector('.resenas[data-key="' + CSS.escape(key) + '"]');
+    if (!box) return;
+    const lista = box.querySelector(".resenas-lista");
+    fetch(RESENAS_API + "?lugar=" + encodeURIComponent(key))
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data) { lista.innerHTML = '<div class="resenas-vacio">No pudimos cargar las reseñas.</div>'; return; }
+        pintarResumenResenas(key, { promedio: data.promedio, total: data.total, estrellas: data.estrellas, mojones: data.mojones, votos: data.votos });
+        renderListaResenas(lista, data.resenas || []);
+      })
+      .catch(() => { lista.innerHTML = '<div class="resenas-vacio">No pudimos cargar las reseñas.</div>'; });
+  }
+
+  function enviarResenia(form) {
+    const box = form.closest(".resenas");
+    const msg = form.querySelector(".resenas-msg");
+    const btn = form.querySelector(".resenas-enviar");
+    const elNombre = form.querySelector('[name="nombre"]');
+    const elEmail = form.querySelector('[name="email"]');
+    const elMensaje = form.querySelector('[name="mensaje"]');
+    const elWebsite = form.querySelector('[name="website"]');
+    const grupo = form.querySelector(".resenas-voto");
+    const nombre = elNombre.value.trim();
+    const email = elEmail.value.trim();
+    const mensaje = elMensaje.value.trim();
+    const voto = grupo && grupo.dataset.valor ? grupo.dataset.valor : "";
+    msg.className = "resenas-msg";
+    msg.textContent = "";
+    if (voto !== "estrella" && voto !== "mojon") { msg.classList.add("err"); msg.textContent = "Elige ⭐ Bueno o 💩 Malo."; return; }
+    if (nombre.length < 2) { msg.classList.add("err"); msg.textContent = "Escribe tu nombre."; elNombre.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.classList.add("err"); msg.textContent = "Escribe un correo electrónico válido."; elEmail.focus(); return; }
+    if (mensaje.length < 5) { msg.classList.add("err"); msg.textContent = "Escribe un mensaje (mínimo 5 caracteres)."; elMensaje.focus(); return; }
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    fetch(RESENAS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lugar_key: box.dataset.key,
+        lugar_nombre: box.dataset.nombre || "",
+        lugar_lat: box.dataset.lat || null,
+        lugar_lon: box.dataset.lon || null,
+        voto: voto,
+        nombre: nombre,
+        email: email,
+        mensaje: mensaje,
+        website: elWebsite ? elWebsite.value : "",
+        elapsed: Date.now() - RESENAS_INICIO
+      })
+    })
+      .then(r => r.json().catch(() => ({})).then(data => ({ ok: r.ok, data: data })))
+      .then(res => {
+        btn.disabled = false;
+        btn.textContent = "Enviar reseña";
+        if (!res.ok || !res.data || !res.data.ok) {
+          msg.classList.add("err");
+          msg.textContent = (res.data && res.data.error) || "No pudimos enviar tu reseña. Inténtalo de nuevo.";
+          return;
+        }
+        msg.classList.add("ok");
+        msg.textContent = "¡Gracias! Tu reseña quedó publicada.";
+        form.reset();
+        if (grupo) {
+          delete grupo.dataset.valor;
+          grupo.querySelectorAll(".voto-btn").forEach(b => b.classList.remove("is-on"));
+        }
+        pintarResumenResenas(box.dataset.key, res.data.resumen);
+        cargarResenasLugar(box.dataset.key);
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = "Enviar reseña";
+        msg.classList.add("err");
+        msg.textContent = "Revisa tu conexión e inténtalo de nuevo.";
+      });
+  }
+
   async function buscar() {
     const estado = document.getElementById("estado");
     const resultado = document.getElementById("resultado");
@@ -950,7 +1151,8 @@
         if (t.toilets === "no" || t.access === "private") return null;
         const dist = distanciaMetros(miLat, miLon, lat, lon);
         const c = clasificar(t);
-        return { nombre: t.name || t.brand || c.tipo, tipo: c.tipo, nivel: c.nivel, lat, lon, dist,
+        const key = (el.type && el.id != null) ? (el.type + "/" + el.id) : ("ll/" + Number(lat).toFixed(5) + "," + Number(lon).toFixed(5));
+        return { key, nombre: t.name || t.brand || c.tipo, tipo: c.tipo, nivel: c.nivel, lat, lon, dist,
                  minutos: Math.max(1, Math.round(dist / 80)), horario: t.opening_hours || "",
                  puntaje: c.confianza - dist / 20 };
       }).filter(Boolean).sort((a,b) => a.dist - b.dist || b.puntaje - a.puntaje).slice(0, 8);
@@ -984,21 +1186,53 @@
         '<div class="detalle">' + p.tipo + '<br><b>' + Math.round(p.dist) + ' m · ' + p.minutos + ' min caminando</b>' +
         (p.horario ? '<br><small>Horario: ' + p.horario + '</small>' : '') + '</div>' +
         modosHTML(p.dist) +
-        '<a class="btnLlegar" data-lat="' + p.lat + '" data-lon="' + p.lon + '" data-nombre="' + esc(p.nombre) + '" onclick="abrirModalRutaFromElement(this)"' + pBtnDisabled + '>CÓMO LLEGAR →</a></div>' +
+        '<a class="btnLlegar" data-lat="' + p.lat + '" data-lon="' + p.lon + '" data-nombre="' + esc(p.nombre) + '" onclick="abrirModalRutaFromElement(this)"' + pBtnDisabled + '>CÓMO LLEGAR →</a>' +
+        bloqueResenas(p) + '</div>' +
         lugares.slice(1).map(l => {
           const cerrado = l.horario ? !estaAbierto(l.horario) : false;
           const clase = cerrado ? "alternativa cerrado" : "alternativa";
           const btnDisabled = cerrado ? ' style="pointer-events:none;opacity:0.6;text-decoration:line-through;color:#666"' : '';
-          return '<div class="' + clase + '"><div><b>' + l.nombre + '</b> <span class="nivel n' + l.nivel + '">Nivel ' + l.nivel + '</span>' +
+          return '<div class="' + clase + '"><div class="alternativa-top"><div><b>' + l.nombre + '</b> <span class="nivel n' + l.nivel + '">Nivel ' + l.nivel + '</span>' +
             '<small>' + l.tipo + ' · ' + Math.round(l.dist) + ' m</small>' +
             (l.horario ? '<br><small>Horario: ' + l.horario + '</small>' : '') +
             modosHTML(l.dist) + '</div>' +
-            '<a data-lat="' + l.lat + '" data-lon="' + l.lon + '" data-nombre="' + esc(l.nombre) + '" onclick="abrirModalRutaFromElement(this)"' + btnDisabled + '>Ir →</a></div>';
+            '<a data-lat="' + l.lat + '" data-lon="' + l.lon + '" data-nombre="' + esc(l.nombre) + '" onclick="abrirModalRutaFromElement(this)"' + btnDisabled + '>Ir →</a></div>' +
+            bloqueResenas(l) + '</div>';
         }).join("");
+      cargarResumenesResenas(lugares);
     } catch (e) {
       estado.textContent = "No pudimos consultar los baños cercanos (" + e.message + "). Revisa tu conexión e inténtalo de nuevo.";
     }
   }
+
+  /* ---------- Reseñas: delegación de eventos en la lista de resultados ---------- */
+  const resultadoResenas = document.getElementById("resultado");
+  resultadoResenas.addEventListener("click", function (ev) {
+    const toggle = ev.target.closest(".resenas-toggle");
+    if (toggle) {
+      const box = toggle.closest(".resenas");
+      const body = box.querySelector(".resenas-body");
+      const abrir = body.hidden;
+      body.hidden = !abrir;
+      toggle.setAttribute("aria-expanded", abrir ? "true" : "false");
+      toggle.textContent = abrir ? "Cerrar" : "Opinar";
+      if (abrir) cargarResenasLugar(box.dataset.key);
+      return;
+    }
+    const votoBtn = ev.target.closest(".resenas-voto .voto-btn");
+    if (votoBtn) {
+      const group = votoBtn.closest(".resenas-voto");
+      group.dataset.valor = votoBtn.dataset.voto;
+      group.querySelectorAll(".voto-btn").forEach(b => b.classList.toggle("is-on", b === votoBtn));
+      return;
+    }
+  });
+  resultadoResenas.addEventListener("submit", function (ev) {
+    const form = ev.target.closest(".resenas-form");
+    if (!form) return;
+    ev.preventDefault();
+    enviarResenia(form);
+  });
 
   /* ---------- PEDIR PERMISOS DE GPS AL CARGAR LA PÁGINA ---------- */
   function solicitarUbicacionAlCargar() {
