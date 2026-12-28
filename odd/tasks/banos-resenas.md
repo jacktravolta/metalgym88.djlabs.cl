@@ -43,3 +43,14 @@ alimentan el promedio. Los endpoints viven en `api-independent` bajo el corazón
   detalle `(N⭐ · M💩)`. Si no hay votos: "Sin votos".
 - Anti-spam vigente: 1 envío/20 s por IP, 8/hora por IP, 5/hora por correo,
   duplicado 24 h (409), honeypot, `elapsed` ≥ 2 s, validación de campos.
+
+## E2E CDP público (2026-12-28)
+
+- `scripts/e2e/banos-resenas-public.mjs` (npm `test:e2e:banos`): entra a
+  `https://metalgym88.djlabs.cl/mecago/`, busca direcciones en el buscador,
+  genera cada comentario con `meta-api` (`/v1/chat/completions`, tono aleatorio
+  positivo/neutro/malo; positivo→⭐, malo→💩, neutro→aleatorio; mezcla garantizada),
+  valora, comenta, abre el mapa de ruta y lo cierra. Recibe por parámetro la
+  cantidad de lugares (`node scripts/e2e/banos-resenas-public.mjs 100`).
+- Apaga `banos_resenas.anti_spam` durante la corrida y lo restaura al final;
+  limpia las reseñas de prueba (`e2e.banos.%@example.com`) salvo `E2E_KEEP_DATA=1`.
