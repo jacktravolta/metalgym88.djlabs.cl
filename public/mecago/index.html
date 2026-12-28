@@ -116,11 +116,25 @@
     border: var(--hair) solid var(--sep);
     border-radius: var(--r-lg);
     padding: 16px;
-    margin: 0 0 14px 0;
-    max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
+    width: min(720px, 100% - 2 * var(--pad));
+    margin: 0 auto 14px;
   }
+  .ubicacion-actual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--label-2);
+  }
+  .ubicacion-actual[hidden] { display: none; }
+  .ubicacion-actual .ubicacion-pin {
+    flex: none; width: 20px; height: 20px; border-radius: 50%;
+    background: #2196f3; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ubicacion-actual .ubicacion-pin svg { width: 12px; height: 12px; fill: #fff; }
   .buscador-direccion h3 {
     font-size: 15px;
     font-weight: 600;
@@ -134,10 +148,14 @@
   }
   .buscador-direccion .input-row {
     display: flex;
+    align-items: center;
     gap: 8px;
+    min-width: 0;
   }
   .buscador-direccion input[type="text"] {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
     padding: 12px 16px;
     border-radius: var(--r);
     border: var(--hair) solid var(--sep);
@@ -149,6 +167,8 @@
     color: var(--label-3);
   }
   .buscador-direccion button {
+    flex: none;
+    white-space: nowrap;
     padding: 12px 24px;
     border-radius: var(--r);
     border: none;
@@ -200,7 +220,7 @@
 
   /* Mapa */
   .mapa-contenedor {
-    width: 100%;
+    width: min(720px, 100% - 2 * var(--pad));
     max-width: 720px;
     margin: 0 auto 14px;
     border-radius: var(--r-lg);
@@ -343,11 +363,8 @@
     border: var(--hair) solid var(--sep);
     border-radius: var(--r-lg);
     padding: 16px var(--pad);
-    margin-top: 10px;
-    margin-bottom: 18px;
-    max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
+    width: min(720px, 100% - 2 * var(--pad));
+    margin: 10px auto 18px;
   }
   .niveles-info .nivel-item {
     display: flex;
@@ -597,6 +614,24 @@
     transition:background var(--fast);
   }
   .mecago-close:active{background:rgba(0,0,0,.72)}
+  /* Marcador de la persona (ubicación actual) */
+  .marcador-persona-wrap { background: transparent; border: 0; }
+  .marcador-persona {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #2196f3; color: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.45);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .marcador-persona::after {
+    content: ""; position: absolute; inset: -8px; border-radius: 50%;
+    border: 2px solid rgba(33,150,243,.55);
+    animation: persona-pulso 1.8s ease-out infinite;
+  }
+  .marcador-persona svg { width: 22px; height: 22px; fill: #fff; }
+  @keyframes persona-pulso { 0% { transform: scale(.7); opacity: .9 } 100% { transform: scale(1.5); opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { .marcador-persona::after { animation: none; } }
   .mecago-panel iframe{
     flex:1;
     width:100%;
@@ -615,6 +650,7 @@
   <div class="buscador-direccion">
     <h3>¿Dónde estás?</h3>
     <p class="sub">Escribe una dirección o lugar para buscar baños cerca de ahí</p>
+    <div id="ubicacion-actual" class="ubicacion-actual" hidden></div>
     <div class="input-row">
       <input type="text" id="input-direccion" placeholder="Ej: Avenida Libertador 1000, Santiago" autocomplete="off">
       <button id="btn-buscar-direccion">Buscar</button>
@@ -712,15 +748,54 @@
     mapa.on("click", function(e) {
       miLat = e.latlng.lat; miLon = e.latlng.lng;
       marcarYo("Punto manual, no es tu GPS");
+      pintarUbicacionActual("Punto elegido en el mapa: " + miLat.toFixed(5) + ", " + miLon.toFixed(5));
       buscar();
+    });
+  }
+
+  function iconoPersona() {
+    return L.divIcon({
+      className: "marcador-persona-wrap",
+      html: '<div class="marcador-persona" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>',
+      iconSize: [40, 40],
+      iconAnchor: [20, 20],
+      popupAnchor: [0, -20]
     });
   }
 
   function marcarYo(texto) {
     if (!mapa) return;
     if (marcadorYo) mapa.removeLayer(marcadorYo);
-    marcadorYo = L.circleMarker([miLat, miLon], { radius: 10, color: "#fff", weight: 3, fillColor: "#2196f3", fillOpacity: 1 }).addTo(mapa).bindPopup(texto || "Estás aquí");
+    marcadorYo = L.marker([miLat, miLon], { icon: iconoPersona(), zIndexOffset: 1000 }).addTo(mapa).bindPopup(texto || "Estás aquí");
     if (mapa._loaded) mapa.setView([miLat, miLon], 15);
+  }
+
+  function pintarUbicacionActual(texto) {
+    const el = document.getElementById("ubicacion-actual");
+    if (!el) return;
+    el.textContent = "";
+    const pin = document.createElement("span");
+    pin.className = "ubicacion-pin";
+    pin.setAttribute("aria-hidden", "true");
+    pin.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+    const txt = document.createElement("span");
+    txt.textContent = texto;
+    el.appendChild(pin);
+    el.appendChild(txt);
+    el.hidden = false;
+  }
+
+  async function nombreLugar(lat, lon) {
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&accept-language=es", { headers: { Accept: "application/json" } });
+      if (!r.ok) return null;
+      const d = await r.json();
+      const a = d.address || {};
+      const corto = [a.road || a.pedestrian || a.neighbourhood, a.suburb || a.comuna || a.city || a.town].filter(Boolean).join(", ");
+      return corto || d.display_name || null;
+    } catch (e) {
+      return null;
+    }
   }
 
   function distanciaMetros(lat1, lon1, lat2, lon2) {
@@ -938,6 +1013,10 @@
         miLat = pos.coords.latitude; miLon = pos.coords.longitude;
         estado.textContent = "GPS listo: " + miLat.toFixed(6) + ", " + miLon.toFixed(6) + " · precisión ±" + Math.round(pos.coords.accuracy) + "m";
         marcarYo("Estás aquí");
+        pintarUbicacionActual("Estás en: " + miLat.toFixed(5) + ", " + miLon.toFixed(5));
+        nombreLugar(miLat, miLon).then(nombre => {
+          if (nombre) pintarUbicacionActual("Estás en: " + nombre + " · " + miLat.toFixed(4) + ", " + miLon.toFixed(4));
+        });
         buscar();
       },
       err => {
@@ -989,6 +1068,7 @@
         inputDireccion.value = lugar.display_name;
         contenedorSugerencias.style.display = "none";
         estadoDireccion.textContent = "Dirección seleccionada: " + lugar.display_name;
+        pintarUbicacionActual("Estás en: " + lugar.display_name);
         if (marcadorYo) mapa.removeLayer(marcadorYo);
         marcarYo("Dirección buscada: " + lugar.display_name);
         buscar();
@@ -1129,7 +1209,7 @@
         if (lineaRutaModal) mapaRuta.removeLayer(lineaRutaModal);
       }
 
-      marcadorOrigenRuta = L.circleMarker([miLat, miLon], { radius: 10, color: "#fff", weight: 3, fillColor: "#2196f3", fillOpacity: 1 }).addTo(capaRuta).bindPopup("Estás aquí");
+      marcadorOrigenRuta = L.marker([miLat, miLon], { icon: iconoPersona(), zIndexOffset: 1000 }).addTo(capaRuta).bindPopup("Estás aquí");
       marcadorDestinoRuta = L.circleMarker([lat, lon], { radius: 10, color: "#fff", weight: 3, fillColor: "#ff9f0a", fillOpacity: 1 }).addTo(capaRuta).bindPopup(nombre);
 
       const dist = distanciaMetros(miLat, miLon, lat, lon);

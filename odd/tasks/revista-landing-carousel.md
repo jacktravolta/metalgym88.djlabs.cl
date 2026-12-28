@@ -133,3 +133,13 @@ revista.
 - La página de mecago avisa al padre por `postMessage` cuando abre/cierra el
   modal de ruta; Landing y TabBar ocultan su X exterior mientras el modal
   interno está abierto (una sola X visible).
+
+## Mecago móvil + ubicación visible (2026-12-28)
+
+- Layout móvil: `.buscador-direccion`, `.mapa-contenedor` y `.niveles-info`
+  con `width:min(720px,100% - 32px)`; input `min-width:0` y botón `flex:none`
+  para que la fila de búsqueda no desborde (390/360/320 sin overflow).
+- Con GPS permitido, el buscador muestra `#ubicacion-actual`
+  ("Estás en: <lugar por Nominatim reverse> · lat, lon") y el mapa marca al
+  usuario con un icono de persona (divIcon `.marcador-persona` con pulso),
+  también usado como origen en el modal de ruta.
