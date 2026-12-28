@@ -533,7 +533,7 @@ export default function Landing() {
           <div className="lg-brand">
             {/* The official badge, not a generic glyph: the wordmark beside it
                 already names the product, so the image itself stays decorative. */}
-            <img className="lg-logo" src="logo.jpg" alt="" width={42} height={42} />
+            <img className="lg-logo" src="logo.png" alt="" width={42} height={42} />
             <span>
               metalgym88
               <small>Tu entrenamiento</small>
@@ -851,7 +851,7 @@ export default function Landing() {
           <div className="mecago-overlay" />
           <div className="mecago-panel">
             <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
-            <iframe src="/mecago/index.html" title="MeCago" />
+            <iframe src="/mecago/" title="MeCago" allow="geolocation" />
           </div>
         </div>
       )}

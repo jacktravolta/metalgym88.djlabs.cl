@@ -105,3 +105,20 @@ revista.
   `/mnt/datos/kiva-v3/generated/u-qa4/` (`build-revista.py`,
   `metalgym88-hotmart/index.html`, `metalgym88-hotmart-vol2/index.html`,
   `revista-metalmgym88.html`); los directorios de assets se mantienen.
+
+## Producción: iframe de mecago, logo y header móvil (2026-12-28)
+
+- Causa del iframe roto en prod: `X-Frame-Options: DENY` + `frame-ancestors 'none'`
+  del CSP canónico; además el CSP bloqueaba Leaflet (unpkg) y Nominatim, y
+  `Permissions-Policy: geolocation=()` bloqueaba el GPS.
+- `functions/_middleware.js`: `MECAGO_CSP` + rama `/mecago` (frame-ancestors
+  'self', SAMEORIGIN, geolocation=(self), unpkg/nominatim permitidos). Los
+  iframes de Landing y TabBar apuntan a `/mecago/` con `allow="geolocation"`.
+  `_headers`/`public/_headers` con regla `/mecago/*` (detach + override) y
+  `geolocation=(self)` global. CSP canónico alineado (wildcards analytics).
+- Nuevo logo metalgym88 (color) desde
+  `/mnt/datos/kiva-v3/generated/u-qa4/metalgym88/logo/Sin nombre.png`:
+  `public/logo.png`, `icon-180.png`, `icon-512.png`, `logo.jpg`; referencias
+  en Landing/App/Login/TabBar/legal y logo visible en header de mecago.
+- Header móvil: media queries ≤639.98px y ≤359.98px; MeCago y burger caben
+  en 390/360/320 px sin desbordes.

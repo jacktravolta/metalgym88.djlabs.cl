@@ -62,7 +62,7 @@ export default function TabBar({ onStart }) {
       {/* The official badge next to the name: the rail shows the brand, not
           just a name. The image is decorative — the wordmark names it. */}
       <div className="rail-brand">
-        <img className="rail-logo" src="logo.jpg" alt="" width={24} height={24} />
+        <img className="rail-logo" src="logo.png" alt="" width={24} height={24} />
         <span>metalgym88</span>
         {/* Desktop chrome only — the phone bar keeps its five items exactly.
             It sits inside the brand row, which the phone layout hides. */}
@@ -97,7 +97,7 @@ export default function TabBar({ onStart }) {
         <div className="mecago-modal" role="dialog" aria-modal="true" aria-label="MeCago">
           <div className="mecago-panel">
             <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
-            <iframe src="/mecago/index.html" title="MeCago" />
+            <iframe src="/mecago/" title="MeCago" allow="geolocation" />
           </div>
         </div>
       )}

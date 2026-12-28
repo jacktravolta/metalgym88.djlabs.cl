@@ -15,13 +15,39 @@ export const CANONICAL_CSP = [
   "style-src 'self' 'unsafe-inline' https://*.paypal.com https://*.paypalobjects.com https://sdk.mercadopago.com https://http2.mlstatic.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://http2.mlstatic.com",
-  "connect-src 'self' https://api.djlabs.cl https://*.paypal.com https://*.paypalobjects.com https://www.googletagmanager.com https://www.google-analytics.com https://cloudflareinsights.com https://api.mercadopago.com https://api-static.mercadopago.com https://sdk.mercadopago.com https://secure-fields.mercadopago.com https://secure-fields-stg.mercadopago.com https://http2.mlstatic.com",
+  "connect-src 'self' https://api.djlabs.cl https://*.paypal.com https://*.paypalobjects.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://cloudflareinsights.com https://api.mercadopago.com https://api-static.mercadopago.com https://sdk.mercadopago.com https://secure-fields.mercadopago.com https://secure-fields-stg.mercadopago.com https://http2.mlstatic.com",
   "frame-src 'self' https://www.tiktok.com https://*.paypal.com https://*.paypalobjects.com https://www.googletagmanager.com https://secure-fields.mercadopago.com https://secure-fields-stg.mercadopago.com https://acs.mercadopago.com https://api.mercadopago.com",
   "child-src 'self' https://www.tiktok.com https://*.paypal.com https://*.paypalobjects.com https://secure-fields.mercadopago.com https://secure-fields-stg.mercadopago.com https://acs.mercadopago.com",
   "worker-src 'self' blob:",
   "media-src 'self' data: blob: https:",
   "manifest-src 'self'",
 ].join('; ')
+
+// Baño Cercano (/mecago/) lives inside the landing modal iframe: it may be
+// framed by its own origin, loads Leaflet from unpkg, asks Nominatim for
+// addresses and calls the public bathrooms API. Its inline boot script is
+// first-party and static, so 'unsafe-inline' is scoped to this route only.
+export const MECAGO_CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+  "script-src 'self' 'unsafe-inline' https://unpkg.com",
+  "style-src 'self' 'unsafe-inline' https://unpkg.com",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.djlabs.cl https://nominatim.openstreetmap.org",
+  "frame-src 'self'",
+  "worker-src 'self' blob:",
+  "media-src 'self' data: blob: https:",
+  "manifest-src 'self'",
+].join('; ')
+
+export function isMecagoPath(pathname) {
+  return pathname === '/mecago' || String(pathname || '').startsWith('/mecago/')
+}
 
 const HTML_CONTENT_TYPE = /^(?:text\/html|application\/xhtml\+xml)(?:\s*;|$)/i
 const META_TAG = /<meta\b[^>]*>/gi
@@ -142,6 +168,21 @@ export async function onRequest(context) {
   const nextRequest = requestWithoutConditionalCacheHeaders(context.request)
   const response = await context.next(nextRequest || undefined)
   if (!isHtmlResponse(response)) return response
+
+  const pathname = context.request && context.request.url
+    ? new URL(context.request.url).pathname
+    : ''
+  if (isMecagoPath(pathname)) {
+    const headers = new Headers(response.headers)
+    headers.set('Content-Security-Policy', MECAGO_CSP)
+    headers.set('X-Frame-Options', 'SAMEORIGIN')
+    headers.set('Permissions-Policy', 'geolocation=(self), microphone=(), camera=(), payment=()')
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    })
+  }
 
   const html = await response.text()
   const nonce = createCspNonce()

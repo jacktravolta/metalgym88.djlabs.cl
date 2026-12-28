@@ -458,3 +458,31 @@ body.is-landing{padding-left:0 !important}
 @media (prefers-reduced-motion:reduce){
   .lg-tiktok-track{scroll-behavior:auto}
 }
+
+/* Phones: the header row (brand + theme + Entrar + MeCago + burger) must fit
+   inside the viewport. Before this the MeCago pill overflowed and got cut. */
+@media (max-width:639.98px){
+  .lg-head-in{width:min(1080px,100% - 16px);gap:6px}
+  .lg-brand{gap:6px;font-size:16px;min-width:0}
+  .lg-brand .lg-logo{width:34px;height:34px}
+  .lg-brand span{min-width:0;line-height:1.1}
+  .lg-brand span small{font-size:9px;letter-spacing:.02em}
+  .lg-head-cta{gap:4px}
+  .lg-head-cta .lg-cta-wide{display:none}
+  .lg-head-cta .lg-cta-narrow{display:inline}
+  .lg-head-cta .lg-btn{padding:0 8px;height:36px;font-size:12.5px}
+  .lg-head-cta .lg-theme{width:32px;height:32px;font-size:16px}
+  .lg-head-cta .lg-theme .icn{font-size:17px}
+  .lg-head-cta .btn-naranja{padding:0 10px;height:36px;font-size:12.5px;white-space:nowrap}
+  .lg-head-cta .lg-burger{width:38px;height:38px;border-radius:10px}
+}
+@media (max-width:359.98px){
+  .lg-brand{font-size:14px}
+  .lg-brand .lg-logo{width:30px;height:30px}
+  .lg-brand span small{display:none}
+  .lg-head-cta{gap:2px}
+  .lg-head-cta .lg-theme{width:30px;height:30px}
+  .lg-head-cta .lg-btn{padding:0 6px;font-size:12px}
+  .lg-head-cta .btn-naranja{padding:0 8px;font-size:12px}
+  .lg-head-cta .lg-burger{width:34px;height:34px}
+}
