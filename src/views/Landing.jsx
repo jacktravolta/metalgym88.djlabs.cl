@@ -15,10 +15,9 @@
 // The copy is plain Spanish on purpose: this is the product's front door, in
 // the product's default language, and it never has to negotiate the app's
 // language pack to be read.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import AuthPanel from '../components/AuthForms.jsx'
-import { EXIDX, gifSrc } from '../lib/exercises.js'
 import { TERMS_URL, PRIVACY_URL } from '../lib/legal.js'
 import { LOGIN_SECTION_ID, panelUrl, panelHref } from '../lib/landing-login.js'
 import { requestMagicLink, me as platformMe } from '../lib/platform/auth.js'
@@ -34,11 +33,33 @@ import '../landing.css'
    for the humans reading the code. */
 export const WHATSAPP_NUMBER = '+56 9 8806 8917'
 
-const SHOWCASE = [
-  { id: '0025', caption: 'Press banca con barra' },
-  { id: '2330', caption: 'Jalón al pecho en polea' },
-  { id: '0043', caption: 'Sentadilla completa con barra' },
+/* JSON público con todos los videos del canal de TikTok @metalgym88.
+   Cada objeto tiene: id, titulo, url. Se muestra en la galería horizontal. */
+const TIKTOK_JSON_URL = 'data/tiktok-ejercicios.json'
+
+function fetchTikTokVideos() {
+  return fetch(new URL(TIKTOK_JSON_URL, document.baseURI).href, { cache: 'no-store' })
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return res.json()
+    })
+}
+
+/* Capturas de la revista METALGYM 88 (1200 × 800). El hero las muestra de a
+   una por vez y van avanzando solas: son la revista real, no una maqueta. */
+const REVISTA_SLIDES = [
+  { src: 'data/revista/slide-01.webp', alt: 'Portada de la Revista METALGYM 88: 60 ejercicios' },
+  { src: 'data/revista/slide-02.webp', alt: 'Revista METALGYM 88: Puente de glúteos, ficha y video' },
+  { src: 'data/revista/slide-03.webp', alt: 'Revista METALGYM 88: Buenos Días (Good Mornings)' },
+  { src: 'data/revista/slide-04.webp', alt: 'Revista METALGYM 88: Sentadilla Goblet' },
+  { src: 'data/revista/slide-05.webp', alt: 'Revista METALGYM 88: Zancadas inversas (Reverse Lunges)' },
+  { src: 'data/revista/slide-06.webp', alt: 'Revista METALGYM 88: Crunch clásico' },
+  { src: 'data/revista/slide-07.webp', alt: 'Revista METALGYM 88: Toe Touch / Toque de pies' },
+  { src: 'data/revista/slide-08.webp', alt: 'Revista METALGYM 88: Curl martillo (Hammer Curl)' },
+  { src: 'data/revista/slide-09.webp', alt: 'Revista METALGYM 88: Remo con barra (Bent Over Row)' },
+  { src: 'data/revista/slide-10.webp', alt: 'Revista METALGYM 88: Full Body 20 min (Solo peso corporal)' },
 ]
+const REVISTA_INTERVAL_MS = 4000
 
 const STEPS = [
   {
@@ -331,12 +352,73 @@ function LandingThemeToggle() {
   )
 }
 
+/* El hero mostraba tres ejercicios sueltos; ahora muestra la revista
+   interactiva: una captura por vez, avanzando sola cada pocos segundos. Los
+   puntos permiten saltar a cualquier captura sin esperar el turno. */
+function RevistaCarousel() {
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setIndex(current => (current + 1) % REVISTA_SLIDES.length)
+    }, REVISTA_INTERVAL_MS)
+    return () => window.clearInterval(id)
+  }, [])
+  return (
+    <div className="lg-show">
+      <div
+        className="lg-revista-stage"
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label="Revista METALGYM 88"
+      >
+        {REVISTA_SLIDES.map((slide, i) => {
+          const active = i === index
+          return (
+            <img
+              key={slide.src}
+              className={'lg-revista-slide' + (active ? ' is-active' : '')}
+              src={new URL(slide.src, document.baseURI).href}
+              alt={active ? slide.alt : ''}
+              aria-hidden={active ? undefined : 'true'}
+              width={1200}
+              height={800}
+              decoding="async"
+            />
+          )
+        })}
+      </div>
+      <div className="lg-revista-dots" role="group" aria-label="Capturas de la revista">
+        {REVISTA_SLIDES.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            className={'lg-revista-dot' + (i === index ? ' is-active' : '')}
+            aria-label={`Ver captura ${i + 1} de ${REVISTA_SLIDES.length}: ${slide.alt}`}
+            aria-current={i === index ? 'true' : undefined}
+            onClick={() => setIndex(i)}
+          />
+        ))}
+      </div>
+      <div className="lg-show-bar">
+        <Icon name="clipboard" />
+        <span>
+          <b>Revista interactiva</b> · 60 ejercicios con ficha y video
+        </span>
+        <span className="lg-chip">Edición Entrenamiento</span>
+      </div>
+    </div>
+  )
+}
+
 export default function Landing() {
   // The landing owns the whole viewport: the desktop rail offset is undone.
   useEffect(() => {
     document.body.classList.add('is-landing')
     return () => document.body.classList.remove('is-landing')
   }, [])
+
+  // Mecago modal: abre en un modal con iframe a /mecago/index.html
+  const [mecagoOpen, setMecagoOpen] = useState(false)
 
   // The landing signs the person in here, but the PANEL is the hash-router
   // app: the landing is a page of its own, so going in after a successful
@@ -379,7 +461,68 @@ export default function Landing() {
     return () => { alive = false }
   }, [])
 
-  const showcase = SHOWCASE.map(s => ({ ...s, ex: EXIDX[s.id] })).filter(s => s.ex)
+  // Galería horizontal de TikTok: carga todos los registros del JSON y los
+  // muestra como una sola fila en movimiento continuo. Las flechas avanzan o
+  // retroceden un video y pausan el desplazamiento automático un instante.
+  const [tiktokVideos, setTiktokVideos] = useState([])
+  const tiktokTrackRef = useRef(null)
+  const tiktokResumeAtRef = useRef(0)
+  useEffect(() => {
+    let alive = true
+    fetchTikTokVideos()
+      .then(list => {
+        if (!alive) return
+        const items = Array.isArray(list) ? list.filter(v => v && v.id && v.url) : []
+        setTiktokVideos(items)
+      })
+      .catch(() => { setTiktokVideos([]) })
+    return () => { alive = false }
+  }, [])
+
+  // Desplazamiento continuo del carrusel (una fila, bucle sin corte).
+  useEffect(() => {
+    const track = tiktokTrackRef.current
+    if (!track || tiktokVideos.length < 2) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    let last = performance.now()
+    let hovered = false
+    const onEnter = () => { hovered = true }
+    const onLeave = () => { hovered = false }
+    track.addEventListener('pointerenter', onEnter)
+    track.addEventListener('pointerleave', onLeave)
+    const speed = 32 // px por segundo
+    const tick = (now) => {
+      const dt = Math.min(now - last, 64) / 1000
+      last = now
+      const group = track.querySelector('.lg-tiktok-group')
+      const period = group ? group.offsetWidth : 0
+      if (!hovered && period > 0 && now > tiktokResumeAtRef.current) {
+        track.scrollLeft += speed * dt
+        if (track.scrollLeft >= period) track.scrollLeft -= period
+      }
+      raf = window.requestAnimationFrame(tick)
+    }
+    raf = window.requestAnimationFrame(tick)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      track.removeEventListener('pointerenter', onEnter)
+      track.removeEventListener('pointerleave', onLeave)
+    }
+  }, [tiktokVideos.length])
+
+  // Avanza o retrocede el carrusel de TikTok un video (tarjeta + espacio).
+  const moveTiktok = (direction) => {
+    const track = tiktokTrackRef.current
+    if (!track) return
+    const card = track.querySelector('.lg-tiktok-card')
+    const styles = window.getComputedStyle(track)
+    const gap = parseFloat(styles.columnGap || styles.gap) || 16
+    const step = card ? card.getBoundingClientRect().width + gap : 240
+    tiktokResumeAtRef.current = performance.now() + 700
+    track.scrollBy({ left: direction * step, behavior: 'smooth' })
+  }
+
   const wspHref = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER.replace(/[^\d]/g, '')}` : null
   const loggedIn = !!user
 
@@ -413,6 +556,7 @@ export default function Landing() {
               <span className="lg-cta-wide">Entrar al panel</span>
               <span className="lg-cta-narrow">Entrar</span>
             </a>
+            <button className="btn-naranja" onClick={() => setMecagoOpen(true)}>MeCago!</button>
             {/* Phones only: three CSS bars, no icon dependency. */}
             <button
               type="button"
@@ -453,22 +597,78 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="lg-show">
-            <div className="lg-show-grid">
-              {showcase.map(s => (
-                <figure key={s.id}>
-                  <img src={gifSrc(s.ex)} alt={s.caption} loading="lazy" />
-                  <figcaption>{s.caption}</figcaption>
-                </figure>
-              ))}
+          <RevistaCarousel />
+        </section>
+
+        {/* ------------------------------------------------------ tiktok-gallery -- */}
+        <section id="tiktok-gallery" className="lg-sec">
+          <div className="lg-wrap">
+            <div className="lg-sec-head">
+              <h2>Ejercicios en TikTok</h2>
+              <p className="sub">
+                Galería horizontal con los videos de nuestro canal @metalgym88. Pasa el cursor para pausar, usa las flechas para recorrerla y haz clic en un video para abrirlo en TikTok.
+              </p>
             </div>
-            <div className="lg-show-bar">
-              <Icon name="dumbbell" />
-              <span>
-                Hoy: <b>Día de empuje</b> · 6 ejercicios · temporizador de descanso listo
-              </span>
-              <span className="lg-chip">1.324 ejercicios</span>
-            </div>
+            {tiktokVideos.length > 0 ? (
+              <div className="lg-tiktok-marquee" aria-label="Galería horizontal de videos de TikTok">
+                {/* Flechas de navegación */}
+                <button
+                  className="lg-tiktok-nav lg-tiktok-nav-prev"
+                  type="button"
+                  aria-label="Volver al video anterior"
+                  onClick={() => moveTiktok(-1)}
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button
+                  className="lg-tiktok-nav lg-tiktok-nav-next"
+                  type="button"
+                  aria-label="Avanzar al siguiente video"
+                  onClick={() => moveTiktok(1)}
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+
+                <div className="lg-tiktok-track" ref={tiktokTrackRef}>
+                  {[0, 1].map(copy => (
+                    <div
+                      key={copy}
+                      className="lg-tiktok-group"
+                      aria-hidden={copy === 1 ? 'true' : undefined}
+                    >
+                      {tiktokVideos.map(s => (
+                        <a
+                          key={`${copy}-${s.id}`}
+                          className="lg-tiktok-card"
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={copy === 1 ? -1 : 0}
+                        >
+                          <div className="lg-tiktok-preview">
+                            <img
+                              src={s.preview ? new URL(s.preview, document.baseURI).href : ''}
+                              alt={s.titulo}
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="lg-tiktok-meta">
+                            <span className="lg-tiktok-title">{s.titulo}</span>
+                            <span className="lg-tiktok-open">Ver en TikTok ↗</span>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="lg-tiktok-loading">Cargando videos…</div>
+            )}
           </div>
         </section>
 
@@ -644,6 +844,18 @@ export default function Landing() {
           <Icon name="chat" />
         </a>
       )}
+
+      {/* Mecago modal: abre en modal con iframe a /mecago/index.html */}
+      {mecagoOpen && (
+        <div className="mecago-modal" role="dialog" aria-modal="true" aria-label="MeCago">
+          <div className="mecago-overlay" />
+          <div className="mecago-panel">
+            <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            <iframe src="/mecago/index.html" title="MeCago" />
+          </div>
+        </div>
+      )}
+
     </div>
   )
 }

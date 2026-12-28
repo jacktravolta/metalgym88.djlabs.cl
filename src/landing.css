@@ -124,7 +124,8 @@ body.is-landing{padding-left:0 !important}
 .lg-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .lg-note{margin:18px 0 0;color:var(--label-3);font-size:13.5px;line-height:1.5}
 
-/* the product showcase: real exercises from the catalogue, with their animation */
+/* the product showcase: a carousel of real captures from the METALGYM 88
+   magazine — one screenshot at a time, advancing by itself. */
 .lg-show{
   position:relative;border-radius:var(--r-xl);
   background:linear-gradient(180deg,var(--bg-el),var(--surface));
@@ -132,10 +133,29 @@ body.is-landing{padding-left:0 !important}
   box-shadow:0 30px 80px -30px rgba(0,0,0,.75);
   padding:16px;
 }
-.lg-show-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.lg-show figure{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);border:var(--hair) solid var(--sep-op)}
-.lg-show figure img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--surface-3)}
-.lg-show figcaption{padding:7px 9px;font-size:12px;color:var(--label-2);line-height:1.3;font-weight:500}
+.lg-revista-stage{
+  position:relative;aspect-ratio:3/2;overflow:hidden;
+  border-radius:var(--r-lg);background:#0a0908;
+  border:var(--hair) solid var(--sep-op);
+}
+.lg-revista-slide{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:cover;opacity:0;transition:opacity .55s ease;
+}
+.lg-revista-slide.is-active{opacity:1}
+.lg-revista-dots{display:flex;justify-content:center;gap:2px;margin-top:8px}
+.lg-revista-dot{
+  width:20px;height:20px;padding:0;border:0;background:transparent;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.lg-revista-dot::after{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--sep-op);transition:background var(--fast),transform var(--fast);
+}
+.lg-revista-dot.is-active::after{background:var(--acc);transform:scale(1.3)}
+@media (prefers-reduced-motion:reduce){
+  .lg-revista-slide{transition:none}
+}
 .lg-show-bar{
   margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   padding:11px 13px;border-radius:var(--r-lg);
@@ -236,6 +256,18 @@ body.is-landing{padding-left:0 !important}
 .lg-btn:active{transform:scale(.985)}
 .lg-btn.primary{background:var(--acc);color:var(--on-acc)}
 .lg-btn.primary:hover{background:var(--acc-2)}
+
+/* Botón naranja brillante (MeCago): siempre naranja, sin importar el acento del tema. */
+.btn-naranja{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:var(--r);
+  font-size:15px;font-weight:600;letter-spacing:-.01em;
+  border:var(--hair) solid transparent;
+  background:#ff9f0a;color:#000;
+  transition:transform var(--fast) var(--ease),background var(--fast),opacity var(--fast);
+}
+.btn-naranja:active{transform:scale(.985)}
+.btn-naranja:hover{background:#ffb247;color:#000}
 .lg-btn.ghost{background:var(--surface-2);color:var(--label);border-color:var(--sep)}
 .lg-btn.ghost:hover{background:var(--surface-3)}
 .lg-btn.block{width:100%}
@@ -292,3 +324,137 @@ body.is-landing{padding-left:0 !important}
 }
 :root[data-theme="light"] .lg-show{box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
 :root[data-theme="light"] .lg-wsp-float{box-shadow:0 12px 30px -12px rgba(0,0,0,.30)}
+
+/* Botón naranja brillante MeCago */
+.btn-naranja{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:var(--r);
+  font-size:15px;font-weight:600;letter-spacing:-.01em;
+  border:var(--hair) solid transparent;
+  background:#ff9f0a;color:#000;
+  transition:transform var(--fast) var(--ease),background var(--fast),opacity var(--fast);
+}
+.btn-naranja:active{transform:scale(.985)}
+.btn-naranja:hover{background:#ffb247;color:#000}
+
+/* Mecago modal: abre en modal con iframe a /mecago/index.html */
+.mecago-modal{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.62);
+  backdrop-filter:blur(4px);
+}
+.mecago-overlay{
+  position:absolute;
+  inset:0;
+}
+.mecago-panel{
+  position:relative;
+  width:min(94vw, 1100px);
+  height:min(88vh, 760px);
+  background:var(--bg-el);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 20px 60px -12px rgba(0,0,0,.5);
+}
+.mecago-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  transition:background var(--fast);
+}
+.mecago-close:active{background:rgba(0,0,0,.72)}
+.mecago-panel iframe{
+  flex:1;
+  width:100%;
+  border:none;
+  background:#000;
+}
+
+/* ------------------------------------------------ TikTok horizontal carousel -- */
+.lg-tiktok-marquee{
+  position:relative;width:100%;
+  padding:4px 0 6px;
+}
+.lg-tiktok-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);border:var(--hair) solid var(--sep-op);cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;transition:background var(--fast),transform var(--fast);
+  color:var(--label);
+}
+.lg-tiktok-nav:hover{background:rgba(0,0,0,.8)}
+.lg-tiktok-nav:active{transform:translateY(-50%) scale(.94)}
+.lg-tiktok-nav:focus-visible{outline:2px solid var(--acc);outline-offset:2}
+.lg-tiktok-nav-prev{left:8px}
+.lg-tiktok-nav-next{right:8px}
+.lg-tiktok-nav svg{width:22px;height:22px}
+.lg-tiktok-track{
+  display:flex;align-items:stretch;
+  overflow-x:auto;overflow-y:hidden;
+  padding:0 52px 4px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+}
+.lg-tiktok-track::-webkit-scrollbar{display:none}
+.lg-tiktok-group{
+  display:flex;align-items:stretch;flex:none;
+  gap:16px;padding-right:16px;
+}
+.lg-tiktok-card{
+  flex:0 0 auto;
+  width:clamp(170px, 19vw, 240px);
+  display:flex;flex-direction:column;
+  text-decoration:none;color:inherit;
+  background:var(--surface-2);
+  border:var(--hair) solid var(--sep-op);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  transition:transform var(--fast),border-color var(--fast),box-shadow var(--fast);
+}
+.lg-tiktok-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--acc-line);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.8);
+}
+.lg-tiktok-preview{
+  position:relative;width:100%;aspect-ratio:9/16;
+  background:#000;overflow:hidden;
+}
+.lg-tiktok-preview img{
+  width:100%;height:100%;display:block;object-fit:cover;
+}
+.lg-tiktok-meta{
+  flex:none;padding:10px 12px;
+  display:flex;flex-direction:column;gap:4px;
+  background:var(--surface-2);
+}
+.lg-tiktok-title{
+  color:var(--label);font-size:13px;font-weight:600;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.lg-tiktok-open{
+  color:var(--acc);font-size:11.5px;font-weight:600;line-height:1.3;
+}
+.lg-tiktok-loading{
+  min-height:240px;display:flex;align-items:center;justify-content:center;
+  color:var(--label-2);font-size:14px;
+}
+@media (prefers-reduced-motion:reduce){
+  .lg-tiktok-track{scroll-behavior:auto}
+}
