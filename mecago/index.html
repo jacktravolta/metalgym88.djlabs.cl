@@ -334,8 +334,9 @@
     background: var(--bg-el);
     border: var(--hair) solid var(--sep);
     border-radius: var(--r-lg);
-    padding: 14px var(--pad);
+    padding: 16px var(--pad);
     margin-top: 10px;
+    margin-bottom: 18px;
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
@@ -343,16 +344,23 @@
   .niveles-info .nivel-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: 10px;
+    margin-bottom: 8px;
+    width: 100%;
   }
   .niveles-info .nivel-item:last-child {
     margin-bottom: 0;
+  }
+  .niveles-info .nivel-item .nivel {
+    width: 26px;
+    text-align: center;
+    flex: 0 0 auto;
   }
   .niveles-info .nivel-item span:last-child {
     color: var(--label-2);
     font-size: 14px;
     line-height: 1.4;
+    flex: 1;
   }
 
   /* Estado cerrado */
@@ -392,14 +400,16 @@
   .modal-ruta-panel {
     position: relative;
     z-index: 1;
-    width: min(94vw, 700px);
-    height: min(88vh, 760px);
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
     background: var(--bg-el);
-    border-radius: var(--r-xl);
+    border-radius: 0;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 60px -12px rgba(0,0,0,.5);
+    box-shadow: none;
   }
   .modal-ruta-header {
     padding: 12px var(--pad);
