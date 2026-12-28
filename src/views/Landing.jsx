@@ -338,6 +338,9 @@ export default function Landing() {
     return () => document.body.classList.remove('is-landing')
   }, [])
 
+  // Mecago modal: abre en un modal con iframe a /mecago/index.html
+  const [mecagoOpen, setMecagoOpen] = useState(false)
+
   // The landing signs the person in here, but the PANEL is the hash-router
   // app: the landing is a page of its own, so going in after a successful
   // login is the same full load the "Entrar al panel" links do.
@@ -413,6 +416,7 @@ export default function Landing() {
               <span className="lg-cta-wide">Entrar al panel</span>
               <span className="lg-cta-narrow">Entrar</span>
             </a>
+            <button className="btn-naranja" onClick={() => setMecagoOpen(true)}>MeCago!</button>
             {/* Phones only: three CSS bars, no icon dependency. */}
             <button
               type="button"
@@ -643,6 +647,17 @@ export default function Landing() {
         <a className="lg-wsp-float" href={wspHref} target="_blank" rel="noreferrer" aria-label="Escríbenos por WhatsApp">
           <Icon name="chat" />
         </a>
+      )}
+
+      {/* Mecago modal: abre en modal con iframe a /mecago/index.html */}
+          {mecagoOpen && (
+        <div className="mecago-modal" role="dialog" aria-modal="true" aria-label="MeCago">
+          <div className="mecago-overlay" onClick={() => setMecagoOpen(false)} />
+          <div className="mecago-panel">
+            <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            <iframe src="/mecago/index.html" title="MeCago" />
+          </div>
+        </div>
       )}
     </div>
   )

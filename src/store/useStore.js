@@ -15,7 +15,7 @@ import { COACH_THREADS_KEY } from '../lib/coach-threads-key.js'
 const KEY = STATE_KEY
 export const DEF = {
   unit: 'kg', restSec: 90, sound: true, keepAwake: true, lang: 'es',
-  theme: 'dark', accent: 'lime', body: 'male', targetW: null,
+  theme: 'dark', accent: 'orange', body: 'male', targetW: null,
   bodyweight: [], routines: [], week: {}, dayPlan: {},
   exWeights: {}, workouts: [], active: null, customEx: [], gifSize: 'full',
   // The AI Coach's own two switches: the tone that marks an answer and the voice

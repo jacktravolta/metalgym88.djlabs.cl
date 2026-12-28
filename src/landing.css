@@ -236,6 +236,18 @@ body.is-landing{padding-left:0 !important}
 .lg-btn:active{transform:scale(.985)}
 .lg-btn.primary{background:var(--acc);color:var(--on-acc)}
 .lg-btn.primary:hover{background:var(--acc-2)}
+
+/* Botón naranja brillante (MeCago): siempre naranja, sin importar el acento del tema. */
+.btn-naranja{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:var(--r);
+  font-size:15px;font-weight:600;letter-spacing:-.01em;
+  border:var(--hair) solid transparent;
+  background:#ff9f0a;color:#000;
+  transition:transform var(--fast) var(--ease),background var(--fast),opacity var(--fast);
+}
+.btn-naranja:active{transform:scale(.985)}
+.btn-naranja:hover{background:#ffb247;color:#000}
 .lg-btn.ghost{background:var(--surface-2);color:var(--label);border-color:var(--sep)}
 .lg-btn.ghost:hover{background:var(--surface-3)}
 .lg-btn.block{width:100%}
@@ -292,3 +304,67 @@ body.is-landing{padding-left:0 !important}
 }
 :root[data-theme="light"] .lg-show{box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
 :root[data-theme="light"] .lg-wsp-float{box-shadow:0 12px 30px -12px rgba(0,0,0,.30)}
+
+/* Botón naranja brillante MeCago */
+.btn-naranja{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:var(--r);
+  font-size:15px;font-weight:600;letter-spacing:-.01em;
+  border:var(--hair) solid transparent;
+  background:#ff9f0a;color:#000;
+  transition:transform var(--fast) var(--ease),background var(--fast),opacity var(--fast);
+}
+.btn-naranja:active{transform:scale(.985)}
+.btn-naranja:hover{background:#ffb247;color:#000}
+
+/* Mecago modal: abre en modal con iframe a /mecago/index.html */
+.mecago-modal{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.62);
+  backdrop-filter:blur(4px);
+}
+.mecago-overlay{
+  position:absolute;
+  inset:0;
+}
+.mecago-panel{
+  position:relative;
+  width:min(94vw, 700px);
+  height:min(88vh, 760px);
+  background:var(--bg-el);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 20px 60px -12px rgba(0,0,0,.5);
+}
+.mecago-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  transition:background var(--fast);
+}
+.mecago-close:active{background:rgba(0,0,0,.72)}
+.mecago-panel iframe{
+  flex:1;
+  width:100%;
+  border:none;
+  background:#000;
+}

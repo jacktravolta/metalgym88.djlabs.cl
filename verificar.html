@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="noche" data-skin="metalgym88">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmar tu correo · metalgym88</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="css/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.config.js"></script>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var tema = params.get('tema');
+        var skin = params.get('skin');
+        if (tema === 'dia' || tema === 'noche') localStorage.setItem('aj:tema', tema);
+        if (skin === 'metalgym88') localStorage.setItem('aj:skin', skin);
+        var storedTema = localStorage.getItem('aj:tema') || 'noche';
+        var storedSkin = localStorage.getItem('aj:skin') || 'metalgym88';
+        document.documentElement.setAttribute('data-tema', storedTema);
+        document.documentElement.setAttribute('data-skin', storedSkin);
+      } catch (error) {}
+    })();
+  </script>
+  <script src="api-config.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</head>
+<body class="min-h-screen bg-[#0C1413] font-sans text-[#E8EFED] antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#2C3B38]/70 bg-[#0C1413]/90 backdrop-blur px-4 py-3">
+    <div class="mx-auto max-w-6xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0C879] text-[#0C1413] shadow-sm" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-6 2.5m6-2.5l6 2.5M4.5 8.5L2 15a4 4 0 004 0l-1.5-6.5zm0 0h5m9.5 0L22 15a4 4 0 01-4 0l-1.5-6.5zm0 0h-5M8 21h8"/>
+          </svg>
+        </span>
+        <span class="text-base font-semibold leading-tight text-[#E8EFED]">
+          metalgym88
+        </span>
+      </div>
+    </div>
+  </header>
+  <main class="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-4 py-12">
+    <div id="state-working" class="w-full rounded-2xl border border-[#2C3B38] bg-[#15201E] p-8 text-center shadow-sm ld-modal-in">
+      <svg class="mx-auto h-10 w-10 animate-spin text-[#F0C879]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56" /></svg>
+      <h1 class="mt-3 font-display text-xl font-semibold text-[#E8EFED]">Confirmando tu correo…</h1>
+      <p class="mt-2 text-sm leading-relaxed text-[#AEC0BB]">Un momento, casi listo.</p>
+    </div>
+    <div id="state-ok" hidden class="w-full rounded-2xl border border-emerald-500/30 bg-[#15201E] p-8 text-center shadow-sm ld-modal-in">
+      <svg class="mx-auto h-12 w-12 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>
+      <h1 class="mt-3 font-display text-xl font-semibold text-emerald-400">¡Correo confirmado!</h1>
+      <p class="mt-2 text-sm leading-relaxed text-[#AEC0BB]">
+        Tu cuenta queda abierta en el punto exacto donde estaba: tu trabajo, tu saldo y tus movimientos están intactos.
+      </p>
+      <p id="ok-email" class="mt-2 break-all text-xs text-[#6B7280]"></p>
+      <a href="index.html" class="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-[#F0C879] px-6 text-sm font-semibold text-[#0C1413] shadow-sm transition hover:bg-[#eab308]">
+        Volver a mi panel
+      </a>
+    </div>
+    <div id="state-error" hidden class="w-full rounded-2xl border border-amber-500/30 bg-[#15201E] p-8 text-center shadow-sm ld-modal-in">
+      <svg class="mx-auto h-12 w-12 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 8v4m0 4h.01" /></svg>
+      <h1 class="mt-3 font-display text-xl font-semibold text-amber-400">Este enlace ya no está activo</h1>
+      <p id="error-message" class="mt-2 text-sm leading-relaxed text-[#AEC0BB]"></p>
+      <p class="mt-2 text-sm leading-relaxed text-[#AEC0BB]">
+        Entra a tu panel: ahí puedes pedir un enlace nuevo y seguir con calma. Nada se perdió.
+      </p>
+      <a href="index.html" class="mt-5 inline-flex h-11 items-center justify-center rounded-xl border border-[#2C3B38] bg-white/10 px-6 text-sm font-medium text-[#AEC0BB] transition hover:border-[#F0C879]">
+        Ir a mi panel
+      </a>
+    </div>
+    <p class="mt-6 max-w-sm text-center text-xs leading-relaxed text-[#6B7280]">
+      Información de apoyo, no asesoría legal. El principio rector: empatía, amabilidad y dignidad humana.
+    </p>
+  </main>
+  <script type="module">
+    const working = document.getElementById('state-working');
+    const okBox = document.getElementById('state-ok');
+    const errorBox = document.getElementById('state-error');
+    function show(box) { working.hidden = true; okBox.hidden = true; errorBox.hidden = true; box.hidden = false; }
+    const params = new URLSearchParams(window.location.search);
+    const token = (params.get('token') || '').trim();
+    if (token === '') {
+      document.getElementById('error-message').textContent = 'El enlace llegó incompleto. Ábrelo directo desde el correo que te enviamos.';
+      show(errorBox);
+    } else {
+      try {
+        const res = await fetch(window.API('/auth/reverify'), { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          document.getElementById('ok-email').textContent = data.data?.email || '';
+          show(okBox);
+        } else {
+          const err = data?.error;
+          document.getElementById('error-message').textContent = (typeof err === 'string' ? err : err?.message) || 'El enlace ya fue usado o venció.';
+          show(errorBox);
+        }
+      } catch (_) {
+        document.getElementById('error-message').textContent = 'No pudimos confirmar ahora mismo. Revisa tu conexión e intenta abrir el enlace de nuevo.';
+        show(errorBox);
+      }
+    }
+  </script>
+</body>
+</html>

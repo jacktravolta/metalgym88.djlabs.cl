@@ -1,0 +1,7576 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T04:26:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 252527603,
+  "lat": -33.4397617,
+  "lon": -70.6398924,
+  "tags": {
+    "name": "Universidad Católica",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "U. Católica",
+    "start_date": "1977-03-31",
+    "station": "subway",
+    "subway": "yes",
+    "website": "http://www.metrosantiago.cl",
+    "wheelchair": "yes",
+    "wikidata": "Q5249006",
+    "wikipedia": "es:Universidad Católica (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 252527604,
+  "lat": -33.4424649,
+  "lon": -70.6447442,
+  "tags": {
+    "name": "Santa Lucía",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1977-03-31",
+    "station": "subway",
+    "subway": "yes",
+    "website": "http://www.metrosantiago.cl",
+    "wheelchair": "no",
+    "wikidata": "Q3296100",
+    "wikipedia": "es:Santa Lucía (estación del Metro de Santiago)"
+  }
+},
+{
+  "type": "node",
+  "id": 253281389,
+  "lat": -33.4366322,
+  "lon": -70.6441329,
+  "tags": {
+    "name": "Bellas Artes",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2000-03-02",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q4883519",
+    "wikipedia": "es:Bellas Artes (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 256041610,
+  "lat": -33.4431645,
+  "lon": -70.6374908,
+  "tags": {
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "brand:wikipedia": "es:Santa Isabel (supermercado)",
+    "name": "Santa Isabel",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su,PH 09:00-21:00",
+    "operator": "CENCOSUD",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 429509981,
+  "lat": -33.4384634,
+  "lon": -70.6503811,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Sandwiches",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 429509982,
+  "lat": -33.4384513,
+  "lon": -70.6500610,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Hamburguesas",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 429509983,
+  "lat": -33.4385569,
+  "lon": -70.6507679,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Hot Dogs",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 429509989,
+  "lat": -33.4371453,
+  "lon": -70.6415624,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:housenumber": "337",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "name": "Abarzúa"
+  }
+},
+{
+  "type": "node",
+  "id": 434285929,
+  "lat": -33.4369506,
+  "lon": -70.6406979,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:housenumber": "291",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "name": "Emporio La Rosa"
+  }
+},
+{
+  "type": "node",
+  "id": 436033869,
+  "lat": -33.4367844,
+  "lon": -70.6437244,
+  "tags": {
+    "addr:housenumber": "404",
+    "addr:street": "Monjitas",
+    "alt_name": "De las Artes",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Cafe de las Artes",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 436035940,
+  "lat": -33.4330502,
+  "lon": -70.6422517,
+  "tags": {
+    "addr:housenumber": "33",
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "name": "El Toro"
+  }
+},
+{
+  "type": "node",
+  "id": 457453513,
+  "lat": -33.4391307,
+  "lon": -70.6412437,
+  "tags": {
+    "addr:housenumber": "92",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "Sur Patagonico"
+  }
+},
+{
+  "type": "node",
+  "id": 470328561,
+  "lat": -33.4372841,
+  "lon": -70.6421631,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Ambrosía"
+  }
+},
+{
+  "type": "node",
+  "id": 470355000,
+  "lat": -33.4428343,
+  "lon": -70.6567240,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "90",
+    "addr:street": "Príncipe de Gales",
+    "amenity": "restaurant",
+    "name": "La Chimenea"
+  }
+},
+{
+  "type": "node",
+  "id": 477827069,
+  "lat": -33.4382499,
+  "lon": -70.6598961,
+  "tags": {
+    "name": "Santa Ana",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1987-09-15",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q4209989"
+  }
+},
+{
+  "type": "node",
+  "id": 484815460,
+  "lat": -33.4453371,
+  "lon": -70.6548593,
+  "tags": {
+    "name": "Los Alpes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 612587351,
+  "lat": -33.4408914,
+  "lon": -70.6393551,
+  "tags": {
+    "brand": "Unimarc",
+    "brand:wikidata": "Q6156244",
+    "check_date": "2026-03-03",
+    "check_date:opening_hours": "2026-03-03",
+    "name": "Unimarc",
+    "opening_hours": "Mo-Sa 08:30-21:00; Su,PH 10:00-19:00",
+    "shop": "supermarket",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 626243823,
+  "lat": -33.4408987,
+  "lon": -70.6530027,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:full": "Agustinas 1161, Santiago, Chile",
+    "addr:housenumber": "1161",
+    "addr:street": "Agustinas",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "Starbucks Small Lounge",
+    "not:brand:wikidata": "Q37158",
+    "official_name": "Starbucks Coffee",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 626243934,
+  "lat": -33.4404415,
+  "lon": -70.6459629,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:full": "Agustinas 640, Santiago, Chile",
+    "addr:housenumber": "640",
+    "addr:street": "Agustinas",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "phone": "+56 2 2437117",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 669579847,
+  "lat": -33.4375005,
+  "lon": -70.6430663,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Opera Catedral"
+  }
+},
+{
+  "type": "node",
+  "id": 669579848,
+  "lat": -33.4373076,
+  "lon": -70.6422664,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:full": "Merced 345, Santiago, Chile",
+    "addr:housenumber": "345",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Bombón Oriental"
+  }
+},
+{
+  "type": "node",
+  "id": 889745728,
+  "lat": -33.4377072,
+  "lon": -70.6446817,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "delivery": "no",
+    "name": "Donde Guido",
+    "smoking": "no",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 889745743,
+  "lat": -33.4371234,
+  "lon": -70.6475955,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "734",
+    "addr:street": "Monjitas",
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "name": "Lider",
+    "operator": "Lider",
+    "shop": "supermarket",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 890531644,
+  "lat": -33.4387667,
+  "lon": -70.6453740,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Cafe Miraflores"
+  }
+},
+{
+  "type": "node",
+  "id": 890535300,
+  "lat": -33.4403395,
+  "lon": -70.6469307,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Nuria",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 890538405,
+  "lat": -33.4387834,
+  "lon": -70.6456092,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Don Este"
+  }
+},
+{
+  "type": "node",
+  "id": 890541181,
+  "lat": -33.4370889,
+  "lon": -70.6456379,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "473",
+    "addr:street": "Miraflores",
+    "amenity": "fast_food",
+    "name": "Todo Rico"
+  }
+},
+{
+  "type": "node",
+  "id": 890546955,
+  "lat": -33.4367149,
+  "lon": -70.6487632,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Aji Seco"
+  }
+},
+{
+  "type": "node",
+  "id": 892666830,
+  "lat": -33.4465287,
+  "lon": -70.6513797,
+  "tags": {
+    "addr:street": "San Diego",
+    "amenity": "fast_food",
+    "name": "Puerta Oeste",
+    "source": "Actualizaciones en Chile. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "node",
+  "id": 908910501,
+  "lat": -33.4432034,
+  "lon": -70.6506591,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "en:McDonald's",
+    "cuisine": "burger",
+    "name": "McDonald's",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 934093298,
+  "lat": -33.4394380,
+  "lon": -70.6389631,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "sandwich",
+    "name": "Costa Brava"
+  }
+},
+{
+  "type": "node",
+  "id": 944490419,
+  "lat": -33.4297317,
+  "lon": -70.6471183,
+  "tags": {
+    "name": "Patronato",
+    "name:ko": "파트로나토",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2004-11-08",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wikidata": "Q7148151",
+    "wikipedia": "es:Patronato (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 979734623,
+  "lat": -33.4464740,
+  "lon": -70.6534082,
+  "tags": {
+    "addr:city": "Santiago",
+    "amenity": "fast_food",
+    "brand": "Taco Bell",
+    "brand:wikidata": "Q752941",
+    "cuisine": "tex-mex",
+    "name": "Taco Bell",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 979767973,
+  "lat": -33.4430448,
+  "lon": -70.6457380,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "en:McDonald's",
+    "cuisine": "burger",
+    "name": "McDonald's",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG.",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1157166572,
+  "lat": -33.4386259,
+  "lon": -70.6412267,
+  "tags": {
+    "addr:housenumber": "138",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "Victorino"
+  }
+},
+{
+  "type": "node",
+  "id": 1157169748,
+  "lat": -33.4398747,
+  "lon": -70.6519719,
+  "tags": {
+    "addr:housenumber": "1033",
+    "addr:street": "Huérfanos",
+    "name": "O2 deportes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1195967468,
+  "lat": -33.4322847,
+  "lon": -70.6646859,
+  "tags": {
+    "addr:street": "Avenida Mapocho",
+    "amenity": "fuel",
+    "brand": "Copec",
+    "brand:wikidata": "Q1130956",
+    "name": "Copec"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936942,
+  "lat": -33.4373749,
+  "lon": -70.6435987,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "432",
+    "addr:street": "José Miguel de la Barra",
+    "amenity": "cafe",
+    "name": "Bocado Coffee Market"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936944,
+  "lat": -33.4366713,
+  "lon": -70.6442036,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "478",
+    "addr:street": "Monjitas",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "Suburbia"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936948,
+  "lat": -33.4381111,
+  "lon": -70.6416555,
+  "tags": {
+    "addr:housenumber": "332",
+    "addr:street": "Rosal",
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Squadrito",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936951,
+  "lat": -33.4369977,
+  "lon": -70.6442719,
+  "tags": {
+    "addr:housenumber": "485",
+    "addr:street": "Mosqueto",
+    "amenity": "restaurant",
+    "cuisine": "spanish;basque",
+    "description": "Restaurante de comida vasca-española ubicado en el barrio de Bellas Artes, Santiago.",
+    "description:en": "Basque-Spanish restaurant located at the Bellas Artes neighbourhood, Santiago.",
+    "description:fr": "Restaurant basque-espagnol situé au quartier des Bellas Artes, Santiago.",
+    "name": "El Txoko Alavés",
+    "opening_hours": "Mo-Th 12:30-21:00; Fr 12:30-24:00; Sa 13:00-24:00; Su 12:00-17:00",
+    "outdoor_seating": "yes",
+    "phone": "+56226382657",
+    "reservation": "yes",
+    "toilets": "yes",
+    "website": "https://www.ciudaddevitoria.cl/restaurante/"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936953,
+  "lat": -33.4368538,
+  "lon": -70.6436535,
+  "tags": {
+    "addr:housenumber": "486",
+    "addr:street": "José Miguel de la Barra",
+    "amenity": "restaurant",
+    "name": "Veracce"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936954,
+  "lat": -33.4373491,
+  "lon": -70.6409046,
+  "tags": {
+    "addr:housenumber": "138",
+    "addr:street": "Lastarria",
+    "amenity": "restaurant",
+    "name": "Don Victorino"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936957,
+  "lat": -33.4381247,
+  "lon": -70.6406525,
+  "tags": {
+    "addr:housenumber": "440",
+    "addr:street": "Villavicencio",
+    "amenity": "cafe",
+    "name": "Café Masqueto"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936958,
+  "lat": -33.4374711,
+  "lon": -70.6419093,
+  "tags": {
+    "addr:housenumber": "307",
+    "addr:street": "Lastarria",
+    "amenity": "restaurant",
+    "name": "Zabo"
+  }
+},
+{
+  "type": "node",
+  "id": 1276936959,
+  "lat": -33.4376681,
+  "lon": -70.6428090,
+  "tags": {
+    "addr:housenumber": "372",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "name": "Cafe de Julio"
+  }
+},
+{
+  "type": "node",
+  "id": 1276939848,
+  "lat": -33.4403503,
+  "lon": -70.6469913,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Lung Fung"
+  }
+},
+{
+  "type": "node",
+  "id": 1276939853,
+  "lat": -33.4407143,
+  "lon": -70.6465394,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "161",
+    "addr:street": "Mac-Iver",
+    "amenity": "cafe",
+    "email": "ventas@cafecolonia.cl",
+    "name": "Cafe Colonia",
+    "phone": "+5626397256",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "website": "https://www.cafecolonia.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 1276982848,
+  "lat": -33.4435885,
+  "lon": -70.6533439,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Torres",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1276985893,
+  "lat": -33.4367968,
+  "lon": -70.6455272,
+  "tags": {
+    "addr:housenumber": "578",
+    "addr:street": "Monjitas",
+    "amenity": "cafe",
+    "name": "Cafe The Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 1278650839,
+  "lat": -33.4421253,
+  "lon": -70.6505328,
+  "tags": {
+    "amenity": "toilets",
+    "name": "Baños",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1278650840,
+  "lat": -33.4399783,
+  "lon": -70.6539426,
+  "tags": {
+    "amenity": "toilets",
+    "name": "Baños"
+  }
+},
+{
+  "type": "node",
+  "id": 1278650841,
+  "lat": -33.4410714,
+  "lon": -70.6492687,
+  "tags": {
+    "amenity": "toilets",
+    "name": "Baños",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1278650842,
+  "lat": -33.4390612,
+  "lon": -70.6510662,
+  "tags": {
+    "amenity": "toilets",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1288475717,
+  "lat": -33.4372968,
+  "lon": -70.6541865,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:street": "Morande 538",
+    "amenity": "restaurant",
+    "name": "La Casona del Centro",
+    "old_name": "Carnes Morandé"
+  }
+},
+{
+  "type": "node",
+  "id": 1294050344,
+  "lat": -33.4436771,
+  "lon": -70.6541049,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Cívico",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1297763033,
+  "lat": -33.4383273,
+  "lon": -70.6513002,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Marco Polo"
+  }
+},
+{
+  "type": "node",
+  "id": 1297908104,
+  "lat": -33.4434831,
+  "lon": -70.6506562,
+  "tags": {
+    "addr:city": "Santiago",
+    "amenity": "restaurant",
+    "name": "La Piccola Italia",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1335395103,
+  "lat": -33.4336169,
+  "lon": -70.6510240,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Mercado Central",
+    "wikidata": "Q9031616",
+    "wikimedia_commons": "Category:Mercado Central de Santiago",
+    "wikipedia": "es:Mercado Central de Santiago"
+  }
+},
+{
+  "type": "node",
+  "id": 1395559944,
+  "lat": -33.4428063,
+  "lon": -70.6489838,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "brand:wikipedia": "en:Burger King",
+    "cuisine": "burger",
+    "indoor_seating": "yes",
+    "name": "Burger King",
+    "outdoor_seating": "no",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1406446770,
+  "lat": -33.4395933,
+  "lon": -70.6513732,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Bonafide",
+    "brand:wikidata": "Q62122746",
+    "cuisine": "coffee_shop",
+    "name": "Bonafide",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1494489181,
+  "lat": -33.4381177,
+  "lon": -70.6409843,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:country": "CL",
+    "addr:housenumber": "395",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "LeFournil"
+  }
+},
+{
+  "type": "node",
+  "id": 1534858399,
+  "lat": -33.4438570,
+  "lon": -70.6444314,
+  "tags": {
+    "addr:housenumber": "319",
+    "addr:street": "San Isidro",
+    "amenity": "fast_food",
+    "cuisine": "coffee_shop",
+    "name": "Café 56",
+    "opening_hours": "Mo-Fr 08:30-21:30; Sa 09:00-21:30"
+  }
+},
+{
+  "type": "node",
+  "id": 1534858409,
+  "lat": -33.4435101,
+  "lon": -70.6447559,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café San Isidro"
+  }
+},
+{
+  "type": "node",
+  "id": 1535360206,
+  "lat": -33.4397840,
+  "lon": -70.6512508,
+  "tags": {
+    "addr:street": "Huérfanos 1016",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1722083139,
+  "lat": -33.4448365,
+  "lon": -70.6566663,
+  "tags": {
+    "addr:housenumber": "1449",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "branch": "Downtown",
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "name": "Santa Isabel",
+    "shop": "supermarket",
+    "source": "http://www.santaisabel.cl/category/regiones/metropolitana/santiago/"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266822,
+  "lat": -33.4395172,
+  "lon": -70.6413631,
+  "tags": {
+    "addr:housenumber": "70",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "Nolita"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266827,
+  "lat": -33.4392538,
+  "lon": -70.6412571,
+  "tags": {
+    "addr:housenumber": "88",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266831,
+  "lat": -33.4395753,
+  "lon": -70.6414972,
+  "tags": {
+    "addr:housenumber": "70",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "Urriola"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266847,
+  "lat": -33.4395802,
+  "lon": -70.6416540,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "70",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "cuisine": "mediterranean",
+    "name": "Peztoro",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266850,
+  "lat": -33.4396624,
+  "lon": -70.6417675,
+  "tags": {
+    "addr:housenumber": "70",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "La Junta",
+    "name:en": "La Junta"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266853,
+  "lat": -33.4395820,
+  "lon": -70.6413363,
+  "tags": {
+    "addr:housenumber": "70",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "cafe",
+    "name": "Casa Lastarria"
+  }
+},
+{
+  "type": "node",
+  "id": 1841266860,
+  "lat": -33.4396489,
+  "lon": -70.6409249,
+  "tags": {
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "fast_food",
+    "name": "Kabala",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 1841276874,
+  "lat": -33.4383848,
+  "lon": -70.6412046,
+  "tags": {
+    "addr:housenumber": "138",
+    "addr:street": "Lastarria",
+    "amenity": "restaurant",
+    "name": "Callejón de Mesias"
+  }
+},
+{
+  "type": "node",
+  "id": 1841276875,
+  "lat": -33.4383010,
+  "lon": -70.6411780,
+  "tags": {
+    "addr:street": "Lastarria",
+    "amenity": "restaurant",
+    "name": "Bocanariz"
+  }
+},
+{
+  "type": "node",
+  "id": 1841276876,
+  "lat": -33.4376552,
+  "lon": -70.6409340,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "307",
+    "addr:street": "Lastarria",
+    "amenity": "restaurant",
+    "description": "home made beer.",
+    "name": "Mulato"
+  }
+},
+{
+  "type": "node",
+  "id": 1841276877,
+  "lat": -33.4375396,
+  "lon": -70.6405561,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Cafe del museo"
+  }
+},
+{
+  "type": "node",
+  "id": 1841317941,
+  "lat": -33.4332543,
+  "lon": -70.6427288,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "La Signoria",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 1841317946,
+  "lat": -33.4333283,
+  "lon": -70.6422959,
+  "tags": {
+    "addr:housenumber": "13",
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "name": "Santa Angela",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 1938243677,
+  "lat": -33.4431452,
+  "lon": -70.6448551,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Classic Café",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 1949065184,
+  "lat": -33.4414934,
+  "lon": -70.6388232,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Sr. Cook"
+  }
+},
+{
+  "type": "node",
+  "id": 1956929898,
+  "lat": -33.4436588,
+  "lon": -70.6442363,
+  "tags": {
+    "addr:housenumber": "579",
+    "addr:street": "Marcoleta",
+    "amenity": "restaurant",
+    "name": "Fortuna"
+  }
+},
+{
+  "type": "node",
+  "id": 1956929924,
+  "lat": -33.4436808,
+  "lon": -70.6443302,
+  "tags": {
+    "addr:street": "Marcoleta",
+    "amenity": "fast_food",
+    "name": "Come & Calla"
+  }
+},
+{
+  "type": "node",
+  "id": 2084986257,
+  "lat": -33.4395462,
+  "lon": -70.6553973,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "cafe",
+    "name": "Cafe Coltrane",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2102183331,
+  "lat": -33.4380548,
+  "lon": -70.6392411,
+  "tags": {
+    "amenity": "cafe",
+    "name": "202"
+  }
+},
+{
+  "type": "node",
+  "id": 2104556758,
+  "lat": -33.4392574,
+  "lon": -70.6415591,
+  "tags": {
+    "addr:housenumber": "338",
+    "addr:street": "Padre Luis de Valdivia",
+    "amenity": "restaurant",
+    "name": "Lucia Bistró"
+  }
+},
+{
+  "type": "node",
+  "id": 2114568265,
+  "lat": -33.4391220,
+  "lon": -70.6416000,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Le Bistrot Viet",
+    "not:brand:wikidata": "Q608845"
+  }
+},
+{
+  "type": "node",
+  "id": 2114569854,
+  "lat": -33.4392840,
+  "lon": -70.6414160,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Restaurant Geometrico"
+  }
+},
+{
+  "type": "node",
+  "id": 2114574626,
+  "lat": -33.4394580,
+  "lon": -70.6418240,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "La Junta"
+  }
+},
+{
+  "type": "node",
+  "id": 2141208273,
+  "lat": -33.4382932,
+  "lon": -70.6409586,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Biógrafo",
+    "wheelchair": "yes",
+    "wheelchair:description": "Toiletten parterre barrierefrei."
+  }
+},
+{
+  "type": "node",
+  "id": 2141228342,
+  "lat": -33.4391131,
+  "lon": -70.6397986,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "female": "yes",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "wheelchair": "yes",
+    "wheelchair:description": "im Centro Cultural GAM"
+  }
+},
+{
+  "type": "node",
+  "id": 2186760940,
+  "lat": -33.4375460,
+  "lon": -70.6553848,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Natural Sushi",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2186763396,
+  "lat": -33.4401256,
+  "lon": -70.6573200,
+  "tags": {
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "brand:wikipedia": "es:Santa Isabel (supermercado)",
+    "name": "Santa Isabel",
+    "shop": "supermarket",
+    "website": "https://www.santaisabel.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2186780806,
+  "lat": -33.4425831,
+  "lon": -70.6583929,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Guo Fung"
+  }
+},
+{
+  "type": "node",
+  "id": 2187354148,
+  "lat": -33.4458210,
+  "lon": -70.6529977,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Fuente Oficial"
+  }
+},
+{
+  "type": "node",
+  "id": 2307244234,
+  "lat": -33.4461853,
+  "lon": -70.6604458,
+  "tags": {
+    "name": "Los Héroes",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "Linea 1;Linea 2",
+    "start_date": "1975-09-15",
+    "station": "subway",
+    "subway": "yes",
+    "website": "http://www.metrosantiago.cl",
+    "wikidata": "Q6682858",
+    "wikipedia": "es:Los Héroes (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 2318318087,
+  "lat": -33.4439012,
+  "lon": -70.6462190,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Monterosa",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2318323536,
+  "lat": -33.4449046,
+  "lon": -70.6459490,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Cheong Shing",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2390205301,
+  "lat": -33.4437337,
+  "lon": -70.6485589,
+  "tags": {
+    "addr:housenumber": "816",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "restaurant",
+    "name": "Bristol",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2405451931,
+  "lat": -33.4403646,
+  "lon": -70.6523419,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Mamut",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 2412064921,
+  "lat": -33.4402720,
+  "lon": -70.6459030,
+  "tags": {
+    "amenity": "fast_food"
+  }
+},
+{
+  "type": "node",
+  "id": 2412084756,
+  "lat": -33.4394896,
+  "lon": -70.6454844,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "La Bodeguita",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2412084958,
+  "lat": -33.4394720,
+  "lon": -70.6452960,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Marijo"
+  }
+},
+{
+  "type": "node",
+  "id": 2412086894,
+  "lat": -33.4390203,
+  "lon": -70.6457117,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "sandwich",
+    "name": "Mechada"
+  }
+},
+{
+  "type": "node",
+  "id": 2412087330,
+  "lat": -33.4392400,
+  "lon": -70.6457892,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Bpartners Trattoria"
+  }
+},
+{
+  "type": "node",
+  "id": 2412169701,
+  "lat": -33.4357522,
+  "lon": -70.6457772,
+  "tags": {
+    "amenity": "cafe",
+    "ele": "6",
+    "level": "2",
+    "name": "Cafe Triciclo",
+    "opening_hours": "Mo-Fr 07:30-20:00; Sa 10:00-18:00; Su 09:00-14:00",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2425960055,
+  "lat": -33.4378786,
+  "lon": -70.6391526,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Luana"
+  }
+},
+{
+  "type": "node",
+  "id": 2425960603,
+  "lat": -33.4398896,
+  "lon": -70.6405018,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "287",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "restaurant",
+    "check_date": "2023-05-10",
+    "name": "Cantabrico",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2538589917,
+  "lat": -33.4327164,
+  "lon": -70.6425461,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "name": "Alcobri",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2545249795,
+  "lat": -33.4407960,
+  "lon": -70.6471360,
+  "tags": {
+    "addr:street": "Tenderini",
+    "amenity": "restaurant",
+    "name": "Los Corrales"
+  }
+},
+{
+  "type": "node",
+  "id": 2545251076,
+  "lat": -33.4399164,
+  "lon": -70.6483292,
+  "tags": {
+    "addr:street": "Galeria Salustio Barros",
+    "amenity": "restaurant",
+    "name": "Le Due Torri"
+  }
+},
+{
+  "type": "node",
+  "id": 2545252290,
+  "lat": -33.4396425,
+  "lon": -70.6459870,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Asiatica"
+  }
+},
+{
+  "type": "node",
+  "id": 2545252872,
+  "lat": -33.4393493,
+  "lon": -70.6459870,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Albedrio"
+  }
+},
+{
+  "type": "node",
+  "id": 2545254269,
+  "lat": -33.4392554,
+  "lon": -70.6459897,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Cocciolate"
+  }
+},
+{
+  "type": "node",
+  "id": 2545256304,
+  "lat": -33.4394478,
+  "lon": -70.6459710,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Urbano Nativo"
+  }
+},
+{
+  "type": "node",
+  "id": 2545265481,
+  "lat": -33.4409940,
+  "lon": -70.6471280,
+  "tags": {
+    "addr:street": "Tenderini",
+    "amenity": "restaurant",
+    "name": "Mirasoles"
+  }
+},
+{
+  "type": "node",
+  "id": 2545289483,
+  "lat": -33.4402289,
+  "lon": -70.6485350,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Limoncello"
+  }
+},
+{
+  "type": "node",
+  "id": 2545292454,
+  "lat": -33.4400316,
+  "lon": -70.6487370,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "pizza",
+    "name": "Tonny Pizzería"
+  }
+},
+{
+  "type": "node",
+  "id": 2545293190,
+  "lat": -33.4400175,
+  "lon": -70.6484882,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "sushi",
+    "name": "Sushi Blues"
+  }
+},
+{
+  "type": "node",
+  "id": 2545294397,
+  "lat": -33.4399219,
+  "lon": -70.6484965,
+  "tags": {
+    "addr:country": "CL",
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "en:KFC",
+    "cuisine": "chicken",
+    "fixme": "Correcciones masivas de nombres con mayúsculas",
+    "name": "KFC",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2545295764,
+  "lat": -33.4400673,
+  "lon": -70.6486355,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Doggis"
+  }
+},
+{
+  "type": "node",
+  "id": 2545296552,
+  "lat": -33.4398551,
+  "lon": -70.6485406,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Milá"
+  }
+},
+{
+  "type": "node",
+  "id": 2546261130,
+  "lat": -33.4398060,
+  "lon": -70.6483530,
+  "tags": {
+    "addr:street": "Galeria Salustio Barros",
+    "amenity": "restaurant",
+    "name": "Lican Ray"
+  }
+},
+{
+  "type": "node",
+  "id": 2546261742,
+  "lat": -33.4395177,
+  "lon": -70.6480112,
+  "tags": {
+    "addr:street": "San Antonio",
+    "amenity": "cafe",
+    "name": "Camborui",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2546265929,
+  "lat": -33.4389001,
+  "lon": -70.6483719,
+  "tags": {
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "brand:wikipedia": "es:Líder (supermercado)",
+    "name": "Lider Express",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2546266680,
+  "lat": -33.4394635,
+  "lon": -70.6501579,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Caribe"
+  }
+},
+{
+  "type": "node",
+  "id": 2546266783,
+  "lat": -33.4401795,
+  "lon": -70.6479049,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Jin Xi"
+  }
+},
+{
+  "type": "node",
+  "id": 2546271115,
+  "lat": -33.4382705,
+  "lon": -70.6494158,
+  "tags": {
+    "addr:country": "CL",
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "en:KFC",
+    "cuisine": "chicken",
+    "fixme": "Correcciones masivas de nombres con mayúsculas",
+    "name": "KFC",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2546272554,
+  "lat": -33.4381597,
+  "lon": -70.6489805,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "A Tope"
+  }
+},
+{
+  "type": "node",
+  "id": 2584336816,
+  "lat": -33.4400806,
+  "lon": -70.6534901,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Haiti",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 2584336817,
+  "lat": -33.4399463,
+  "lon": -70.6531628,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Caribe"
+  }
+},
+{
+  "type": "node",
+  "id": 2592756526,
+  "lat": -33.4337080,
+  "lon": -70.6498420,
+  "tags": {
+    "addr:city": "Santiago",
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "brand:wikipedia": "es:Santa Isabel (supermercado)",
+    "name": "Santa Isabel",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2692131713,
+  "lat": -33.4451337,
+  "lon": -70.6460120,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "La Cabaña"
+  }
+},
+{
+  "type": "node",
+  "id": 2868691570,
+  "lat": -33.4361265,
+  "lon": -70.6520296,
+  "tags": {
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "name": "Lider Express",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2970887049,
+  "lat": -33.4388305,
+  "lon": -70.6539661,
+  "tags": {
+    "brand": "Unimarc",
+    "brand:wikidata": "Q6156244",
+    "brand:wikipedia": "es:Unimarc",
+    "name": "Unimarc",
+    "shop": "supermarket",
+    "website": "https://www.unimarc.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2970887051,
+  "lat": -33.4391495,
+  "lon": -70.6538213,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3032718456,
+  "lat": -33.4366700,
+  "lon": -70.6484302,
+  "tags": {
+    "addr:housenumber": "523",
+    "addr:street": "San Antonio",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "Los Tesoros del Inca II"
+  }
+},
+{
+  "type": "node",
+  "id": 3054320965,
+  "lat": -33.4462361,
+  "lon": -70.6535335,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Avenida Presidente Bulnes",
+    "amenity": "cafe",
+    "name": "Café do Brasil",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "node",
+  "id": 3054723769,
+  "lat": -33.4351306,
+  "lon": -70.6427988,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "390",
+    "addr:postcode": "755009",
+    "addr:street": "Avenida Cardenal José María Caro",
+    "amenity": "cafe",
+    "cuisine": "french",
+    "email": "info@castilloforestal.cl",
+    "name": "Brasserie du Castillo Forestal",
+    "opening_hours": "Tu-Th 10:00-20:00; Fr-Sa 10:00-23:00; Su 10:00-20:00",
+    "phone": "+56 226641544",
+    "website": "https://www.castilloforestal.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 3068691304,
+  "lat": -33.4458716,
+  "lon": -70.6530011,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "76",
+    "addr:street": "Avenida Presidente Bulnes",
+    "amenity": "cafe",
+    "name": "Bulnes Coffee Shop",
+    "smoking": "isolated"
+  }
+},
+{
+  "type": "node",
+  "id": 3068695379,
+  "lat": -33.4473615,
+  "lon": -70.6532587,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "141",
+    "addr:street": "Avenida Presidente Bulnes",
+    "check_date": "2024-09-20",
+    "name": "Los Alpes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 3183966650,
+  "lat": -33.4435771,
+  "lon": -70.6433407,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Crazy Pollo",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 3183967396,
+  "lat": -33.4432789,
+  "lon": -70.6431732,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Mas Pizza",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 3369362993,
+  "lat": -33.4397572,
+  "lon": -70.6416589,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Pasaje Lastarria 70",
+    "amenity": "restaurant",
+    "indoor_seating": "yes",
+    "name": "Quitral",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3369421093,
+  "lat": -33.4383334,
+  "lon": -70.6412149,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "282",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "name": "Chipe Libre"
+  }
+},
+{
+  "type": "node",
+  "id": 3370759035,
+  "lat": -33.4438997,
+  "lon": -70.6478479,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Barrios"
+  }
+},
+{
+  "type": "node",
+  "id": 3370778895,
+  "lat": -33.4443050,
+  "lon": -70.6484630,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Pimiento"
+  }
+},
+{
+  "type": "node",
+  "id": 3391796062,
+  "lat": -33.4448711,
+  "lon": -70.6548709,
+  "tags": {
+    "name": "La Moneda",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1975-09-15",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "website": "http://www.metrosantiago.cl",
+    "wikidata": "Q5238837",
+    "wikipedia": "es:La Moneda (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 3481172756,
+  "lat": -33.4399512,
+  "lon": -70.6555840,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "internet_access": "wlan",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "outdoor_seating": "yes",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3717502308,
+  "lat": -33.4375937,
+  "lon": -70.6444819,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "pastry",
+    "internet_access": "no",
+    "name": "Melinka",
+    "smoking": "isolated"
+  }
+},
+{
+  "type": "node",
+  "id": 3726466425,
+  "lat": -33.4399503,
+  "lon": -70.6562127,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "internet_access": "wlan",
+    "name": "La Gloria",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3726471926,
+  "lat": -33.4399320,
+  "lon": -70.6559629,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pasta",
+    "name": "Avvocato",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3726488625,
+  "lat": -33.4399425,
+  "lon": -70.6560672,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Greta & Charlie",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3726493825,
+  "lat": -33.4402580,
+  "lon": -70.6560750,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "coffee_shop",
+    "name": "Aromas",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3726495925,
+  "lat": -33.4399650,
+  "lon": -70.6563080,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "arab",
+    "name": "Al-Jazeera",
+    "outdoor_seating": "yes",
+    "phone": "+56226724489"
+  }
+},
+{
+  "type": "node",
+  "id": 3726523525,
+  "lat": -33.4402290,
+  "lon": -70.6558520,
+  "tags": {
+    "addr:housenumber": "1350",
+    "addr:street": "Huérfanos",
+    "amenity": "restaurant",
+    "name": "Blacks"
+  }
+},
+{
+  "type": "node",
+  "id": 3726698929,
+  "lat": -33.4375940,
+  "lon": -70.6492890,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "sandwich",
+    "internet_access": "wlan",
+    "name": "Fuente Central",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3726923734,
+  "lat": -33.4421743,
+  "lon": -70.6520618,
+  "tags": {
+    "addr:city": "Santiago",
+    "amenity": "restaurant",
+    "name": "Gurman"
+  }
+},
+{
+  "type": "node",
+  "id": 3728172668,
+  "lat": -33.4423420,
+  "lon": -70.6556907,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "102",
+    "addr:street": "Profesora Amanda Labarca",
+    "amenity": "restaurant",
+    "bar": "yes",
+    "cuisine": "mediterranean;coffee_shop",
+    "currency:XBT": "yes",
+    "name": "Blue Jar",
+    "opening_hours": "Mo-Fr 08:00-20:00",
+    "outdoor_seating": "yes",
+    "payment:lightning": "yes",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+56961554650",
+    "survey:date": "2023-12-21",
+    "website": "https://www.bluejar.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 3753838312,
+  "lat": -33.4370405,
+  "lon": -70.6381363,
+  "tags": {
+    "addr:housenumber": "158",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "diet:vegan": "only",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Porta",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "outdoor_seating": "yes",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3788428365,
+  "lat": -33.4411971,
+  "lon": -70.6515347,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1059",
+    "addr:street": "Bombero Ossa",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "Salvador Cocina y Café"
+  }
+},
+{
+  "type": "node",
+  "id": 3788429991,
+  "lat": -33.4403713,
+  "lon": -70.6572812,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1454",
+    "addr:street": "Huérfanos",
+    "amenity": "restaurant",
+    "cuisine": "international",
+    "name": "Romasanta"
+  }
+},
+{
+  "type": "node",
+  "id": 4028247480,
+  "lat": -33.4390773,
+  "lon": -70.6414320,
+  "tags": {
+    "addr:housenumber": "339",
+    "addr:street": "Padre Luis de Valdivia",
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name": "339",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4109002094,
+  "lat": -33.4367859,
+  "lon": -70.6453862,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "regional",
+    "name": "Quequeria Su Majestad"
+  }
+},
+{
+  "type": "node",
+  "id": 4205247423,
+  "lat": -33.4324909,
+  "lon": -70.6424685,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "106",
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "cuisine": "mediterranean",
+    "name": "Rincón Arabesco",
+    "smoking": "no",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4205258217,
+  "lat": -33.4317980,
+  "lon": -70.6428801,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "244",
+    "addr:street": "Antonia López de Bello",
+    "amenity": "restaurant",
+    "cuisine": "korean",
+    "name": "Sukine",
+    "name:ko": "숙이네",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4317102790,
+  "lat": -33.4438942,
+  "lon": -70.6567675,
+  "tags": {
+    "addr:street": "San Martín",
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "name": "Lider Express",
+    "opening_hours": "Mo-Sa 08:30-22:00; Su 08:30-21:00",
+    "shop": "supermarket",
+    "website": "https://www.lider.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4317109489,
+  "lat": -33.4339837,
+  "lon": -70.6499810,
+  "tags": {
+    "addr:street": "21 de Mayo",
+    "name": "Super 10",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4320369090,
+  "lat": -33.4371197,
+  "lon": -70.6413897,
+  "tags": {
+    "addr:housenumber": "313",
+    "addr:street": "Merced",
+    "amenity": "fast_food",
+    "cuisine": "pancake",
+    "name": "Buffalo Waffles",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4325457389,
+  "lat": -33.4392024,
+  "lon": -70.6523009,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "347",
+    "addr:street": "Bandera",
+    "amenity": "restaurant",
+    "cuisine": "local",
+    "name": "El Rápido Empanadas",
+    "opening_hours": "Mo-Fr 09:00-20:00",
+    "phone": "+56226970213"
+  }
+},
+{
+  "type": "node",
+  "id": 4366806293,
+  "lat": -33.4388254,
+  "lon": -70.6516548,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "local",
+    "name:nl": "Dos y Dos"
+  }
+},
+{
+  "type": "node",
+  "id": 4366853790,
+  "lat": -33.4381928,
+  "lon": -70.6473369,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Don José",
+    "outdoor_seating": "yes",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4379472789,
+  "lat": -33.4418347,
+  "lon": -70.6555401,
+  "tags": {
+    "addr:housenumber": "144",
+    "addr:street": "Profesora Amanda Labarca",
+    "amenity": "restaurant",
+    "cuisine": "coffee_shop;diner;local;breakfast;pasta;sandwich;tea",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "only",
+    "email": "despacho@brownrestaurante.cl",
+    "internet_access": "wlan",
+    "name": "Brown Tea & Soup",
+    "name:es": "Brown Tea & Soup",
+    "opening_hours": "Mo-Fr 07:30-22:00",
+    "phone": "+56226950764",
+    "website": "http://brownrestaurante.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4394298089,
+  "lat": -33.4340760,
+  "lon": -70.6515269,
+  "tags": {
+    "addr:housenumber": "798",
+    "addr:street": "Puente",
+    "amenity": "restaurant",
+    "cuisine": "local",
+    "name": "Empanadas Zunino",
+    "name:en": "Emporio Zunino",
+    "name:es": "Empanadas Zunino",
+    "name:fr": "Empanadas",
+    "opening_hours": "Mo-Fr 09:30-20:00; Sa 09:30-15:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4406238592,
+  "lat": -33.4455513,
+  "lon": -70.6541834,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "35",
+    "addr:street": "Nataniel Cox",
+    "amenity": "cafe",
+    "name": "Café El Quijote",
+    "name:es": "Café El Quijote",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4422892728,
+  "lat": -33.4332222,
+  "lon": -70.6426304,
+  "tags": {
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "name": "Sushi Bar",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4422892744,
+  "lat": -33.4321731,
+  "lon": -70.6424291,
+  "tags": {
+    "addr:housenumber": "158",
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "name": "Le Petit Bar",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4422918603,
+  "lat": -33.4333852,
+  "lon": -70.6421858,
+  "tags": {
+    "addr:street": "Bellavista",
+    "amenity": "restaurant",
+    "name": "Mendo's",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4424011483,
+  "lat": -33.4300559,
+  "lon": -70.6471310,
+  "tags": {
+    "addr:street": "Avenida Recoleta",
+    "amenity": "restaurant",
+    "name": "Los Arcos de Recoleta",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4424022510,
+  "lat": -33.4310207,
+  "lon": -70.6474193,
+  "tags": {
+    "addr:street": "Avenida Recoleta",
+    "amenity": "restaurant",
+    "name": "Jack Dog",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4434758590,
+  "lat": -33.4441332,
+  "lon": -70.6556887,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "31",
+    "addr:street": "Amunátegui",
+    "amenity": "restaurant",
+    "cuisine": "local",
+    "name": "Círculo de los periodistas",
+    "name:es": "Círculo de los periodistas",
+    "operator": "Zetave asesorías e inversiones limitada"
+  }
+},
+{
+  "type": "node",
+  "id": 4443727190,
+  "lat": -33.4418382,
+  "lon": -70.6484318,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "846",
+    "addr:street": "Moneda",
+    "amenity": "restaurant",
+    "contact:whatsapp": "+56 9 94466800",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "El Naturista",
+    "opening_hours": "Mo-Fr 08:30-20:00; Sa 09:00-16:00",
+    "source": "Reconocimiento cartográfico 2016 por KG.",
+    "website": "https://elnaturista.cl/",
+    "website:menu": "https://elnaturista.cl/wp-content/uploads/2026/03/Menu_Marzo_2026.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 4444297389,
+  "lat": -33.4368706,
+  "lon": -70.6437227,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Guang Yen",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4444774352,
+  "lat": -33.4300798,
+  "lon": -70.6426494,
+  "tags": {
+    "addr:street": "Santa Filomena",
+    "amenity": "cafe",
+    "name": "Beit Yala",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4444774363,
+  "lat": -33.4299264,
+  "lon": -70.6440272,
+  "tags": {
+    "addr:street": "Santa Filomena",
+    "amenity": "fast_food",
+    "name": "Almuerzos",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446185133,
+  "lat": -33.4417524,
+  "lon": -70.6477416,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Moneda",
+    "amenity": "cafe",
+    "name": "Gustapau",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4446260077,
+  "lat": -33.4405839,
+  "lon": -70.6523193,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Bandera",
+    "amenity": "restaurant",
+    "name": "Ciro's",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4446277262,
+  "lat": -33.4396666,
+  "lon": -70.6524213,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "310",
+    "addr:street": "Bandera",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "brand:wikipedia": "en:Subway (restaurant)",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "source": "Reconocimiento cartográfico 2016 por KG.",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4446277267,
+  "lat": -33.4385117,
+  "lon": -70.6523716,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Bandera",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "source": "Reconocimiento cartográfico 2016 por KG.",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4446277272,
+  "lat": -33.4384502,
+  "lon": -70.6519250,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Compañía de Jesús",
+    "amenity": "restaurant",
+    "name": "City Bar Restaurant",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4446305075,
+  "lat": -33.4417581,
+  "lon": -70.6496682,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Moneda",
+    "amenity": "cafe",
+    "cuisine": "ice_cream",
+    "name": "Gelato's Cafe",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4446593522,
+  "lat": -33.4425964,
+  "lon": -70.6446316,
+  "tags": {
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "brand:wikipedia": "en:Subway (restaurant)",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG.",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4446593533,
+  "lat": -33.4401264,
+  "lon": -70.6454576,
+  "tags": {
+    "addr:street": "Miraflores",
+    "alt_name": "Dunkin' Donuts",
+    "amenity": "fast_food",
+    "brand": "Dunkin'",
+    "brand:wikidata": "Q847743",
+    "brand:wikipedia": "en:Dunkin' Donuts",
+    "cuisine": "donut;coffee_shop",
+    "name": "Dunkin'",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4446785028,
+  "lat": -33.4406581,
+  "lon": -70.6451341,
+  "tags": {
+    "addr:street": "Miraflores",
+    "amenity": "restaurant",
+    "name": "Jin Xing",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446835783,
+  "lat": -33.4393614,
+  "lon": -70.6552544,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "restaurant",
+    "fixme": "name",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446836310,
+  "lat": -33.4401401,
+  "lon": -70.6549670,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "restaurant",
+    "name": "Dominó",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446836311,
+  "lat": -33.4404139,
+  "lon": -70.6550205,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "cafe",
+    "name": "Bombay",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446856266,
+  "lat": -33.4381626,
+  "lon": -70.6488308,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "El Sandwich",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446864057,
+  "lat": -33.4378727,
+  "lon": -70.6460614,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Sing HWA",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446864066,
+  "lat": -33.4376612,
+  "lon": -70.6445178,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Diegos Restaurant",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446864067,
+  "lat": -33.4433701,
+  "lon": -70.6431210,
+  "tags": {
+    "addr:street": "Carmen",
+    "amenity": "restaurant",
+    "name": "Imperio",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4446864068,
+  "lat": -33.4432835,
+  "lon": -70.6430493,
+  "tags": {
+    "addr:housenumber": "489",
+    "addr:street": "Marcoleta",
+    "amenity": "restaurant",
+    "cuisine": "japanese",
+    "name": "Ramen Kuma"
+  }
+},
+{
+  "type": "node",
+  "id": 4446914635,
+  "lat": -33.4418948,
+  "lon": -70.6516179,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Moneda",
+    "amenity": "restaurant",
+    "brand": "Ruby Tuesday",
+    "brand:wikidata": "Q7376400",
+    "brand:wikipedia": "en:Ruby Tuesday (restaurant)",
+    "cuisine": "american",
+    "name": "Ruby Tuesday",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4447823495,
+  "lat": -33.4384034,
+  "lon": -70.6488845,
+  "tags": {
+    "name": "Galería San Antonio",
+    "shop": "mall",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4447823498,
+  "lat": -33.4383613,
+  "lon": -70.6484254,
+  "tags": {
+    "addr:street": "San Antonio",
+    "amenity": "restaurant",
+    "name": "Tatto Pollo",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4448170896,
+  "lat": -33.4364294,
+  "lon": -70.6524168,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Patio Comidas",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4448383912,
+  "lat": -33.4357691,
+  "lon": -70.6481787,
+  "tags": {
+    "addr:street": "Santo Domingo",
+    "amenity": "restaurant",
+    "name": "Fu Lin",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4448407655,
+  "lat": -33.4367551,
+  "lon": -70.6573830,
+  "tags": {
+    "addr:street": "Santo Domingo",
+    "amenity": "restaurant",
+    "name": "Pizza",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4448437838,
+  "lat": -33.4460900,
+  "lon": -70.6514337,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Zeta",
+    "source": "Actualizaciones en Chile. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "node",
+  "id": 4448457038,
+  "lat": -33.4444642,
+  "lon": -70.6502117,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Lucky Panda",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4448525436,
+  "lat": -33.4364362,
+  "lon": -70.6429373,
+  "tags": {
+    "addr:street": "Santo Domingo",
+    "amenity": "restaurant",
+    "name": "Sushi",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452197980,
+  "lat": -33.4341732,
+  "lon": -70.6522031,
+  "tags": {
+    "addr:street": "San Pablo",
+    "amenity": "restaurant",
+    "name": "Flor de Retama",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452197987,
+  "lat": -33.4340669,
+  "lon": -70.6508081,
+  "tags": {
+    "addr:street": "San Pablo",
+    "amenity": "restaurant",
+    "name": "Marisqueria",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452214884,
+  "lat": -33.4357627,
+  "lon": -70.6569901,
+  "tags": {
+    "addr:street": "Rosas",
+    "amenity": "restaurant",
+    "name": "Via Pizza",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452299494,
+  "lat": -33.4343690,
+  "lon": -70.6523478,
+  "tags": {
+    "addr:street": "San Pablo",
+    "amenity": "fast_food",
+    "name": "Pim Pollo",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452323214,
+  "lat": -33.4443266,
+  "lon": -70.6502235,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Cafe Luso",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452331505,
+  "lat": -33.4366691,
+  "lon": -70.6426666,
+  "tags": {
+    "amenity": "cafe",
+    "name": "La Color Cafe",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452560977,
+  "lat": -33.4421269,
+  "lon": -70.6476316,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Haití",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452590226,
+  "lat": -33.4344912,
+  "lon": -70.6487335,
+  "tags": {
+    "addr:street": "Esmeralda",
+    "amenity": "restaurant",
+    "name": "Puerto Esmeralda",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452590248,
+  "lat": -33.4375248,
+  "lon": -70.6486221,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Casa Chin",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452590249,
+  "lat": -33.4375653,
+  "lon": -70.6486201,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Cherly Dog",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452590260,
+  "lat": -33.4391800,
+  "lon": -70.6483370,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Aí Tea",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4452590280,
+  "lat": -33.4407754,
+  "lon": -70.6481338,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "188",
+    "addr:street": "San Antonio",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "brand:wikipedia": "en:Subway (restaurant)",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4453553302,
+  "lat": -33.4378349,
+  "lon": -70.6572467,
+  "tags": {
+    "addr:street": "Catedral",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4453553303,
+  "lat": -33.4379164,
+  "lon": -70.6578224,
+  "tags": {
+    "addr:street": "Catedral",
+    "amenity": "restaurant",
+    "name": "Alcusa",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453553304,
+  "lat": -33.4379501,
+  "lon": -70.6580278,
+  "tags": {
+    "addr:street": "Catedral",
+    "amenity": "fast_food",
+    "name": "Sandwicheria",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453691297,
+  "lat": -33.4424281,
+  "lon": -70.6576467,
+  "tags": {
+    "addr:street": "San Martín",
+    "amenity": "restaurant",
+    "name": "Italissimo",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453704491,
+  "lat": -33.4433185,
+  "lon": -70.6547868,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 4453731883,
+  "lat": -33.4375493,
+  "lon": -70.6541689,
+  "tags": {
+    "addr:street": "Morandé",
+    "amenity": "restaurant",
+    "name": "Los Tesoros del Inca",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453731909,
+  "lat": -33.4358509,
+  "lon": -70.6556242,
+  "tags": {
+    "addr:country": "CL",
+    "addr:street": "Rosas",
+    "amenity": "fast_food",
+    "name": "DonDe Guido",
+    "note": "Correcciones masivas a ortografía en nombres de importaciones hechas por equipo de gendarmería",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453745543,
+  "lat": -33.4426895,
+  "lon": -70.6578323,
+  "tags": {
+    "addr:street": "Moneda",
+    "amenity": "restaurant",
+    "name": "La Blanquita",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453787219,
+  "lat": -33.4382751,
+  "lon": -70.6494805,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Tokyoto",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453787235,
+  "lat": -33.4379071,
+  "lon": -70.6465414,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "655",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "cuisine": "sushi;japanese;korean",
+    "description": "Comida Fusion Japonesa Coreana",
+    "name": "EveryDay Sushi",
+    "opening_hours": "Mo-Su 12:00-00:00",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "website:menu": "https://menu.fu.do/everydaysushi1/qr-menu"
+  }
+},
+{
+  "type": "node",
+  "id": 4453807083,
+  "lat": -33.4376775,
+  "lon": -70.6440027,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Don Elías",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453807291,
+  "lat": -33.4368996,
+  "lon": -70.6459509,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Central Pizza",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453807301,
+  "lat": -33.4369237,
+  "lon": -70.6462433,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Too Much",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453818838,
+  "lat": -33.4370415,
+  "lon": -70.6475472,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Giuliano",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453818852,
+  "lat": -33.4371756,
+  "lon": -70.6490164,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Chi Chi",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453818854,
+  "lat": -33.4371885,
+  "lon": -70.6490991,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Columbi Net",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453818869,
+  "lat": -33.4372847,
+  "lon": -70.6496780,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Las Jotas",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453833131,
+  "lat": -33.4378976,
+  "lon": -70.6553395,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Catedral",
+    "amenity": "restaurant",
+    "disused:brand": "OK Market",
+    "disused:brand:wikidata": "Q6047736",
+    "disused:name": "OK Market",
+    "name": "YGF Malatang",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453849666,
+  "lat": -33.4426186,
+  "lon": -70.6463974,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Paradiso",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4453860041,
+  "lat": -33.4410346,
+  "lon": -70.6580169,
+  "tags": {
+    "addr:street": "San Martín",
+    "amenity": "restaurant",
+    "name": "Yong Hua",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453860043,
+  "lat": -33.4412653,
+  "lon": -70.6580712,
+  "tags": {
+    "addr:street": "San Martín",
+    "amenity": "restaurant",
+    "name": "Al Merken 2.0",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453860044,
+  "lat": -33.4413394,
+  "lon": -70.6581354,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Aji Seco",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453878939,
+  "lat": -33.4451572,
+  "lon": -70.6584304,
+  "tags": {
+    "addr:street": "Tucapel Jiménez",
+    "brand": "Farmacias Ahumada",
+    "name": "Supermercado Los Zuluagas",
+    "shop": "supermarket",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453903050,
+  "lat": -33.4414662,
+  "lon": -70.6573767,
+  "tags": {
+    "addr:street": "Agustinas",
+    "amenity": "restaurant",
+    "name": "Las Deubaldo",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453921802,
+  "lat": -33.4365841,
+  "lon": -70.6557741,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "restaurant",
+    "name": "Pantaleon",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453921804,
+  "lat": -33.4363986,
+  "lon": -70.6557969,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "cafe",
+    "fixme": "name",
+    "name": "Cafeteria",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453997520,
+  "lat": -33.4366154,
+  "lon": -70.6454738,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Cafetería 60 Grados",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453997537,
+  "lat": -33.4368625,
+  "lon": -70.6480124,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Lui Kung",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4453997542,
+  "lat": -33.4368898,
+  "lon": -70.6482676,
+  "tags": {
+    "addr:street": "Monjitas",
+    "amenity": "restaurant",
+    "name": "Los Tesoros del Inca",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4454070579,
+  "lat": -33.4362817,
+  "lon": -70.6572484,
+  "tags": {
+    "addr:street": "Amunátegui",
+    "amenity": "restaurant",
+    "cuisine": "sushi",
+    "name": "Sushi",
+    "name:en": "Sushi Baku",
+    "name:es": "Sushi Baku",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "website": "https://www.baku.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4454081817,
+  "lat": -33.4322161,
+  "lon": -70.6591165,
+  "tags": {
+    "addr:street": "San Martín",
+    "amenity": "restaurant",
+    "name": "Saki",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455249389,
+  "lat": -33.4415843,
+  "lon": -70.6491265,
+  "tags": {
+    "addr:country": "CL",
+    "addr:street": "Estado",
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "en:KFC",
+    "cuisine": "chicken",
+    "fixme": "Correcciones masivas de nombres con mayúsculas",
+    "name": "KFC",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4455249390,
+  "lat": -33.4416322,
+  "lon": -70.6491196,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4455249391,
+  "lat": -33.4416758,
+  "lon": -70.6491126,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Dominó",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455266019,
+  "lat": -33.4426154,
+  "lon": -70.6489995,
+  "tags": {
+    "addr:street": "Estado",
+    "amenity": "fast_food",
+    "name": "Los Pollitos Dicen",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455266020,
+  "lat": -33.4426735,
+  "lon": -70.6489977,
+  "tags": {
+    "addr:street": "Estado",
+    "amenity": "restaurant",
+    "name": "D'leite",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455364884,
+  "lat": -33.4409469,
+  "lon": -70.6513202,
+  "tags": {
+    "addr:street": "Agustinas",
+    "amenity": "restaurant",
+    "name": "Domino",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455378513,
+  "lat": -33.4414466,
+  "lon": -70.6493627,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Cafe Haiti",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455393093,
+  "lat": -33.4426166,
+  "lon": -70.6494425,
+  "tags": {
+    "addr:street": "Estado",
+    "amenity": "restaurant",
+    "name": "Mama Rockers",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455393094,
+  "lat": -33.4401607,
+  "lon": -70.6486207,
+  "tags": {
+    "addr:street": "Estado",
+    "amenity": "fast_food",
+    "brand": "Açaí Concept",
+    "brand:wikidata": "Q110138105",
+    "cuisine": "açaí",
+    "name": "Açaí Concept",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4455393095,
+  "lat": -33.4427508,
+  "lon": -70.6494056,
+  "tags": {
+    "addr:street": "Estado",
+    "alt_name": "Dunkin' Donuts",
+    "amenity": "fast_food",
+    "brand": "Dunkin'",
+    "brand:wikidata": "Q847743",
+    "cuisine": "donut;coffee_shop",
+    "name": "Dunkin'",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4455393096,
+  "lat": -33.4428125,
+  "lon": -70.6494082,
+  "tags": {
+    "addr:street": "Estado",
+    "amenity": "fast_food",
+    "brand": "Telepizza",
+    "brand:wikidata": "Q2699863",
+    "cuisine": "pizza",
+    "name": "Telepizza",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4455403637,
+  "lat": -33.4443468,
+  "lon": -70.6548172,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "brand:wikipedia": "en:Burger King",
+    "cuisine": "burger",
+    "name": "Burger King",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4455403648,
+  "lat": -33.4438856,
+  "lon": -70.6557030,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Amunátegui",
+    "amenity": "restaurant",
+    "name": "El 45",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455408352,
+  "lat": -33.4399201,
+  "lon": -70.6565508,
+  "tags": {
+    "addr:street": "Amunátegui",
+    "amenity": "cafe",
+    "name": "Cafe Gazu",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455408354,
+  "lat": -33.4397905,
+  "lon": -70.6565531,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Amunátegui",
+    "amenity": "cafe",
+    "name": "Café Atenas",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4455408358,
+  "lat": -33.4392260,
+  "lon": -70.6566496,
+  "tags": {
+    "addr:street": "Amunátegui",
+    "amenity": "restaurant",
+    "name": "La Piccola Italia",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4456568194,
+  "lat": -33.4427565,
+  "lon": -70.6425509,
+  "tags": {
+    "addr:housenumber": "462",
+    "addr:street": "Diagonal Paraguay",
+    "amenity": "restaurant",
+    "name": "Fong Kung Resto Bar",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4457182832,
+  "lat": -33.4394041,
+  "lon": -70.6469939,
+  "tags": {
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "fast_food",
+    "brand": "Pizza Inn",
+    "brand:wikidata": "Q4118850",
+    "cuisine": "pizza",
+    "name": "Pizza Inn",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4457187790,
+  "lat": -33.4390702,
+  "lon": -70.6471617,
+  "tags": {
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "restaurant",
+    "brand": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "brand:wikipedia": "en:Pizza Hut",
+    "cuisine": "pizza",
+    "name": "Pizza Hut",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4466585932,
+  "lat": -33.4457228,
+  "lon": -70.6485684,
+  "tags": {
+    "addr:street": "Alonso de Ovalle",
+    "amenity": "restaurant",
+    "name": "Restaurant D'Jango",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4466585935,
+  "lat": -33.4454785,
+  "lon": -70.6474238,
+  "tags": {
+    "addr:street": "Alonso de Ovalle",
+    "amenity": "cafe",
+    "name": "Fuente de Soda La Curicana",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4468553193,
+  "lat": -33.4393898,
+  "lon": -70.6553683,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 4468578290,
+  "lat": -33.4392805,
+  "lon": -70.6556802,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 4468612193,
+  "lat": -33.4393818,
+  "lon": -70.6554572,
+  "tags": {
+    "addr:housenumber": "350",
+    "addr:street": "Doctor Alejandro Cruz Coke",
+    "amenity": "restaurant",
+    "name": "Cruz coke",
+    "name:es": "Cruz coke"
+  }
+},
+{
+  "type": "node",
+  "id": 4473818114,
+  "lat": -33.4464778,
+  "lon": -70.6570359,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Bookafé",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4474232713,
+  "lat": -33.4458829,
+  "lon": -70.6486549,
+  "tags": {
+    "addr:street": "Alonso de Ovalle",
+    "amenity": "restaurant",
+    "name": "Abo Sultan",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 4484424502,
+  "lat": -33.4379832,
+  "lon": -70.6450183,
+  "tags": {
+    "addr:housenumber": "565",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "cuisine": "indian",
+    "name": "New Horizon",
+    "name:de": "New Horizon",
+    "name:en": "New Horizon",
+    "name:es": "New Horizon",
+    "opening_hours": "Mo-Fr 12:45-16:00, 18:30-22:00; Sa 12:45-16:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4494180594,
+  "lat": -33.4377688,
+  "lon": -70.6485568,
+  "tags": {
+    "addr:housenumber": "434",
+    "addr:street": "San Antonio",
+    "amenity": "restaurant",
+    "email": "metincarestaurant@gmail.com",
+    "name": "Me Tinca",
+    "name:en": "Me Tinca",
+    "name:es": "Me Tinca",
+    "ref": "Local 8",
+    "website": "https://www.facebook.com/metinca"
+  }
+},
+{
+  "type": "node",
+  "id": 4524162289,
+  "lat": -33.4334038,
+  "lon": -70.6514657,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "fish;regional;local",
+    "name": "Galeon",
+    "name:pt": "Galeon"
+  }
+},
+{
+  "type": "node",
+  "id": 4530314390,
+  "lat": -33.4473791,
+  "lon": -70.6513276,
+  "tags": {
+    "addr:street": "Tarapacá",
+    "name": "Nature Market",
+    "name:en": "Nature Market",
+    "name:es": "Nature Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4532057991,
+  "lat": -33.4394246,
+  "lon": -70.6421979,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "coffee_shop;local;pasta;fish",
+    "internet_access": "wlan",
+    "name": "La casa nostra",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 4547232594,
+  "lat": -33.4381601,
+  "lon": -70.6421460,
+  "tags": {
+    "addr:housenumber": "361",
+    "addr:street": "Rosal",
+    "amenity": "cafe",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "internet_access": "wlan",
+    "name": "Wonderland Café",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "phone": "+56 9 4340 9729",
+    "website": "https://www.wonderlandcafe.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4554012709,
+  "lat": -33.4284132,
+  "lon": -70.6483339,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name:en": "Cafe Altura"
+  }
+},
+{
+  "type": "node",
+  "id": 4554064289,
+  "lat": -33.4375365,
+  "lon": -70.6419913,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Epílogo"
+  }
+},
+{
+  "type": "node",
+  "id": 4563808289,
+  "lat": -33.4367026,
+  "lon": -70.6439186,
+  "tags": {
+    "addr:housenumber": "420",
+    "addr:street": "Monjitas",
+    "amenity": "restaurant",
+    "name": "Felixciano"
+  }
+},
+{
+  "type": "node",
+  "id": 4573530592,
+  "lat": -33.4375380,
+  "lon": -70.6431696,
+  "tags": {
+    "addr:street": "José Miguel de la Barra",
+    "amenity": "restaurant",
+    "internet_access": "wlan",
+    "name": "Marilyn Sánguches",
+    "name:es": "Marilyn Sánguches"
+  }
+},
+{
+  "type": "node",
+  "id": 4573751515,
+  "lat": -33.4446061,
+  "lon": -70.6519194,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Baobab"
+  }
+},
+{
+  "type": "node",
+  "id": 4581948418,
+  "lat": -33.4371809,
+  "lon": -70.6431987,
+  "tags": {
+    "addr:housenumber": "455",
+    "addr:street": "José MIguel de La Barra",
+    "amenity": "cafe",
+    "name": "Café de la Barra"
+  }
+},
+{
+  "type": "node",
+  "id": 4587186950,
+  "lat": -33.4381297,
+  "lon": -70.6487444,
+  "tags": {
+    "addr:housenumber": "821",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "only",
+    "name": "Soju vegan restaurante",
+    "opening_hours": "Mo-Fr 09:00-22:00",
+    "website": "https://www.happycow.net/reviews/soju-vegan-and-vegetarian-restaurant-santiago-47131"
+  }
+},
+{
+  "type": "node",
+  "id": 4589492789,
+  "lat": -33.4382787,
+  "lon": -70.6457209,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "sushi",
+    "internet_access": "wlan",
+    "name": "Yokono",
+    "website": "http://Yokono.cl"
+  }
+},
+{
+  "type": "node",
+  "id": 4589608891,
+  "lat": -33.4371166,
+  "lon": -70.6413218,
+  "tags": {
+    "addr:housenumber": "307",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "Bloom",
+    "name:en": "Bloom Specialty coffee",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "phone": "+56965940393",
+    "website": "http://www.bloomcafe.cl"
+  }
+},
+{
+  "type": "node",
+  "id": 4619382990,
+  "lat": -33.4433447,
+  "lon": -70.6549890,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1331",
+    "addr:street": "Valentín Letelier",
+    "amenity": "cafe",
+    "name": "Maldito Buen Café"
+  }
+},
+{
+  "type": "node",
+  "id": 4645854489,
+  "lat": -33.4299162,
+  "lon": -70.6452470,
+  "tags": {
+    "addr:housenumber": "462",
+    "addr:street": "Santa Filomena",
+    "amenity": "restaurant",
+    "cuisine": "arab;kebab",
+    "name": "Abu el Reem",
+    "opening_hours": "Mo-Sa 09:30-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4660365581,
+  "lat": -33.4425672,
+  "lon": -70.6404148,
+  "tags": {
+    "amenity": "fast_food"
+  }
+},
+{
+  "type": "node",
+  "id": 4734585324,
+  "lat": -33.4376739,
+  "lon": -70.6439529,
+  "tags": {
+    "addr:housenumber": "483",
+    "addr:street": "Merced",
+    "amenity": "fast_food",
+    "cuisine": "thai",
+    "name": "Thai Express"
+  }
+},
+{
+  "type": "node",
+  "id": 4741451834,
+  "lat": -33.4373706,
+  "lon": -70.6445128,
+  "tags": {
+    "addr:housenumber": "440",
+    "addr:street": "Mosqueto",
+    "amenity": "cafe",
+    "name": "Café Mosqueto"
+  }
+},
+{
+  "type": "node",
+  "id": 4755241725,
+  "lat": -33.4377951,
+  "lon": -70.6451149,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "565",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "cuisine": "indian",
+    "name": "New Horizon",
+    "phone": "+56226321622"
+  }
+},
+{
+  "type": "node",
+  "id": 4763435929,
+  "lat": -33.4474511,
+  "lon": -70.6532440,
+  "tags": {
+    "addr:housenumber": "145",
+    "addr:street": "Avenida Presidente Bulnes",
+    "amenity": "cafe",
+    "name": "BFresh"
+  }
+},
+{
+  "type": "node",
+  "id": 4785119524,
+  "lat": -33.4323211,
+  "lon": -70.6421694,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "111",
+    "addr:street": "Loreto",
+    "amenity": "fast_food",
+    "name": "The King of Sandwich",
+    "name:es": "The King of Sandwich"
+  }
+},
+{
+  "type": "node",
+  "id": 4785148324,
+  "lat": -33.4308888,
+  "lon": -70.6421750,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "260",
+    "addr:street": "Loreto",
+    "amenity": "cafe",
+    "name": "Café La Ciudadana"
+  }
+},
+{
+  "type": "node",
+  "id": 4787126738,
+  "lat": -33.4376711,
+  "lon": -70.6438848,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name:en": "Thai Express"
+  }
+},
+{
+  "type": "node",
+  "id": 4808517623,
+  "lat": -33.4421558,
+  "lon": -70.6528209,
+  "tags": {
+    "addr:housenumber": "1158",
+    "addr:street": "Moneda",
+    "amenity": "cafe",
+    "name": "Punto C",
+    "name:es": "Punto C"
+  }
+},
+{
+  "type": "node",
+  "id": 4827477621,
+  "lat": -33.4317042,
+  "lon": -70.6427269,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Pollo Historia",
+    "name:en": "Pollo Historia",
+    "name:es": "Pollo Historia"
+  }
+},
+{
+  "type": "node",
+  "id": 4828851122,
+  "lat": -33.4408746,
+  "lon": -70.6504603,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Duri Sushi",
+    "name:en": "Duri Sushi",
+    "name:es": "Duri Sushi"
+  }
+},
+{
+  "type": "node",
+  "id": 4828895822,
+  "lat": -33.4317137,
+  "lon": -70.6442518,
+  "tags": {
+    "name": "AriMarket",
+    "old_name": "Assi Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4865422923,
+  "lat": -33.4424523,
+  "lon": -70.6554107,
+  "tags": {
+    "addr:country": "CL",
+    "addr:housenumber": "102",
+    "addr:street": "Profesora Amanda Labarca",
+    "amenity": "restaurant",
+    "internet_access": "wlan",
+    "name": "blue jar",
+    "note": "Correcciones masivas a ortografía en nombres de importaciones hechas por equipo de gendarmería"
+  }
+},
+{
+  "type": "node",
+  "id": 4900646821,
+  "lat": -33.4408356,
+  "lon": -70.6534602,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café del 10",
+    "name:es": "Café del 10"
+  }
+},
+{
+  "type": "node",
+  "id": 4929198121,
+  "lat": -33.4389709,
+  "lon": -70.6541341,
+  "tags": {
+    "alt_name": "Dunkin' Donuts",
+    "amenity": "fast_food",
+    "brand": "Dunkin'",
+    "brand:wikidata": "Q847743",
+    "cuisine": "donut;coffee_shop",
+    "name": "Dunkin'",
+    "name:en": "Good Café (Specialty Coffee)",
+    "opening_hours": "Mo-Su 10:00-20:00",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4981497876,
+  "lat": -33.4291662,
+  "lon": -70.6449350,
+  "tags": {
+    "addr:city": "Recoleta",
+    "addr:country": "CL",
+    "addr:housenumber": "440 - 446 Local 35",
+    "addr:street": "Eusebio Lillo",
+    "name": "Lotte Mart",
+    "name:ko": "롯데마트",
+    "operator": "Seung Hwan Kim",
+    "phone": "+56227350888",
+    "shop": "supermarket",
+    "website": "https://www.lottemart.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4981497882,
+  "lat": -33.4309987,
+  "lon": -70.6435211,
+  "tags": {
+    "addr:city": "Recoleta",
+    "addr:country": "CL",
+    "addr:housenumber": "248",
+    "addr:street": "República de Corea",
+    "amenity": "restaurant",
+    "cuisine": "korean",
+    "name": "Hansoban"
+  }
+},
+{
+  "type": "node",
+  "id": 4981497884,
+  "lat": -33.4315610,
+  "lon": -70.6439126,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Había Una Vez"
+  }
+},
+{
+  "type": "node",
+  "id": 4981497885,
+  "lat": -33.4315303,
+  "lon": -70.6443765,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Peter Pan"
+  }
+},
+{
+  "type": "node",
+  "id": 4981497887,
+  "lat": -33.4317217,
+  "lon": -70.6441558,
+  "tags": {
+    "addr:city": "Recoleta",
+    "addr:country": "CL",
+    "addr:housenumber": "310",
+    "addr:street": "Antonia López de Bello",
+    "name": "China House Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4993394763,
+  "lat": -33.4376893,
+  "lon": -70.6496559,
+  "tags": {
+    "name": "Portal Bulnes",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 4993403599,
+  "lat": -33.4391261,
+  "lon": -70.6516098,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "340",
+    "addr:street": "Ahumada",
+    "name": "Galería Agustín Edwards",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 4993414271,
+  "lat": -33.4349364,
+  "lon": -70.6491302,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "276",
+    "addr:street": "San Antonio",
+    "name": "Galería San Antonio",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 4993415703,
+  "lat": -33.4391476,
+  "lon": -70.6501793,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "344",
+    "addr:street": "Estado",
+    "name": "Gallería Pasaje Matte",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 5010365230,
+  "lat": -33.4360786,
+  "lon": -70.6528734,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Nazca Perou",
+    "name:es": "Nazca Perou"
+  }
+},
+{
+  "type": "node",
+  "id": 5021009121,
+  "lat": -33.4336143,
+  "lon": -70.6427005,
+  "tags": {
+    "amenity": "restaurant",
+    "name:pt": "Rest Peruano"
+  }
+},
+{
+  "type": "node",
+  "id": 5024950921,
+  "lat": -33.4418129,
+  "lon": -70.6549054,
+  "tags": {
+    "addr:street": "Teatinos",
+    "amenity": "restaurant",
+    "name": "Casino Ministerio de Hacienda",
+    "name:es": "Casino Ministerio de Hacienda"
+  }
+},
+{
+  "type": "node",
+  "id": 5054786229,
+  "lat": -33.4432381,
+  "lon": -70.6509807,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Bar Union",
+    "name:en": "Bar Union",
+    "name:es": "Bar Union"
+  }
+},
+{
+  "type": "node",
+  "id": 5071825343,
+  "lat": -33.4399404,
+  "lon": -70.6638880,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Shell",
+    "brand:wikidata": "Q110716465",
+    "compressed_air": "yes",
+    "name": "Shell"
+  }
+},
+{
+  "type": "node",
+  "id": 5111094223,
+  "lat": -33.4382463,
+  "lon": -70.6481367,
+  "tags": {
+    "addr:housenumber": "788",
+    "addr:street": "Merced",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "brand:wikipedia": "en:Subway (restaurant)",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5113231824,
+  "lat": -33.4378597,
+  "lon": -70.6457619,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5117721221,
+  "lat": -33.4417559,
+  "lon": -70.6507875,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Caribe"
+  }
+},
+{
+  "type": "node",
+  "id": 5122932722,
+  "lat": -33.4374746,
+  "lon": -70.6435862,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "426",
+    "addr:street": "José Miguel de la Barra",
+    "amenity": "cafe",
+    "name": "Tomodachi",
+    "phone": "+56226332226"
+  }
+},
+{
+  "type": "node",
+  "id": 5124478624,
+  "lat": -33.4425313,
+  "lon": -70.6467310,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "brand:wikipedia": "en:Subway (restaurant)",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "opening_hours": "Mo-Fr 08:30-21:30; Sa 10:00-16:00",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5242047436,
+  "lat": -33.4333221,
+  "lon": -70.6577276,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1420",
+    "addr:street": "General Mackenna",
+    "addr:unit": "3",
+    "amenity": "cafe",
+    "cuisine": "breakfast",
+    "name": "El Guelu"
+  }
+},
+{
+  "type": "node",
+  "id": 5248804069,
+  "lat": -33.4391345,
+  "lon": -70.6494150,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Haiti"
+  }
+},
+{
+  "type": "node",
+  "id": 5251206272,
+  "lat": -33.4399358,
+  "lon": -70.6486929,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Carl's Jr.",
+    "brand:wikidata": "Q1043486",
+    "brand:wikipedia": "en:Carl's Jr.",
+    "cuisine": "burger",
+    "level": "4",
+    "name": "Carl's Jr.",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5258106622,
+  "lat": -33.4423963,
+  "lon": -70.6547545,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Bicentenario"
+  }
+},
+{
+  "type": "node",
+  "id": 5258893921,
+  "lat": -33.4329798,
+  "lon": -70.6425804,
+  "tags": {
+    "addr:housenumber": "40",
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "Sarita Colonia",
+    "opening_hours": "Mo-We 20:00-00:00; Th 13:00-15:00,20:00-00:00; Fr-Sa 13:00-15:00,20:00-01:00; Su 13:00-16:00",
+    "phone": "+56 2 2881 3937",
+    "website": "https://saritacoloniarestoran.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 5260308521,
+  "lat": -33.4329881,
+  "lon": -70.6425686,
+  "tags": {
+    "addr:street": "Loreto",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "Sarita Colonia"
+  }
+},
+{
+  "type": "node",
+  "id": 5381484921,
+  "lat": -33.4460160,
+  "lon": -70.6512279,
+  "tags": {
+    "addr:street": "San Diego",
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name": "The Coffee Spot"
+  }
+},
+{
+  "type": "node",
+  "id": 5390604015,
+  "lat": -33.4368442,
+  "lon": -70.6475763,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Estación Monjitas"
+  }
+},
+{
+  "type": "node",
+  "id": 5399647233,
+  "lat": -33.4432829,
+  "lon": -70.6533283,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 5399827421,
+  "lat": -33.4433802,
+  "lon": -70.6541771,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 5448817521,
+  "lat": -33.4366839,
+  "lon": -70.6460687,
+  "tags": {
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name": "Inés ArtCafé"
+  }
+},
+{
+  "type": "node",
+  "id": 5519557587,
+  "lat": -33.4342956,
+  "lon": -70.6550385,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Los Famosos Sherman's"
+  }
+},
+{
+  "type": "node",
+  "id": 5656357822,
+  "lat": -33.4379635,
+  "lon": -70.6444027,
+  "tags": {
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "name": "Lider Express",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5703393907,
+  "lat": -33.4453338,
+  "lon": -70.6494329,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "75",
+    "addr:street": "Serrano",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "internet_access:fee": "no",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5729311057,
+  "lat": -33.4439536,
+  "lon": -70.6496853,
+  "tags": {
+    "addr:housenumber": "902",
+    "addr:street": "ohiggins",
+    "amenity": "fast_food",
+    "description": "Fuente de soda",
+    "name": "Red bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5729311063,
+  "lat": -33.4451163,
+  "lon": -70.6493215,
+  "tags": {
+    "addr:housenumber": "58",
+    "addr:street": "Serrano",
+    "amenity": "restaurant",
+    "name": "Too Much"
+  }
+},
+{
+  "type": "node",
+  "id": 5729311232,
+  "lat": -33.4443866,
+  "lon": -70.6493309,
+  "tags": {
+    "addr:housenumber": "30",
+    "addr:street": "Serrano",
+    "amenity": "fast_food",
+    "brand": "Papa John's",
+    "brand:wikidata": "Q2759586",
+    "brand:wikipedia": "en:Papa John's Pizza",
+    "cuisine": "pizza",
+    "name": "Papa John's",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5741226892,
+  "lat": -33.4331546,
+  "lon": -70.6580970,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "internet_access:fee": "no",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5771406459,
+  "lat": -33.4294089,
+  "lon": -70.6589201,
+  "tags": {
+    "addr:housenumber": "1500",
+    "addr:street": "General Prieto",
+    "amenity": "fuel",
+    "brand": "Copec",
+    "brand:wikidata": "Q1130956",
+    "name": "Copec"
+  }
+},
+{
+  "type": "node",
+  "id": 5790640354,
+  "lat": -33.4268332,
+  "lon": -70.6516181,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Set7E"
+  }
+},
+{
+  "type": "node",
+  "id": 5794107972,
+  "lat": -33.4437739,
+  "lon": -70.6503230,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "level": "-1",
+    "location": "underground",
+    "name": "Galería Comercial Metro",
+    "opening_hours": "Mo-Fr 09:00-20:00; Sa 10:00-13:00; Su,PH off",
+    "operator": "Metro de Santiago",
+    "shop": "mall",
+    "source": "https://www.metro.cl/el-viaje/estaciones/?estacion=CH"
+  }
+},
+{
+  "type": "node",
+  "id": 5813422717,
+  "lat": -33.4402730,
+  "lon": -70.6461615,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Emporio Tout París"
+  }
+},
+{
+  "type": "node",
+  "id": 5833064386,
+  "lat": -33.4462812,
+  "lon": -70.6570710,
+  "tags": {
+    "addr:housenumber": "30",
+    "addr:postcode": "8330180",
+    "addr:street": "San Ignacio",
+    "amenity": "cafe",
+    "cuisine": "burger;american;sandwich;coffee_shop",
+    "email": "Restgastronomia@gmail.com",
+    "internet_access": "wlan",
+    "name": "Espacio Rest",
+    "opening_hours": "Mo-Fr 12:30-23:30",
+    "phone": "(2)26972839"
+  }
+},
+{
+  "type": "node",
+  "id": 5844786385,
+  "lat": -33.4367235,
+  "lon": -70.6442668,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Cafetería Mo"
+  }
+},
+{
+  "type": "node",
+  "id": 5846609485,
+  "lat": -33.4326606,
+  "lon": -70.6428101,
+  "tags": {
+    "addr:housenumber": "248",
+    "addr:street": "Dardignac",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "Atahualpa Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 5878368409,
+  "lat": -33.4416700,
+  "lon": -70.6580400,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5894520885,
+  "lat": -33.4341110,
+  "lon": -70.6488687,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "sushi;peruvian"
+  }
+},
+{
+  "type": "node",
+  "id": 6008695735,
+  "lat": -33.4425040,
+  "lon": -70.6529304,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Plaza de Bolsillo Morandé"
+  }
+},
+{
+  "type": "node",
+  "id": 6068305687,
+  "lat": -33.4371608,
+  "lon": -70.6436718,
+  "tags": {
+    "addr:housenumber": "454",
+    "addr:street": "José Miguel de la Barra",
+    "amenity": "cafe",
+    "name": "Cañamo Coffee",
+    "opening_hours": "Mo-Su 09:00-23:45",
+    "phone": "+56226390442"
+  }
+},
+{
+  "type": "node",
+  "id": 6069512031,
+  "lat": -33.4340992,
+  "lon": -70.6507441,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Pequenes Nilo"
+  }
+},
+{
+  "type": "node",
+  "id": 6073336521,
+  "lat": -33.4340284,
+  "lon": -70.6488768,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "El Encuentro Peruano"
+  }
+},
+{
+  "type": "node",
+  "id": 6114172753,
+  "lat": -33.4445605,
+  "lon": -70.6498698,
+  "tags": {
+    "addr:housenumber": "29",
+    "addr:street": "Omer Huet",
+    "amenity": "fast_food",
+    "name": "Derviches"
+  }
+},
+{
+  "type": "node",
+  "id": 6114181544,
+  "lat": -33.4440619,
+  "lon": -70.6498431,
+  "tags": {
+    "addr:housenumber": "940",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "fast_food",
+    "name": "Indianápolis"
+  }
+},
+{
+  "type": "node",
+  "id": 6114181546,
+  "lat": -33.4443938,
+  "lon": -70.6499370,
+  "tags": {
+    "addr:housenumber": "15",
+    "addr:street": "Omer Huet",
+    "amenity": "cafe",
+    "name": "Inca de Oro"
+  }
+},
+{
+  "type": "node",
+  "id": 6114182470,
+  "lat": -33.4445229,
+  "lon": -70.6498926,
+  "tags": {
+    "addr:housenumber": "25",
+    "addr:street": "Omer Huet",
+    "amenity": "cafe",
+    "name": "El diente"
+  }
+},
+{
+  "type": "node",
+  "id": 6114182471,
+  "lat": -33.4454993,
+  "lon": -70.6475208,
+  "tags": {
+    "addr:housenumber": "819",
+    "addr:street": "Alonso de Ovalle",
+    "amenity": "restaurant",
+    "description": "Comida china cantonesa",
+    "name": "Nuevos sabores express"
+  }
+},
+{
+  "type": "node",
+  "id": 6114184769,
+  "lat": -33.4468967,
+  "lon": -70.6469154,
+  "tags": {
+    "addr:housenumber": "206",
+    "addr:street": "San Francisco",
+    "amenity": "fast_food",
+    "name": "Ruta 507"
+  }
+},
+{
+  "type": "node",
+  "id": 6114184781,
+  "lat": -33.4449087,
+  "lon": -70.6483382,
+  "tags": {
+    "addr:street": "Londres",
+    "amenity": "restaurant",
+    "name": "L'incontro"
+  }
+},
+{
+  "type": "node",
+  "id": 6114184930,
+  "lat": -33.4445365,
+  "lon": -70.6498847,
+  "tags": {
+    "addr:housenumber": "27",
+    "addr:street": "Omer Huet",
+    "amenity": "cafe",
+    "name": "Bolsi"
+  }
+},
+{
+  "type": "node",
+  "id": 6120249486,
+  "lat": -33.4311463,
+  "lon": -70.6435461,
+  "tags": {
+    "name:ko": "대박마트",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6145478888,
+  "lat": -33.4338378,
+  "lon": -70.6495226,
+  "tags": {
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "brand:wikipedia": "es:Santa Isabel (supermercado)",
+    "name": "Santa Isabel",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6146216700,
+  "lat": -33.4373163,
+  "lon": -70.6414126,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Merced",
+    "amenity": "fast_food",
+    "name": "Holy Moly Burger"
+  }
+},
+{
+  "type": "node",
+  "id": 6152698885,
+  "lat": -33.4365986,
+  "lon": -70.6453554,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Tokyoto"
+  }
+},
+{
+  "type": "node",
+  "id": 6168796885,
+  "lat": -33.4470990,
+  "lon": -70.6485218,
+  "tags": {
+    "amenity": "fast_food",
+    "name:en": "Canaima"
+  }
+},
+{
+  "type": "node",
+  "id": 6231367141,
+  "lat": -33.4374154,
+  "lon": -70.6512777,
+  "tags": {
+    "name": "Plaza de Armas",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "platforms": "4",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2000-03-02",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q7203674",
+    "wikipedia": "es:Plaza de Armas (estación del Metro de Santiago)"
+  }
+},
+{
+  "type": "node",
+  "id": 6301990588,
+  "lat": -33.4382543,
+  "lon": -70.6513093,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "local;sandwich;regional",
+    "name": "Faisan D’or"
+  }
+},
+{
+  "type": "node",
+  "id": 6325453484,
+  "lat": -33.4408443,
+  "lon": -70.6431957,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "fee": "yes",
+    "female": "yes",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated"
+  }
+},
+{
+  "type": "node",
+  "id": 6356253185,
+  "lat": -33.4421808,
+  "lon": -70.6522482,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1124",
+    "addr:street": "Moneda",
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Il Duomo"
+  }
+},
+{
+  "type": "node",
+  "id": 6407795985,
+  "lat": -33.4444070,
+  "lon": -70.6502260,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Getsemani - Donde Meli"
+  }
+},
+{
+  "type": "node",
+  "id": 6452860104,
+  "lat": -33.4391897,
+  "lon": -70.6410684,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "105",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "cuisine": "regional;international;fusion;fish;drinks;cafetaria;ancestral;chilena",
+    "drink:beer": "yes",
+    "drink:coffee": "yes",
+    "drink:wine": "yes",
+    "internet_access": "yes",
+    "name": "Utopía Restobar",
+    "opening_hours": "Mo-Su 12:00-12:00",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6506316370,
+  "lat": -33.4328384,
+  "lon": -70.6530774,
+  "tags": {
+    "name": "Puente Cal y Canto",
+    "network": "Metro de Santiago",
+    "operator": "Metro S.A.",
+    "platforms": "4",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1987-09-15",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q5248987",
+    "wikipedia": "es:Puente Cal y Canto (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 6506316372,
+  "lat": -33.4438670,
+  "lon": -70.6506654,
+  "tags": {
+    "name": "Universidad de Chile",
+    "network": "Metro de Santiago",
+    "network:wikidata": "Q913314",
+    "operator": "Metro S.A.",
+    "operator:wikidata": "Q6011991",
+    "platforms": "4",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "U. de Chile",
+    "start_date": "1977-03-31",
+    "station": "subway",
+    "subway": "yes",
+    "website": "http://www.metrosantiago.cl",
+    "wheelchair": "yes",
+    "wikidata": "Q3569732",
+    "wikipedia": "es:Universidad de Chile (estación)"
+  }
+},
+{
+  "type": "node",
+  "id": 6522250903,
+  "lat": -33.4335369,
+  "lon": -70.6428224,
+  "tags": {
+    "addr:housenumber": "210",
+    "addr:street": "Bellavista",
+    "amenity": "restaurant",
+    "name": "Serrano Pizza",
+    "opening_hours": "Mo-Su 17:00-01:00",
+    "phone": "56232333745",
+    "website": "https://www.serranopizza.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6535374906,
+  "lat": -33.4374178,
+  "lon": -70.6418356,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "336",
+    "addr:street": "Merced",
+    "amenity": "cafe",
+    "cuisine": "japanese",
+    "name": "Sakumu",
+    "name:es": "Sakumu",
+    "opening_hours": "Mo off; Tu 14:00-20:00; We-Fr 08:30-20:00; Sa-Su 09:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6558336990,
+  "lat": -33.4467476,
+  "lon": -70.6533595,
+  "tags": {
+    "addr:housenumber": "117",
+    "addr:street": "Avenida Presidente Bulnes",
+    "amenity": "cafe",
+    "name": "Carvel One"
+  }
+},
+{
+  "type": "node",
+  "id": 6582562114,
+  "lat": -33.4396033,
+  "lon": -70.6524293,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "314",
+    "addr:street": "Bandera",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop;sandwich",
+    "internet_access": "wlan",
+    "name": "Cafetería Copacabana",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6605039785,
+  "lat": -33.4359834,
+  "lon": -70.6472520,
+  "tags": {
+    "addr:country": "CL",
+    "addr:housenumber": "579",
+    "addr:street": "Enrique Mac Iver",
+    "addr:unit": "B",
+    "amenity": "fast_food",
+    "cuisine": "burger",
+    "fixme": "Correcciones masivas de nombres con mayúsculas",
+    "name:es": "Burgermeister",
+    "opening_hours": "Mo-We 11:30-22:00; Th-Fr 11:30-23:00; Sa-Su 16:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6632029589,
+  "lat": -33.4355140,
+  "lon": -70.6530364,
+  "tags": {
+    "addr:housenumber": "684",
+    "addr:street": "Bandera",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "D'Leite"
+  }
+},
+{
+  "type": "node",
+  "id": 6734162787,
+  "lat": -33.4366689,
+  "lon": -70.6441560,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "470",
+    "addr:street": "Monjitas",
+    "amenity": "cafe",
+    "name": "Café Bizarre"
+  }
+},
+{
+  "type": "node",
+  "id": 6750191982,
+  "lat": -33.4463785,
+  "lon": -70.6429556,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Copec",
+    "brand:wikidata": "Q1130956",
+    "compressed_air": "yes",
+    "name": "Copec"
+  }
+},
+{
+  "type": "node",
+  "id": 6813464786,
+  "lat": -33.4389586,
+  "lon": -70.6410390,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "cuisine": "barbecue;steak_house;sandwich;grill",
+    "name": "La Barrita Sanguchera"
+  }
+},
+{
+  "type": "node",
+  "id": 6852635373,
+  "lat": -33.4417241,
+  "lon": -70.6508707,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Domino"
+  }
+},
+{
+  "type": "node",
+  "id": 6914132385,
+  "lat": -33.4375174,
+  "lon": -70.6422081,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Don Julio"
+  }
+},
+{
+  "type": "node",
+  "id": 6935414695,
+  "lat": -33.4315633,
+  "lon": -70.6370905,
+  "tags": {
+    "description": "Vegetables, Empanadas and more",
+    "name": "Minimercado",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6967000886,
+  "lat": -33.4395293,
+  "lon": -70.6519769,
+  "tags": {
+    "addr:housenumber": "1052",
+    "addr:street": "Huérfanos",
+    "amenity": "restaurant",
+    "name": "El Casero 3 Restaurante"
+  }
+},
+{
+  "type": "node",
+  "id": 7173677885,
+  "lat": -33.4429827,
+  "lon": -70.6397399,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Diagonal"
+  }
+},
+{
+  "type": "node",
+  "id": 7206185385,
+  "lat": -33.4408981,
+  "lon": -70.6481197,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "168",
+    "addr:street": "San Antonio",
+    "amenity": "fast_food",
+    "cuisine": "hot_dog;sandwich",
+    "name": "Póker"
+  }
+},
+{
+  "type": "node",
+  "id": 7206564386,
+  "lat": -33.4423098,
+  "lon": -70.6498880,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "54",
+    "addr:street": "Matías Cousiño",
+    "amenity": "restaurant",
+    "cuisine": "local",
+    "name": "Bar Nacional"
+  }
+},
+{
+  "type": "node",
+  "id": 7206765090,
+  "lat": -33.4367308,
+  "lon": -70.6447654,
+  "tags": {
+    "addr:housenumber": "530",
+    "addr:street": "Monjitas",
+    "amenity": "fast_food",
+    "cuisine": "burger;sandwich",
+    "name": "Local Paraíso"
+  }
+},
+{
+  "type": "node",
+  "id": 7206785585,
+  "lat": -33.4377022,
+  "lon": -70.6446472,
+  "tags": {
+    "addr:housenumber": "523",
+    "addr:street": "Merced",
+    "amenity": "fast_food",
+    "cuisine": "burger;sandwich",
+    "name": "Local Paraíso"
+  }
+},
+{
+  "type": "node",
+  "id": 7208403485,
+  "lat": -33.4311952,
+  "lon": -70.6499453,
+  "tags": {
+    "addr:housenumber": "Local 77",
+    "addr:street": "Vega Chica",
+    "amenity": "fast_food",
+    "cuisine": "sandwich",
+    "name": "La Picá del Licho",
+    "opening_hours": "Mo-Sa 06:30-12:00"
+  }
+},
+{
+  "type": "node",
+  "id": 7208518085,
+  "lat": -33.4302065,
+  "lon": -70.6497908,
+  "tags": {
+    "addr:street": "Vega Central",
+    "amenity": "fast_food",
+    "cuisine": "sandwich",
+    "name": "Donde el Nano"
+  }
+},
+{
+  "type": "node",
+  "id": 7215366286,
+  "lat": -33.4392111,
+  "lon": -70.6414691,
+  "tags": {
+    "addr:housenumber": "328",
+    "addr:street": "Padre Luis de Valdivia",
+    "amenity": "fast_food",
+    "cuisine": "burger;sandwich",
+    "name": "Sand",
+    "name:es": "Sandborja"
+  }
+},
+{
+  "type": "node",
+  "id": 7764583644,
+  "lat": -33.4397153,
+  "lon": -70.6562590,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1381",
+    "addr:street": "Rosa Rodríguez",
+    "amenity": "restaurant",
+    "cuisine": "chilean",
+    "name": "Otrosí",
+    "phone": "+5622696 2282"
+  }
+},
+{
+  "type": "node",
+  "id": 8812359253,
+  "lat": -33.4392766,
+  "lon": -70.6522219,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Dos y Dos Empanadas"
+  }
+},
+{
+  "type": "node",
+  "id": 9188092275,
+  "lat": -33.4243612,
+  "lon": -70.6535122,
+  "tags": {
+    "addr:city": "Independencia",
+    "addr:housename": "Mall Barrio independencia",
+    "addr:housenumber": "565",
+    "addr:street": "Avenida Independencia",
+    "brand": "Jumbo",
+    "brand:wikidata": "Q6310864",
+    "brand:wikipedia": "es:Jumbo (supermercado)",
+    "level": "-1",
+    "name": "Jumbo",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9243957427,
+  "lat": -33.4366684,
+  "lon": -70.6545194,
+  "tags": {
+    "name": "Minimarket sub",
+    "opening_hours": "09:00-21:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9554941249,
+  "lat": -33.4434678,
+  "lon": -70.6436786,
+  "tags": {
+    "addr:street": "Marcoleta",
+    "amenity": "cafe",
+    "name": "London Fresh"
+  }
+},
+{
+  "type": "node",
+  "id": 9554941250,
+  "lat": -33.4437278,
+  "lon": -70.6440467,
+  "tags": {
+    "addr:housenumber": "558",
+    "addr:street": "Marcoleta",
+    "amenity": "restaurant",
+    "name": "Kami Sushi"
+  }
+},
+{
+  "type": "node",
+  "id": 9587694423,
+  "lat": -33.4343759,
+  "lon": -70.6599265,
+  "tags": {
+    "addr:street": "San Pablo",
+    "amenity": "fuel",
+    "brand": "Copec",
+    "brand:wikidata": "Q1130956",
+    "name": "Copec",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "node",
+  "id": 9759267821,
+  "lat": -33.4370277,
+  "lon": -70.6410111,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Muchune"
+  }
+},
+{
+  "type": "node",
+  "id": 9759268817,
+  "lat": -33.4390871,
+  "lon": -70.6415382,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "breakfast;sandwich",
+    "indoor_seating": "yes",
+    "name": "Café Trieste",
+    "opening_hours": "Mo-Fr 09:00-21:00; Sa,Su 09:30-21:30",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9962266082,
+  "lat": -33.4286062,
+  "lon": -70.6465915,
+  "tags": {
+    "addr:housenumber": "395",
+    "addr:street": "Avenida Recoleta",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "opening_hours": "Mo-Sa 07:30-20:00",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10080796717,
+  "lat": -33.4385764,
+  "lon": -70.6412275,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "160",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "fast_food",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Papachecos",
+    "opening_hours": "Mo-Sa 13:00-21:00"
+  }
+},
+{
+  "type": "node",
+  "id": 10082867217,
+  "lat": -33.4384655,
+  "lon": -70.6501624,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "El Portal Ex-Bahamondes"
+  }
+},
+{
+  "type": "node",
+  "id": 10158426905,
+  "lat": -33.4268261,
+  "lon": -70.6403209,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Shell",
+    "brand:wikidata": "Q110716465",
+    "fuel:octane_93": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_97": "yes",
+    "name": "Shell",
+    "self_service": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10685547237,
+  "lat": -33.4420445,
+  "lon": -70.6467006,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "720",
+    "addr:street": "Moneda",
+    "name": "Galería Metropolitana",
+    "shop": "mall",
+    "source": "Reconocimiento cartográfico 2016 por KG.",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10695770196,
+  "lat": -33.4429761,
+  "lon": -70.6575294,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "asian;korean",
+    "name": "Dopbap"
+  }
+},
+{
+  "type": "node",
+  "id": 10733520515,
+  "lat": -33.4446379,
+  "lon": -70.6520722,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10774390305,
+  "lat": -33.4365438,
+  "lon": -70.6536471,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Donde Guido"
+  }
+},
+{
+  "type": "node",
+  "id": 10863888655,
+  "lat": -33.4417585,
+  "lon": -70.6423334,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "check_date": "2024-11-16",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10905259354,
+  "lat": -33.4341576,
+  "lon": -70.6568133,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "pizza",
+    "name": "Piazza Pizza",
+    "phone": "+56977524578"
+  }
+},
+{
+  "type": "node",
+  "id": 10915399283,
+  "lat": -33.4439100,
+  "lon": -70.6569814,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10916736198,
+  "lat": -33.4389346,
+  "lon": -70.6397622,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Café Público"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893310,
+  "lat": -33.4399331,
+  "lon": -70.6414589,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "korean",
+    "name": "Watanabe Street Food"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893311,
+  "lat": -33.4401781,
+  "lon": -70.6411853,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "bubble_tea",
+    "name": "Okinawa"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893312,
+  "lat": -33.4402889,
+  "lon": -70.6411558,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893313,
+  "lat": -33.4402162,
+  "lon": -70.6410740,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "donut",
+    "name": "Dulce Entorno"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893316,
+  "lat": -33.4390355,
+  "lon": -70.6415904,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Le Bistrot Viet"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893317,
+  "lat": -33.4387916,
+  "lon": -70.6415300,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "327",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "cafe",
+    "name": "Brussels"
+  }
+},
+{
+  "type": "node",
+  "id": 10916893320,
+  "lat": -33.4371106,
+  "lon": -70.6407428,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "The Singular Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 10993647671,
+  "lat": -33.4429096,
+  "lon": -70.6455934,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Taco Bell",
+    "brand:wikidata": "Q752941",
+    "cuisine": "tex-mex",
+    "name": "Taco Bell",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11034685805,
+  "lat": -33.4441938,
+  "lon": -70.6480580,
+  "tags": {
+    "addr:housenumber": "34",
+    "addr:postcode": "8331009",
+    "addr:street": "Londres",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Almacén Canela y Cilantro",
+    "phone": "+56956953013",
+    "website": "https://instagram.com/canelaycilantro.cl"
+  }
+},
+{
+  "type": "node",
+  "id": 11105003406,
+  "lat": -33.4381370,
+  "lon": -70.6496077,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "419",
+    "addr:street": "Portal Bulnes",
+    "amenity": "cafe",
+    "brand": "Caffè Pascucci",
+    "brand:wikidata": "Q5017191",
+    "cuisine": "coffee_shop",
+    "currency:XBT": "no",
+    "internet_access": "wlan",
+    "name": "Caffè Pascucci",
+    "opening_hours": "Mo-Fr 08:00-20:00; Sa,Su 09:30-19:00",
+    "payment:lightning": "no",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+56942771565",
+    "survey:date": "2024-01-19",
+    "takeaway": "yes",
+    "website": "https://pascucci.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 11156705919,
+  "lat": -33.4373542,
+  "lon": -70.6490001,
+  "tags": {
+    "addr:housenumber": "844",
+    "addr:street": "Monjitas",
+    "amenity": "restaurant",
+    "description": "Cocina chilena",
+    "name": "Carmelita",
+    "phone": "+56226335621"
+  }
+},
+{
+  "type": "node",
+  "id": 11242138538,
+  "lat": -33.4405245,
+  "lon": -70.6564084,
+  "tags": {
+    "addr:street": "Amunátegui",
+    "amenity": "cafe",
+    "name": "Perfil Coffee"
+  }
+},
+{
+  "type": "node",
+  "id": 11330913748,
+  "lat": -33.4387873,
+  "lon": -70.6516274,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Duetto"
+  }
+},
+{
+  "type": "node",
+  "id": 11453500504,
+  "lat": -33.4350596,
+  "lon": -70.6438138,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "toilets:disposal": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 11504803113,
+  "lat": -33.4382476,
+  "lon": -70.6412349,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "288",
+    "addr:postcode": "8320126",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "cafe",
+    "name": "3841 Coffee Roasters"
+  }
+},
+{
+  "type": "node",
+  "id": 11504805644,
+  "lat": -33.4363719,
+  "lon": -70.6457450,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "537",
+    "addr:postcode": "8320068",
+    "addr:street": "Miraflores",
+    "amenity": "cafe",
+    "cuisine": "filtrado",
+    "name": "R3 Coffee",
+    "opening_hours": "Mo-Fr 07:30-18:00; Sa-Su 09:00-13:30",
+    "outdoor_seating": "yes",
+    "website": "https://linkr.bio/R3coffee"
+  }
+},
+{
+  "type": "node",
+  "id": 11504819336,
+  "lat": -33.4384876,
+  "lon": -70.6424640,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "295",
+    "addr:postcode": "8320157",
+    "addr:street": "Victoria Subercaseaux",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop;filtrado",
+    "name": "La Huerfana - Victoria Subercaseaux",
+    "opening_hours": "Tu-Su 11:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11725946492,
+  "lat": -33.4366316,
+  "lon": -70.6428873,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Restaurant Hao Hwa"
+  }
+},
+{
+  "type": "node",
+  "id": 11819445728,
+  "lat": -33.4395753,
+  "lon": -70.6412973,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "53",
+    "addr:postcode": "8320165",
+    "addr:street": "José Victorino Lastarria",
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Quel Bravo Ragazzo",
+    "opening_hours": "Mo off; Tu-Su 11:30-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11863171365,
+  "lat": -33.4395090,
+  "lon": -70.6485755,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11887996226,
+  "lat": -33.4406436,
+  "lon": -70.6573492,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1460",
+    "addr:postcode": "17/24 Resto & Coffee",
+    "addr:street": "Huérfanos Interior",
+    "amenity": "restaurant",
+    "bar": "yes",
+    "cuisine": "pizza;coffee_shop;burger;sandwich;salad;dessert",
+    "name": "17/24 Resto & Coffee",
+    "opening_hours": "Mo-Fr 09:00-22:00",
+    "outdoor_seating": "yes",
+    "smoking": "outside",
+    "toilets": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11918168261,
+  "lat": -33.4366623,
+  "lon": -70.6440585,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "460",
+    "addr:street": "Monjitas",
+    "amenity": "restaurant",
+    "cuisine": "ramen",
+    "indoor_seating": "yes",
+    "name": "Ramen Kintaro",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11918168262,
+  "lat": -33.4377981,
+  "lon": -70.6451584,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "571",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "cuisine": "arepa;venezuelan",
+    "name": "Bellarepa"
+  }
+},
+{
+  "type": "node",
+  "id": 11918533535,
+  "lat": -33.4372152,
+  "lon": -70.6456196,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "461",
+    "addr:street": "Miraflores",
+    "amenity": "restaurant",
+    "name": "Parrilladas El Cordobés"
+  }
+},
+{
+  "type": "node",
+  "id": 12086314358,
+  "lat": -33.4350260,
+  "lon": -70.6458713,
+  "tags": {
+    "addr:city": "Santiago",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Magikoffee"
+  }
+},
+{
+  "type": "node",
+  "id": 12110469344,
+  "lat": -33.4452271,
+  "lon": -70.6502589,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Arturo Prat",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Drip Café",
+    "outdoor_seating": "no",
+    "website": "https://www.instagram.com/drip.cafe.scl/"
+  }
+},
+{
+  "type": "node",
+  "id": 12116044282,
+  "lat": -33.4373464,
+  "lon": -70.6497418,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Work Café"
+  }
+},
+{
+  "type": "node",
+  "id": 12143313448,
+  "lat": -33.4401720,
+  "lon": -70.6483960,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Marley Coffee"
+  }
+},
+{
+  "type": "node",
+  "id": 12270304308,
+  "lat": -33.4385547,
+  "lon": -70.6470787,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "366",
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "El Ají Seco Místico",
+    "note": "pisco sour demoledores",
+    "phone": "+56964937707",
+    "website": "https://www.elajiseco.cl/home"
+  }
+},
+{
+  "type": "node",
+  "id": 12280172242,
+  "lat": -33.4419848,
+  "lon": -70.6525357,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Bombay"
+  }
+},
+{
+  "type": "node",
+  "id": 12328540246,
+  "lat": -33.4380232,
+  "lon": -70.6414622,
+  "tags": {
+    "addr:housenumber": "330",
+    "addr:street": "Rosal",
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Pizzabella"
+  }
+},
+{
+  "type": "node",
+  "id": 12461951101,
+  "lat": -33.4383494,
+  "lon": -70.6487790,
+  "tags": {
+    "addr:housenumber": "833",
+    "addr:postcode": "8320138",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "cuisine": "vietnamese",
+    "name": "Xin Chào",
+    "opening_hours": "Th-Tu 10:00-20:30; We 00:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12507179801,
+  "lat": -33.4395668,
+  "lon": -70.6454803,
+  "tags": {
+    "addr:housenumber": "260",
+    "addr:street": "Miraflores",
+    "amenity": "cafe",
+    "name": "Brunchito",
+    "opening_hours": "Mo-Sa 07:30-20:00",
+    "phone": "9 3366 7533",
+    "website:menu": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:9d9111b0-60de-4edd-9f17-f4780bc31bac"
+  }
+},
+{
+  "type": "node",
+  "id": 12521089801,
+  "lat": -33.4395692,
+  "lon": -70.6527372,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "La Fuente de Kurt"
+  }
+},
+{
+  "type": "node",
+  "id": 12565743002,
+  "lat": -33.4353395,
+  "lon": -70.6460514,
+  "tags": {
+    "addr:housenumber": "630",
+    "addr:street": "Miraflores",
+    "amenity": "cafe",
+    "contact:instagram": "laivcoffee",
+    "name": "Laiv Coffee"
+  }
+},
+{
+  "type": "node",
+  "id": 12580510701,
+  "lat": -33.4376740,
+  "lon": -70.6551654,
+  "tags": {
+    "addr:housenumber": "1275",
+    "addr:street": "Catedral",
+    "amenity": "restaurant",
+    "contact:instagram": "streetwrapcl",
+    "name": "Street Wrap",
+    "website": "https://www.streetwrap.cl"
+  }
+},
+{
+  "type": "node",
+  "id": 12745906801,
+  "lat": -33.4367686,
+  "lon": -70.6453138,
+  "tags": {
+    "addr:street": "Monjitas",
+    "amenity": "restaurant",
+    "name": "Smart Coffee & Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 12760666876,
+  "lat": -33.4294935,
+  "lon": -70.6469145,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "hot_dog",
+    "name": "Completo feliz"
+  }
+},
+{
+  "type": "node",
+  "id": 12760717373,
+  "lat": -33.4357116,
+  "lon": -70.6460349,
+  "tags": {
+    "addr:housenumber": "594",
+    "addr:street": "Santo Domingo",
+    "amenity": "cafe",
+    "name": "Cafe Tricicilo"
+  }
+},
+{
+  "type": "node",
+  "id": 12790500283,
+  "lat": -33.4410117,
+  "lon": -70.6405895,
+  "tags": {
+    "amenity": "toilets",
+    "check_date": "2025-04-25",
+    "fee": "no",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 12820757183,
+  "lat": -33.4424546,
+  "lon": -70.6514641,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "La Bolsa",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12824921797,
+  "lat": -33.4352203,
+  "lon": -70.6512755,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housename": "Mall Vivo El Centro",
+    "addr:housenumber": "689",
+    "addr:street": "Puente",
+    "amenity": "fast_food",
+    "brand": "Wendy's",
+    "brand:wikidata": "Q550258",
+    "cuisine": "burger",
+    "name": "Wendy's",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12825024903,
+  "lat": -33.4353926,
+  "lon": -70.6512849,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housename": "Mall Vivo El Centro",
+    "addr:housenumber": "689",
+    "addr:street": "Puente",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "cuisine": "burger",
+    "name": "Burger King",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12825024904,
+  "lat": -33.4354396,
+  "lon": -70.6511589,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housename": "Mall Vivo El Centro",
+    "addr:housenumber": "689",
+    "addr:street": "Puente",
+    "amenity": "fast_food",
+    "brand": "Taco Bell",
+    "brand:wikidata": "Q752941",
+    "cuisine": "tex-mex",
+    "name": "Taco Bell",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12825024905,
+  "lat": -33.4354173,
+  "lon": -70.6509939,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housename": "Mall Vivo El Centro",
+    "addr:housenumber": "689",
+    "addr:street": "Puente",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "cuisine": "burger",
+    "name": "McDonald's",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12825024919,
+  "lat": -33.4399517,
+  "lon": -70.6581211,
+  "tags": {
+    "amenity": "cafe",
+    "name": "La Huérfana"
+  }
+},
+{
+  "type": "node",
+  "id": 12825024928,
+  "lat": -33.4458514,
+  "lon": -70.6534848,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12829461418,
+  "lat": -33.4435844,
+  "lon": -70.6570248,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Santiago Downtown",
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "La Piazza"
+  }
+},
+{
+  "type": "node",
+  "id": 12838428825,
+  "lat": -33.4426378,
+  "lon": -70.6464734,
+  "tags": {
+    "alt_name": "Dunkin' Donuts",
+    "amenity": "fast_food",
+    "brand": "Dunkin'",
+    "brand:wikidata": "Q847743",
+    "cuisine": "donut;coffee_shop",
+    "name": "Dunkin'",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12838428827,
+  "lat": -33.4426118,
+  "lon": -70.6469414,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Da Dino"
+  }
+},
+{
+  "type": "node",
+  "id": 12844429929,
+  "lat": -33.4303252,
+  "lon": -70.6417368,
+  "tags": {
+    "addr:housenumber": "190",
+    "addr:street": "Santa Filomena",
+    "amenity": "cafe",
+    "cuisine": "korean",
+    "name": "Blend Byemmatiti"
+  }
+},
+{
+  "type": "node",
+  "id": 12884172979,
+  "lat": -33.4414619,
+  "lon": -70.6415778,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "cafe",
+    "name": "Copper Café",
+    "website": "https://www.coppercafe.cl/"
+  }
+},
+{
+  "type": "node",
+  "id": 12884172981,
+  "lat": -33.4413182,
+  "lon": -70.6399121,
+  "tags": {
+    "addr:city": "Santiago",
+    "amenity": "cafe",
+    "name": "Work Café"
+  }
+},
+{
+  "type": "node",
+  "id": 13019423301,
+  "lat": -33.4377388,
+  "lon": -70.6448265,
+  "tags": {
+    "addr:housenumber": "533",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "name": "Croq' Délice!"
+  }
+},
+{
+  "type": "node",
+  "id": 13019897201,
+  "lat": -33.4421356,
+  "lon": -70.6520820,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Paraiso Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 13022180401,
+  "lat": -33.4389988,
+  "lon": -70.6410497,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Utopía"
+  }
+},
+{
+  "type": "node",
+  "id": 13076391302,
+  "lat": -33.4400488,
+  "lon": -70.6415154,
+  "tags": {
+    "addr:housenumber": "333",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "toilets",
+    "opening_hours": "Mo-Su 10:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13089489606,
+  "lat": -33.4445730,
+  "lon": -70.6565827,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Santiago Downtown",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Work Café"
+  }
+},
+{
+  "type": "node",
+  "id": 13152926126,
+  "lat": -33.4411175,
+  "lon": -70.6491905,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "pizza",
+    "email": "contacto@underpizza.com",
+    "facebook": "https://www.facebook.com/UnderPizzaChile",
+    "instagram": "https://www.instagram.com/underpizzachile",
+    "name": "Under Pizza",
+    "opening_hours": "Fr-Sa 10:00-01:00; Mo-Th,Su 10:00-24:00",
+    "operator": "Inversiones VFR I Spa",
+    "phone": "+56 2 2595 0700",
+    "tiktok": "https://www.tiktok.com/@underpizzachile",
+    "website": "https://www.underpizza.com/pedir"
+  }
+},
+{
+  "type": "node",
+  "id": 13189092901,
+  "lat": -33.4428205,
+  "lon": -70.6558765,
+  "tags": {
+    "addr:housenumber": "81",
+    "addr:street": "Amunátegui",
+    "amenity": "restaurant",
+    "contact:instagram": "kiyomisushi.cl",
+    "cuisine": "asian",
+    "name": "Kiyomi sushi-asian food",
+    "opening_hours": "Mo-Sa 00:00-21:30"
+  }
+},
+{
+  "type": "node",
+  "id": 13253116250,
+  "lat": -33.4374756,
+  "lon": -70.6444983,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "434",
+    "addr:street": "Mosqueto",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Café Monstrum"
+  }
+},
+{
+  "type": "node",
+  "id": 13253116252,
+  "lat": -33.4360982,
+  "lon": -70.6530357,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "SomosZen Coffe & Coworking"
+  }
+},
+{
+  "type": "node",
+  "id": 13253116255,
+  "lat": -33.4407795,
+  "lon": -70.6496970,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "920",
+    "addr:street": "Agustinas",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Work Café Santander"
+  }
+},
+{
+  "type": "node",
+  "id": 13259796414,
+  "lat": -33.4390705,
+  "lon": -70.6554568,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "chinese",
+    "name": "Restaurant Mitsuwa"
+  }
+},
+{
+  "type": "node",
+  "id": 13259817670,
+  "lat": -33.4387925,
+  "lon": -70.6593709,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:wikidata": "Q839466",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13259817908,
+  "lat": -33.4388377,
+  "lon": -70.6552661,
+  "tags": {
+    "name": "Los Alpes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13259827501,
+  "lat": -33.4376283,
+  "lon": -70.6545794,
+  "tags": {
+    "name": "Los Alpes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13276425601,
+  "lat": -33.4375735,
+  "lon": -70.6455787,
+  "tags": {
+    "addr:housenumber": "419",
+    "addr:postcode": "8320109",
+    "addr:street": "Miraflores",
+    "amenity": "cafe",
+    "contact:instagram": "area.stgo",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "Área Café",
+    "opening_hours": "Mo-Fr 08:00-20:00; Sa-Su 10:00-20:00",
+    "website": "https://area-cafe.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13289126218,
+  "lat": -33.4302606,
+  "lon": -70.6429829,
+  "tags": {
+    "addr:housenumber": "284",
+    "addr:street": "Santa Filomena",
+    "amenity": "cafe",
+    "name": "Möbssie"
+  }
+},
+{
+  "type": "node",
+  "id": 13363751512,
+  "lat": -33.4469735,
+  "lon": -70.6528448,
+  "tags": {
+    "addr:housenumber": "122",
+    "addr:street": "Avenida Presidente Bulnes",
+    "amenity": "cafe",
+    "name": "Café de Altura"
+  }
+},
+{
+  "type": "node",
+  "id": 13527531725,
+  "lat": -33.4432416,
+  "lon": -70.6497818,
+  "tags": {
+    "addr:floor": "1",
+    "addr:housenumber": "965",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "cafe",
+    "check_date": "2026-02-05",
+    "name": "La Teraza"
+  }
+},
+{
+  "type": "node",
+  "id": 13568516923,
+  "lat": -33.4330291,
+  "lon": -70.6550568,
+  "tags": {
+    "addr:city": "Santiago",
+    "amenity": "cafe",
+    "name": "Inti Mapu"
+  }
+},
+{
+  "type": "node",
+  "id": 13607961701,
+  "lat": -33.4443204,
+  "lon": -70.6481933,
+  "tags": {
+    "addr:housenumber": "42",
+    "addr:street": "Londres",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "R3 Coffee & Roasters",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13824216294,
+  "lat": -33.4407384,
+  "lon": -70.6516574,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "201",
+    "addr:street": "Bandera",
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "name": "Santa Isabel",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13932546584,
+  "lat": -33.4423522,
+  "lon": -70.6456469,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Café Justicia"
+  }
+},
+{
+  "type": "node",
+  "id": 13932546585,
+  "lat": -33.4443325,
+  "lon": -70.6508129,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Avenida Libertador Bernardo O'Higgins",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Café Justicia"
+  }
+},
+{
+  "type": "node",
+  "id": 13932546588,
+  "lat": -33.4371898,
+  "lon": -70.6589498,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Santo Domingo",
+    "name": "Supermercado Don Salva",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14023360490,
+  "lat": -33.4407199,
+  "lon": -70.6474026,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Paseo Tenderini",
+    "amenity": "cafe",
+    "name": "Cory"
+  }
+},
+{
+  "type": "node",
+  "id": 14069824858,
+  "lat": -33.4376852,
+  "lon": -70.6553453,
+  "tags": {
+    "addr:housenumber": "1281",
+    "addr:street": "Catedral",
+    "amenity": "cafe",
+    "breakfast": "yes",
+    "contact:phone": "+56 8360 8064",
+    "food": "yes",
+    "name": "Cafetería Le Blanc",
+    "opening_hours": "Mo-Fr 07:30-21:00; Sa 09:30-19:00",
+    "website:menu": "https://linktr.ee/cafeterialeblanc"
+  }
+},
+{
+  "type": "node",
+  "id": 14143315456,
+  "lat": -33.4374687,
+  "lon": -70.6420908,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Merced",
+    "amenity": "restaurant",
+    "name": "Willimapu"
+  }
+},
+{
+  "type": "node",
+  "id": 14143315459,
+  "lat": -33.4394387,
+  "lon": -70.6512284,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Ahumada",
+    "amenity": "cafe",
+    "name": "Cafetería Siniestra"
+  }
+},
+{
+  "type": "node",
+  "id": 14220716588,
+  "lat": -33.4338621,
+  "lon": -70.6515753,
+  "tags": {
+    "addr:floor": "0;1",
+    "amenity": "restaurant",
+    "check_date": "2026-09-26",
+    "cuisine": "regional",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0;1",
+    "name": "Con sabor",
+    "opening_hours": "09:00-23:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 14234510491,
+  "lat": -33.4338621,
+  "lon": -70.6515753,
+  "tags": {
+    "addr:floor": "0;1",
+    "amenity": "restaurant",
+    "check_date": "2026-09-26",
+    "cuisine": "regional",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0;1",
+    "name": "Con sabor",
+    "opening_hours": "09:00-23:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 14234510492,
+  "lat": -33.4344061,
+  "lon": -70.6475075,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "785",
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "cafe",
+    "check_date": "2026-09-27",
+    "contact:instagram": "https://www.instagram.com/coffee.bike1",
+    "cuisine": "coffee_shop;pastry;regional",
+    "diet:vegetarian": "yes",
+    "level": "0",
+    "name": "Coffee Bike",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "takeaway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14241181240,
+  "lat": -33.4338621,
+  "lon": -70.6515753,
+  "tags": {
+    "addr:floor": "0;1",
+    "amenity": "restaurant",
+    "check_date": "2026-09-26",
+    "cuisine": "regional",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0;1",
+    "name": "Con sabor",
+    "opening_hours": "09:00-23:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 14241181241,
+  "lat": -33.4344061,
+  "lon": -70.6475075,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "785",
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "cafe",
+    "check_date": "2026-09-27",
+    "contact:instagram": "https://www.instagram.com/coffee.bike1",
+    "cuisine": "coffee_shop;pastry;regional",
+    "diet:vegetarian": "yes",
+    "level": "0",
+    "name": "Coffee Bike",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "takeaway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14253653546,
+  "lat": -33.4338621,
+  "lon": -70.6515753,
+  "tags": {
+    "addr:floor": "0;1",
+    "amenity": "restaurant",
+    "check_date": "2026-09-26",
+    "cuisine": "regional",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0;1",
+    "name": "Con sabor",
+    "opening_hours": "09:00-23:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 14253653547,
+  "lat": -33.4344061,
+  "lon": -70.6475075,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "785",
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "cafe",
+    "check_date": "2026-09-27",
+    "contact:instagram": "https://www.instagram.com/coffee.bike1",
+    "cuisine": "coffee_shop;pastry;regional",
+    "diet:vegetarian": "yes",
+    "level": "0",
+    "name": "Coffee Bike",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "takeaway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14271987238,
+  "lat": -33.4338621,
+  "lon": -70.6515753,
+  "tags": {
+    "addr:floor": "0;1",
+    "amenity": "restaurant",
+    "check_date": "2026-09-26",
+    "cuisine": "regional",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0;1",
+    "name": "Con sabor",
+    "opening_hours": "09:00-23:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 14271987239,
+  "lat": -33.4344061,
+  "lon": -70.6475075,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "785",
+    "addr:street": "Enrique Mac Iver",
+    "amenity": "cafe",
+    "check_date": "2026-09-27",
+    "contact:instagram": "https://www.instagram.com/coffee.bike1",
+    "cuisine": "coffee_shop;pastry;regional",
+    "diet:vegetarian": "yes",
+    "level": "0",
+    "name": "Coffee Bike",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "takeaway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14341921258,
+  "lat": -33.4429977,
+  "lon": -70.6439684,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "toilets:disposal": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 14341921262,
+  "lat": -33.4414394,
+  "lon": -70.6443986,
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:street": "Santa Lucía",
+    "amenity": "cafe",
+    "name": "Liwen Coffee",
+    "nohousenumber": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14341921263,
+  "lat": -33.4417956,
+  "lon": -70.6440879,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "toilets:disposal": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 14458346001,
+  "lat": -33.4381955,
+  "lon": -70.6423960,
+  "tags": {
+    "addr:housenumber": "377",
+    "addr:street": "Rosal",
+    "amenity": "cafe",
+    "cuisine": "cake;coffee_shop;local;pizza;regional;tea",
+    "diet:vegetarian": "yes",
+    "name": "Tren Al Sur"
+  }
+},
+{
+  "type": "way",
+  "id": 48203139,
+  "center": {
+    "lat": -33.4384249,
+    "lon": -70.6369490
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Galeria Plaza Santiago",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 157650809,
+  "center": {
+    "lat": -33.4413270,
+    "lon": -70.6486205
+  },
+  "tags": {
+    "building": "supermarket",
+    "name": "Paseo San Agustín",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 162933518,
+  "center": {
+    "lat": -33.4353231,
+    "lon": -70.6508571
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "689",
+    "addr:street": "Puente",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Mall Vivo El Centro",
+    "shop": "mall",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 231834319,
+  "center": {
+    "lat": -33.4199289,
+    "lon": -70.6627535
+  },
+  "tags": {
+    "addr:housenumber": "957",
+    "addr:street": "Avenida Fermín Vivaceta",
+    "building": "yes",
+    "name": "Plaza Vivaceta",
+    "shop": "mall",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "way",
+  "id": 293481647,
+  "center": {
+    "lat": -33.4391115,
+    "lon": -70.6541889
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "1230",
+    "addr:street": "Compañía de Jesús",
+    "building": "retail",
+    "name": "Mall Espacio M",
+    "official_name": "Palacio Larraín Zañartu",
+    "old_name": "Palacio Larraín Zañartu",
+    "shop": "mall",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "wikidata": "Q6057701",
+    "wikimedia_commons": "Category:Palacio Larraín Zañartu",
+    "wikipedia": "es:Palacio Larraín Zañartu"
+  }
+},
+{
+  "type": "way",
+  "id": 444943521,
+  "center": {
+    "lat": -33.4294368,
+    "lon": -70.6463225
+  },
+  "tags": {
+    "addr:street": "Avenida Recoleta",
+    "building": "commercial",
+    "name": "Paseo Recoleta",
+    "shop": "mall",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "way",
+  "id": 447525176,
+  "center": {
+    "lat": -33.4417349,
+    "lon": -70.6516314
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "101",
+    "addr:street": "Bandera",
+    "building": "commercial",
+    "name": "Centro Comercial Patio Centro",
+    "shop": "mall",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "way",
+  "id": 447778740,
+  "center": {
+    "lat": -33.4482776,
+    "lon": -70.6513535
+  },
+  "tags": {
+    "addr:housenumber": "235",
+    "addr:street": "San Diego",
+    "brand": "Santa Isabel",
+    "brand:wikidata": "Q7419620",
+    "building": "yes",
+    "name": "Santa Isabel",
+    "shop": "supermarket",
+    "source": "Actualizaciones en Chile. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 447778742,
+  "center": {
+    "lat": -33.4477990,
+    "lon": -70.6513556
+  },
+  "tags": {
+    "addr:housenumber": "219",
+    "addr:street": "San Diego",
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "building": "yes",
+    "name": "Lider Express",
+    "shop": "supermarket",
+    "source": "Actualizaciones en Chile. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 447779491,
+  "center": {
+    "lat": -33.4329760,
+    "lon": -70.6432928
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "257",
+    "addr:street": "Bellavista",
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "building": "yes",
+    "name": "Lider Express",
+    "shop": "supermarket",
+    "source": "Reconocimiento cartográfico 2016 por KG."
+  }
+},
+{
+  "type": "way",
+  "id": 448180877,
+  "center": {
+    "lat": -33.4341921,
+    "lon": -70.6533581
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "814",
+    "addr:street": "Bandera",
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "brand:wikipedia": "es:Líder (supermercado)",
+    "building": "yes",
+    "name": "Lider Express",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "way",
+  "id": 448196378,
+  "center": {
+    "lat": -33.4463801,
+    "lon": -70.6505291
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Centro Comercial China",
+    "shop": "mall",
+    "source": "Reconocimiento cartográfico 2016 por KG"
+  }
+},
+{
+  "type": "way",
+  "id": 448219719,
+  "center": {
+    "lat": -33.4389099,
+    "lon": -70.6631205
+  },
+  "tags": {
+    "addr:street": "Catedral",
+    "brand": "Tottus",
+    "brand:wikidata": "Q7828510",
+    "building": "retail",
+    "name": "Tottus",
+    "shop": "supermarket",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 448384252,
+  "center": {
+    "lat": -33.4372535,
+    "lon": -70.6524232
+  },
+  "tags": {
+    "addr:housenumber": "1083",
+    "addr:street": "Catedral",
+    "building": "yes",
+    "building:levels": "5",
+    "height": "14",
+    "name": "Galería Comercial Bandera Centro",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 448525615,
+  "center": {
+    "lat": -33.4455803,
+    "lon": -70.6459241
+  },
+  "tags": {
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "brand:wikipedia": "es:Líder (supermercado)",
+    "building": "yes",
+    "name": "Lider Express",
+    "shop": "supermarket",
+    "source": "Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 508848987,
+  "center": {
+    "lat": -33.4318300,
+    "lon": -70.6455636
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Gilu Centro Comercial",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 539467381,
+  "center": {
+    "lat": -33.4241899,
+    "lon": -70.6537600
+  },
+  "tags": {
+    "addr:housenumber": "565",
+    "addr:street": "Avenida Independencia",
+    "landuse": "retail",
+    "name": "Mall Barrio Independencia",
+    "shop": "mall",
+    "website": "https://www.mallbarrioindependencia.cl/"
+  }
+},
+{
+  "type": "way",
+  "id": 542958817,
+  "center": {
+    "lat": -33.4398150,
+    "lon": -70.6487575
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "830",
+    "addr:street": "Huérfanos",
+    "building": "yes",
+    "height": "28",
+    "layer": "-1",
+    "location": "surface",
+    "name": "Mall Vivo Imperio",
+    "operator": "Grupo VIVO",
+    "shop": "mall",
+    "website": "https://vivoimperio.cl/"
+  }
+},
+{
+  "type": "way",
+  "id": 718637277,
+  "center": {
+    "lat": -33.4459946,
+    "lon": -70.6430983
+  },
+  "tags": {
+    "brand": "Lider",
+    "brand:wikidata": "Q6711261",
+    "brand:wikipedia": "es:Líder (supermercado)",
+    "building": "yes",
+    "name": "Lider Express",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 729246177,
+  "center": {
+    "lat": -33.4388699,
+    "lon": -70.6415786
+  },
+  "tags": {
+    "addr:city": "Santiago",
+    "addr:housenumber": "327",
+    "addr:street": "Padre Luis de Valdivia",
+    "building": "yes",
+    "name": "Galería Lastarria",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 983717868,
+  "center": {
+    "lat": -33.4427027,
+    "lon": -70.6402474
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "description": "Baño mujeres",
+    "drinking_water": "yes",
+    "fee": "no",
+    "female": "yes",
+    "level": "1",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 983717869,
+  "center": {
+    "lat": -33.4426905,
+    "lon": -70.6402592
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño hombres",
+    "drinking_water": "yes",
+    "fee": "no",
+    "level": "1",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 983717870,
+  "center": {
+    "lat": -33.4426801,
+    "lon": -70.6402694
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "description": "Baño accesible",
+    "drinking_water": "yes",
+    "fee": "no",
+    "level": "1",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 984086747,
+  "center": {
+    "lat": -33.4426672,
+    "lon": -70.6396398
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño accesible Neurología piso 2",
+    "drinking_water": "yes",
+    "level": "1",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 984086748,
+  "center": {
+    "lat": -33.4426459,
+    "lon": -70.6396175
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño hombres Neurología piso 2",
+    "drinking_water": "yes",
+    "level": "1",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated"
+  }
+},
+{
+  "type": "way",
+  "id": 984086749,
+  "center": {
+    "lat": -33.4426173,
+    "lon": -70.6396443
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño mujeres Neurología piso 2",
+    "drinking_water": "yes",
+    "female": "yes",
+    "level": "1",
+    "toilets:disposal": "flush"
+  }
+},
+{
+  "type": "way",
+  "id": 985228805,
+  "center": {
+    "lat": -33.4425105,
+    "lon": -70.6393908
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño mixto 1 Ecocardiografía piso 2",
+    "drinking_water": "yes",
+    "level": "1",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 985228806,
+  "center": {
+    "lat": -33.4425215,
+    "lon": -70.6393806
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño mixto 2 Ecocardiografía piso 2",
+    "drinking_water": "yes",
+    "level": "1",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 985228807,
+  "center": {
+    "lat": -33.4425289,
+    "lon": -70.6393640
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño accesible Ecocardiografía piso 2",
+    "drinking_water": "yes",
+    "level": "1",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 985337799,
+  "center": {
+    "lat": -33.4427005,
+    "lon": -70.6400486
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño mujeres piso 1",
+    "drinking_water": "yes",
+    "female": "yes",
+    "level": "0",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated"
+  }
+},
+{
+  "type": "way",
+  "id": 985337800,
+  "center": {
+    "lat": -33.4426924,
+    "lon": -70.6400358
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño hombres piso 1",
+    "drinking_water": "yes",
+    "level": "0",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated"
+  }
+},
+{
+  "type": "way",
+  "id": 985337831,
+  "center": {
+    "lat": -33.4424023,
+    "lon": -70.6399651
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baños Pediatría piso 1",
+    "drinking_water": "yes",
+    "level": "0",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 985337833,
+  "center": {
+    "lat": -33.4425512,
+    "lon": -70.6397779
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "description": "Baño mixto Geriatría piso 1",
+    "drinking_water": "yes",
+    "level": "0",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1173749019,
+  "center": {
+    "lat": -33.4294034,
+    "lon": -70.6474055
+  },
+  "tags": {
+    "addr:city": "Recoleta",
+    "addr:housenumber": "320",
+    "addr:street": "Avenida Recoleta",
+    "building": "yes",
+    "name": "Mall Recoleta Center",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1197249709,
+  "center": {
+    "lat": -33.4315202,
+    "lon": -70.6470032
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Portal Recoleta",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1197253971,
+  "center": {
+    "lat": -33.4308186,
+    "lon": -70.6469611
+  },
+  "tags": {
+    "addr:street": "Avenida Recoleta",
+    "building": "yes",
+    "name": "Comercial Centrecoleta",
+    "shop": "mall",
+    "source": "Reconocimiento cortográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "way",
+  "id": 1197779676,
+  "center": {
+    "lat": -33.4315596,
+    "lon": -70.6433520
+  },
+  "tags": {
+    "addr:city": "Recoleta",
+    "addr:country": "CL",
+    "addr:housenumber": "297",
+    "addr:street": "Antonia López de Bello",
+    "building": "yes",
+    "name": "China House Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1197844560,
+  "center": {
+    "lat": -33.4313739,
+    "lon": -70.6439399
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Galería Antonia López de Bello",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1198079238,
+  "center": {
+    "lat": -33.4292939,
+    "lon": -70.6446892
+  },
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Mall Paseo Santa Filomena",
+    "shop": "mall",
+    "website": "https://paseosantafilomena.cl/"
+  }
+}
+
+  ]
+}

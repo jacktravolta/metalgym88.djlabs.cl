@@ -31,8 +31,9 @@ export default function TabBar({ onStart }) {
   const user = useStore(s => s.user)
   const isGuest = useStore(s => s.isGuest())
   const wide = useWide()
-  if (!user && !isGuest) return null
+  const isAuthed = user || isGuest
   const cur = loc.pathname.split('/')[1] || 'home'
+  const [mecagoOpen, setMecagoOpen] = useState(false)
   const on = k => {
     if (cur === k) return true
     // History and Settings have their own entries in the rail; on the phone they
@@ -43,6 +44,7 @@ export default function TabBar({ onStart }) {
   }
 
   const startWorkout = () => {
+    if (!isAuthed) return
     if (!S.active) {
       const r = effectiveRoutine(S, todayISO())
       if (r && r.ex.length) { onStart(r.id); return }
@@ -71,15 +73,34 @@ export default function TabBar({ onStart }) {
       <div className="rail-credits"><CreditsChip /></div>
       <Tab k="home" icon="house" to="/home" label={t('Home')} />
       <Tab k="plan" icon="calendar" to="/plan" label={t('Plan')} />
-      <button className={'start' + (S.active ? ' rec' : '')} onClick={startWorkout}>
-        <span className="cir"><Icon name={S.active ? 'play' : 'dumbbell'} /></span>
-        <span>{S.active ? t('Resume') : t('Start')}</span>
+      {isAuthed && (
+        <button className={'start' + (S.active ? ' rec' : '')} onClick={startWorkout}>
+          <span className="cir"><Icon name={S.active ? 'play' : 'dumbbell'} /></span>
+          <span>{S.active ? t('Resume') : t('Start')}</span>
+        </button>
+      )}
+      <button
+        className="mecago-tab"
+        onClick={() => setMecagoOpen(true)}
+        title={t('Baño cercano — MeCago')}
+      >
+        <span>{t('Mecago')}</span>
       </button>
       <Tab k="stats" icon="chart" to="/stats" label={t('Stats')} />
       <Tab k="library" icon="list" to="/library" label={t('Exercises')} />
       <Tab className="rail-only rail-end" k="history" icon="history" to="/history" label={t('History')} />
       <Tab className="rail-only" k="settings" icon="gear" to="/settings" label={t('Settings')} />
       <CreditsChip className="phone-credits" />
+
+      {/* Mecago — baño cercano, abre en un modal sobre la app */}
+      {mecagoOpen && (
+        <div className="mecago-modal" role="dialog" aria-modal="true" aria-label="MeCago">
+          <div className="mecago-panel">
+            <button className="mecago-close" onClick={() => setMecagoOpen(false)}>✕</button>
+            <iframe src="/mecago/index.html" title="MeCago" />
+          </div>
+        </div>
+      )}
     </nav>
   )
 }
