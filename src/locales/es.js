@@ -31,6 +31,8 @@ export default {
   'Plan': 'Plan',
   'Today': 'Hoy',
   'Home': 'Inicio',
+  'Public toilets': 'Baños públicos',
+  'Baño cercano — MeCago': 'Baño cercano — MeCago',
   'Start': 'Empezar',
   'Resume': 'Seguir',
   'Stats': 'Progreso',

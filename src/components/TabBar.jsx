@@ -111,6 +111,7 @@ export default function TabBar({ onStart }) {
           <rect x="15.9" y="15.1" width="1.2" height="2.7" rx=".6" fill="#fff" />
           <rect x="11.75" y="4" width="0.6" height="16" rx=".3" fill="rgba(255,255,255,.55)" />
         </svg>
+        <span className="mecago-tab-label">{t('Public toilets')}</span>
       </button>
       <Tab k="stats" icon="chart" to="/stats" label={t('Stats')} />
       <Tab k="library" icon="list" to="/library" label={t('Exercises')} />
