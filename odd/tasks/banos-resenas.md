@@ -63,3 +63,9 @@ alimentan el promedio. Los endpoints viven en `api-independent` bajo el corazón
   comentarios meta-api con tono aleatorio y voto ⭐/💩, apertura del mapa de
   ruta, apagado/restauración de `banos_resenas.anti_spam` y el criterio PASS.
 - Por defecto las reseñas quedan en la base; `E2E_CLEANUP=1` las borra.
+
+- Variante sin navegador `scripts/e2e/banos-resenas-curl.sh` (solo curl):
+  parámetro = total de lugares distintos, retomable (completa los faltantes),
+  valida POST 201, GET público sin correo y ruta OSRM; apaga/restaura
+  anti-spam; aviso por correo configurable con `banos_resenas.notify_every`
+  (en la corrida de 100 se dejó en 5).

@@ -104,3 +104,43 @@ sed -i "s/'anti_spam' => false/'anti_spam' => true/" config/config.php
 - Bloque `=== RESULTADO ===` con el JSON final (agregados, fallos, errores, `pass`).
 - Para estadísticas de una corrida guardada en log:
   `python3 /tmp/opencode/recovery/stats-banos-e2e.py <log>` (parser local).
+
+---
+
+## Variante en curl (sin navegador): `banos-resenas-curl.sh`
+
+Mismo recorrido de bots usando solo `curl` (para servidores sin Chrome):
+
+```bash
+scripts/e2e/banos-resenas-curl.sh 100   # completa hasta 100 lugares distintos
+scripts/e2e/banos-resenas-curl.sh 2     # corrida corta
+npm run test:e2e:banos:curl -- 100
+E2E_CLEANUP=1 scripts/e2e/banos-resenas-curl.sh 2   # borra al final las de esta corrida
+```
+
+- **Parámetro = total de lugares distintos** que deben quedar con reseña en la
+  base. Es **retomable**: consulta `SELECT DISTINCT lugar_key FROM banos_resenas`
+  y solo agrega las reseñas que faltan para llegar al total (si ya existen 58 y
+  se pide `100`, agrega 42).
+- Por cada lugar: Nominatim (mismo `viewbox`/`bounded=1`) → `api.php?lat&lon`
+  (`/banos/api.php`) → misma clasificación/clave OSM y top 8 que el frontend →
+  comentario con `meta-api` (tono aleatorio, voto ⭐/💩; fallback local) →
+  `POST /banos/resenas.php` (espera HTTP 201) → `GET /banos/resenas.php?lugar=`
+  verificando que el mensaje aparezca y que **la respuesta pública no incluya
+  correo** → ruta real por calles con las mismas fuentes OSRM del mapa
+  (`routing.openstreetmap.de` y `router.project-osrm.org`, ≥2 puntos).
+- Identidades realistas distintas por vuelta (mismos nombres/dominios que la
+  versión CDP; sin `example.com`).
+- Apaga `banos_resenas.anti_spam` y lo **restaura** siempre (trap `EXIT`). Las
+  reseñas quedan en la base salvo `E2E_CLEANUP=1`.
+- Salida: una línea por lugar y un JSON final con `pass` (nuevas = faltantes,
+  201 = faltantes, GET ok, web sin correo, rutas ok, 0 errores; `tonos`,
+  `votos` y `fuentes` como estadística).
+- Nota: curl no prueba el DOM/modal del mapa; eso lo cubre la versión CDP.
+  curl valida API, publicación, respuesta pública y las rutas OSRM.
+
+### Aviso por correo cada N reseñas
+
+`banos_resenas.notify_every` (config) controla cada cuántas reseñas
+publicadas se envía el aviso al dueño. Default `1` (cada reseña); en la
+corrida de bots se dejó en `5` (aviso en la reseña 60, 65, … 100).
