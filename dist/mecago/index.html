@@ -1182,6 +1182,7 @@
       });
   }
 
+  let lugarObjetivo = "";
   async function buscar() {
     const estado = document.getElementById("estado");
     const resultado = document.getElementById("resultado");
@@ -1189,7 +1190,7 @@
     resultado.innerHTML = "";
     try {
       const data = await pedirBanos(miLat, miLon);
-      const lugares = data.elements.map(el => {
+      const todos = data.elements.map(el => {
         const lat = el.lat ?? el.center?.lat;
         const lon = el.lon ?? el.center?.lon;
         if (!lat || !lon) return null;
@@ -1201,7 +1202,12 @@
         return { key, nombre: t.name || t.brand || c.tipo, tipo: c.tipo, nivel: c.nivel, lat, lon, dist,
                  minutos: Math.max(1, Math.round(dist / 80)), horario: t.opening_hours || "",
                  puntaje: c.confianza - dist / 20 };
-      }).filter(Boolean).sort((a,b) => a.dist - b.dist || b.puntaje - a.puntaje).slice(0, 8);
+      }).filter(Boolean).sort((a,b) => a.dist - b.dist || b.puntaje - a.puntaje);
+      const lugares = todos.slice(0, 8);
+      if (lugarObjetivo) {
+        const objetivo = todos.find(l => l.key === lugarObjetivo);
+        if (objetivo && !lugares.some(l => l.key === lugarObjetivo)) lugares.push(objetivo);
+      }
 
       if (!lugares.length) { estado.textContent = "No encontré lugares cerca. Toca el mapa en otro punto."; return; }
       estado.textContent = "API respondió: " + lugares.length + " lugares. La primera es tu mejor apuesta:";
@@ -1407,7 +1413,9 @@
         pintarUbicacionActual("Estás en: " + lugar.display_name);
         if (marcadorYo) mapa.removeLayer(marcadorYo);
         marcarYo("Dirección buscada: " + lugar.display_name);
+        lugarObjetivo = key;
         return buscar().then(() => {
+          lugarObjetivo = "";
           if (!key) return;
           const box = document.querySelector('.resenas[data-key="' + CSS.escape(key) + '"]');
           if (!box) return;
