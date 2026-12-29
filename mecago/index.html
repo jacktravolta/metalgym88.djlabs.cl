@@ -318,6 +318,30 @@
     background: var(--acc-2);
   }
 
+  .principal.con-resenas, .alternativa.con-resenas {
+    border-color: #ffb020;
+    box-shadow: 0 0 0 2px rgba(255,176,32,.4);
+  }
+  .badge-resenas {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ffb020;
+    color: #1a1a1a;
+    font-size: 11px;
+    font-weight: 800;
+    vertical-align: middle;
+    white-space: nowrap;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .principal.destacado, .alternativa.destacado {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(59,130,246,.25);
+  }
+
   .alternativa {
     background: #1c1c1c;
     border: 1px solid #333;
@@ -1026,6 +1050,28 @@
         if (pEl) { pEl.hidden = true; pEl.textContent = ''; }
         if (tEl) tEl.textContent = 'Sin votos';
       }
+      const tarjeta = el.closest('.principal, .alternativa');
+      if (tarjeta) {
+        const totalResenas = estrellas + mojones;
+        tarjeta.classList.toggle('con-resenas', totalResenas > 0);
+        let badge = tarjeta.querySelector('.badge-resenas');
+        if (totalResenas > 0) {
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'badge-resenas';
+            if (tarjeta.classList.contains('principal')) {
+              const h2 = tarjeta.querySelector('h2');
+              if (h2) h2.appendChild(badge); else tarjeta.insertBefore(badge, tarjeta.firstChild);
+            } else {
+              const b = tarjeta.querySelector('.alternativa-top b');
+              if (b) b.insertAdjacentElement('afterend', badge); else tarjeta.insertBefore(badge, tarjeta.firstChild);
+            }
+          }
+          badge.textContent = '💬 ' + totalResenas + (totalResenas === 1 ? ' reseña' : ' reseñas');
+        } else if (badge) {
+          badge.remove();
+        }
+      }
     });
   }
 
@@ -1368,6 +1414,8 @@
           const toggle = box.querySelector('.resenas-toggle');
           const body = box.querySelector('.resenas-body');
           if (toggle && body && body.hidden) toggle.click();
+          const tarjeta = box.closest('.principal, .alternativa');
+          if (tarjeta) tarjeta.classList.add('destacado');
           box.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       })
