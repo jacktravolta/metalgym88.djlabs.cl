@@ -1260,7 +1260,7 @@
     );
   }
 
-  solicitarUbicacionAlCargar();
+  if (!new URLSearchParams(location.search).get('q')) solicitarUbicacionAlCargar();
 
   /* ---------- BUSCADOR DE DIRECCIÓN TIPO GOOGLE MAPS (Nominatim/OpenStreetMap) ---------- */
   function esc(s) {
@@ -1336,6 +1336,46 @@
       .catch(() => {
         estadoDireccion.textContent = "Error al buscar la dirección. Intenta de nuevo.";
       });
+  }
+
+  /* ---------- enlace directo: /mecago/?q=<direccion>&lugar=<key> ---------- */
+  function abrirDesdeUrl() {
+    const params = new URLSearchParams(location.search);
+    const q = (params.get("q") || "").trim();
+    const key = (params.get("lugar") || "").trim();
+    if (!q) return;
+    estadoDireccion.textContent = "Abriendo lugar desde enlace...";
+    fetch("https://nominatim.openstreetmap.org/search?" +
+      "format=json&limit=1&viewbox=-70.7,-33.5,-70.5,-33.3&bounded=1&q=" + encodeURIComponent(q))
+      .then(r => r.json())
+      .then(datos => {
+        if (!datos || !datos.length) return;
+        const lugar = datos[0];
+        const lat = parseFloat(lugar.lat);
+        const lon = parseFloat(lugar.lon);
+        if (!isFinite(lat) || !isFinite(lon)) return;
+        miLat = lat; miLon = lon;
+        inputDireccion.value = lugar.display_name;
+        contenedorSugerencias.style.display = "none";
+        estadoDireccion.textContent = "Dirección seleccionada: " + lugar.display_name;
+        pintarUbicacionActual("Estás en: " + lugar.display_name);
+        if (marcadorYo) mapa.removeLayer(marcadorYo);
+        marcarYo("Dirección buscada: " + lugar.display_name);
+        return buscar().then(() => {
+          if (!key) return;
+          const box = document.querySelector('.resenas[data-key="' + CSS.escape(key) + '"]');
+          if (!box) return;
+          const toggle = box.querySelector('.resenas-toggle');
+          const body = box.querySelector('.resenas-body');
+          if (toggle && body && body.hidden) toggle.click();
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      })
+      .catch(() => {});
+  }
+
+  if (new URLSearchParams(location.search).get("q")) {
+    abrirDesdeUrl();
   }
 
   inputDireccion.addEventListener("input", function() {
