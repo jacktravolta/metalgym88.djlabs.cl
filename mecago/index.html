@@ -1392,7 +1392,7 @@
     if (!q) return;
     estadoDireccion.textContent = "Abriendo lugar desde enlace...";
     fetch("https://nominatim.openstreetmap.org/search?" +
-      "format=json&limit=1&viewbox=-70.7,-33.5,-70.5,-33.3&bounded=1&q=" + encodeURIComponent(q))
+      "format=json&limit=8&viewbox=-70.7,-33.5,-70.5,-33.3&bounded=1&q=" + encodeURIComponent(q))
       .then(r => r.json())
       .then(datos => {
         if (!datos || !datos.length) return;
