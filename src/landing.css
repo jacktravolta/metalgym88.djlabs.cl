@@ -354,7 +354,7 @@ body.is-landing{padding-left:0 !important}
 }
 .mecago-panel{
   position:relative;
-  width:min(94vw, 1100px);
+  width:min(94vw, 720px);
   height:min(88vh, 760px);
   background:var(--bg-el);
   border-radius:var(--r-xl);
