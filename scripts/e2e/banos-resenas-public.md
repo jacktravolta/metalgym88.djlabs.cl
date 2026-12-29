@@ -144,3 +144,16 @@ E2E_CLEANUP=1 scripts/e2e/banos-resenas-curl.sh 2   # borra al final las de esta
 `banos_resenas.notify_every` (config) controla cada cuántas reseñas
 publicadas se envía el aviso al dueño. Default `1` (cada reseña); en la
 corrida de bots se dejó en `5` (aviso en la reseña 60, 65, … 100).
+
+### E2E QA en vivo (validación humana): `banos-resenas-qa-live.sh`
+
+Igual que la variante curl, pero imprime **una reseña a la vez** con lugar,
+dirección buscada, autor, voto, comentario completo, verificación (HTTP 201,
+GET público, sin correo en web, ruta OSRM), URL de API y cómo verla en la web,
+y hace una **pausa de ≥3 s** entre reseñas (`E2E_PAUSE`, default 4).
+
+```bash
+scripts/e2e/banos-resenas-qa-live.sh 200
+# ver en vivo desde otra terminal:
+tail -f /tmp/opencode/banos-e2e-qa-live.log
+```
