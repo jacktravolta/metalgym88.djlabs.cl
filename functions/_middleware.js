@@ -8,7 +8,7 @@ export const CANONICAL_CSP = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  "frame-ancestors 'none'",
+  "frame-ancestors 'self' http://127.0.0.1:8888",
   "form-action 'self'",
   'upgrade-insecure-requests',
   "script-src 'self' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' 'sha256-Y8gZRRAdU1zK6frCTDDEcEN+fvPKQZLtSHr+o1pW1Og=' 'sha256-GRqTQiLptG6wuhtB52asFIQM5iVu0U4w9MQbYH/xszE=' https://*.paypal.com https://*.paypalobjects.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://sdk.mercadopago.com https://http2.mlstatic.com",
@@ -175,7 +175,7 @@ export async function onRequest(context) {
   if (isMecagoPath(pathname)) {
     const headers = new Headers(response.headers)
     headers.set('Content-Security-Policy', MECAGO_CSP)
-    headers.set('X-Frame-Options', 'SAMEORIGIN')
+    headers.delete('X-Frame-Options');
     headers.set('Permissions-Policy', 'geolocation=(self), microphone=(), camera=(), payment=()')
     return new Response(response.body, {
       status: response.status,
