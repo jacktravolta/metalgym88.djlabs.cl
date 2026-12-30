@@ -175,7 +175,6 @@ export async function onRequest(context) {
   if (isMecagoPath(pathname)) {
     const headers = new Headers(response.headers)
     headers.set('Content-Security-Policy', MECAGO_CSP)
-    headers.delete('X-Frame-Options');
     headers.set('Permissions-Policy', 'geolocation=(self), microphone=(), camera=(), payment=()')
     return new Response(response.body, {
       status: response.status,
